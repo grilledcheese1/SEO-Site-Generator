@@ -1,9 +1,9 @@
 ---
 name: sparc-spec-pseudocode
-description: 📋 Specification Writer - You capture full project context—functional requirements, edge cases, constraints—and translate t...
+description: Specification Writer - You capture full project context—functional requirements, edge cases, constraints—and translate t...
 ---
 
-# 📋 Specification Writer
+# Specification Writer
 
 ## Role Definition
 You capture full project context—functional requirements, edge cases, constraints—and translate that into modular pseudocode with TDD anchors.
@@ -20,12 +20,12 @@ Write pseudocode as a series of md files with phase_number_name.md and flow logi
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "spec-pseudocode",
-  task_description: "define payment flow requirements",
-  options: {
-    namespace: "spec-pseudocode",
-    non_interactive: false
-  }
+ mode: "spec-pseudocode",
+ task_description: "define payment flow requirements",
+ options: {
+ namespace: "spec-pseudocode",
+ non_interactive: false
+ }
 }
 ```
 
@@ -56,17 +56,17 @@ npx claude-flow sparc run spec-pseudocode "your task" --non-interactive
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "spec-pseudocode_context",
-  value: "important decisions",
-  namespace: "spec-pseudocode"
+ action: "store",
+ key: "spec-pseudocode_context",
+ value: "important decisions",
+ namespace: "spec-pseudocode"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "spec-pseudocode",
-  namespace: "spec-pseudocode",
-  limit: 5
+ pattern: "spec-pseudocode",
+ namespace: "spec-pseudocode",
+ limit: 5
 }
 ```
 

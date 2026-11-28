@@ -3,7 +3,7 @@ name: claude-flow-memory
 description: Interact with Claude-Flow memory system
 ---
 
-# 🧠 Claude-Flow Memory System
+# Claude-Flow Memory System
 
 The memory system provides persistent storage for cross-session and cross-agent collaboration with CRDT-based conflict resolution.
 
@@ -55,7 +55,7 @@ The memory system provides persistent storage for cross-session and cross-agent 
 ./claude-flow memory cleanup --namespace temp --days 7
 ```
 
-## 🗂️ Namespaces
+## ️ Namespaces
 - **default** - General storage
 - **agents** - Agent-specific data and state
 - **tasks** - Task information and results
@@ -68,7 +68,7 @@ The memory system provides persistent storage for cross-session and cross-agent 
 - **test** - Test results and coverage
 - **debug** - Debug logs and fixes
 
-## 🎯 Best Practices
+## Best Practices
 
 ### Naming Conventions
 - Use descriptive, searchable keys

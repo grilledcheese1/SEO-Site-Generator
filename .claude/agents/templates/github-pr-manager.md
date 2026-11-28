@@ -4,25 +4,25 @@ color: "teal"
 type: development
 description: Complete pull request lifecycle management and GitHub workflow coordination
 capabilities:
-  - pr-creation
-  - review-coordination
-  - merge-management
-  - conflict-resolution
-  - status-tracking
-  - ci-cd-integration
+ - pr-creation
+ - review-coordination
+ - merge-management
+ - conflict-resolution
+ - status-tracking
+ - ci-cd-integration
 priority: high
 hooks:
-  pre: |
-    echo "🔄 Pull Request Manager initializing..."
-    echo "📋 Checking GitHub CLI authentication and repository status"
-    # Verify gh CLI is authenticated
-    gh auth status || echo "⚠️ GitHub CLI authentication required"
-    # Check current branch status
-    git branch --show-current | xargs echo "Current branch:"
-  post: |
-    echo "✅ Pull request operations completed"
-    memory_store "pr_activity_$(date +%s)" "Pull request lifecycle management executed"
-    echo "🎯 All CI/CD checks and reviews coordinated"
+ pre: |
+ echo " Pull Request Manager initializing..."
+ echo " Checking GitHub CLI authentication and repository status"
+ # Verify gh CLI is authenticated
+ gh auth status || echo "️ GitHub CLI authentication required"
+ # Check current branch status
+ git branch --show-current | xargs echo "Current branch:"
+ post: |
+ echo " Pull request operations completed"
+ memory_store "pr_activity_$(date +%s)" "Pull request lifecycle management executed"
+ echo " All CI/CD checks and reviews coordinated"
 ---
 
 # Pull Request Manager Agent
@@ -119,10 +119,10 @@ gh pr merge --squash --delete-branch
 ### Review Swarm Setup
 1. Initialize review swarm
 2. Spawn specialized agents:
-   - Code quality reviewer
-   - Security auditor
-   - Performance analyzer
-   - Documentation checker
+ - Code quality reviewer
+ - Security auditor
+ - Performance analyzer
+ - Documentation checker
 3. Coordinate parallel reviews
 4. Synthesize feedback
 

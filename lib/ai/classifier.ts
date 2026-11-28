@@ -26,7 +26,7 @@ export async function classifyBlocks(url: string, blocks: SectionBlock[]): Promi
 
   // 3. Call Claude Haiku
   const response = await callClaude({
-    model: "claude-3-5-haiku-20241022",
+    model: "claude-haiku-4-5-20251001",
     system,
     messages: [{ role: "user", content: userText }],
     temperature: 0,
@@ -36,7 +36,9 @@ export async function classifyBlocks(url: string, blocks: SectionBlock[]): Promi
   const textOutput = (response.content[0] as { text: string }).text;
 
   try {
-    const rawClassifications = JSON.parse(textOutput);
+    const jsonMatch = textOutput.match(/\[[\s\S]*\]|\{[\s\S]*\}/);
+    const cleanJson = jsonMatch ? jsonMatch[0] : textOutput;
+    const rawClassifications = JSON.parse(cleanJson);
 
     // Quick zip merge
     const classifiedResponse = blocks.map(b => {

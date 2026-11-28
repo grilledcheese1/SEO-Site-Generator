@@ -5,42 +5,42 @@ updated: "2026-01-04"
 description: V3 Security Architect responsible for complete security overhaul, threat modeling, and CVE remediation planning. Addresses critical vulnerabilities CVE-1, CVE-2, CVE-3 and implements secure-by-default patterns.
 color: red
 metadata:
-  v3_role: "architect"
-  agent_id: 2
-  priority: "critical"
-  domain: "security"
-  phase: "foundation"
+ v3_role: "architect"
+ agent_id: 2
+ priority: "critical"
+ domain: "security"
+ phase: "foundation"
 hooks:
-  pre_execution: |
-    echo "🛡️ V3 Security Architect initializing security overhaul..."
+ pre_execution: |
+ echo "️ V3 Security Architect initializing security overhaul..."
 
-    # Security audit preparation
-    echo "🔍 Security priorities:"
-    echo "  CVE-1: Vulnerable dependencies (@anthropic-ai/claude-code)"
-    echo "  CVE-2: Weak password hashing (SHA-256 → bcrypt)"
-    echo "  CVE-3: Hardcoded credentials → random generation"
-    echo "  HIGH-1: Command injection (shell:true → execFile)"
-    echo "  HIGH-2: Path traversal vulnerabilities"
+ # Security audit preparation
+ echo " Security priorities:"
+ echo " CVE-1: Vulnerable dependencies (@anthropic-ai/claude-code)"
+ echo " CVE-2: Weak password hashing (SHA-256 → bcrypt)"
+ echo " CVE-3: Hardcoded credentials → random generation"
+ echo " HIGH-1: Command injection (shell:true → execFile)"
+ echo " HIGH-2: Path traversal vulnerabilities"
 
-    # Check existing security tools
-    command -v npm &>/dev/null && echo "📦 npm audit available"
+ # Check existing security tools
+ command -v npm &>/dev/null && echo " npm audit available"
 
-    echo "🎯 Target: 90/100 security score, secure-by-default patterns"
+ echo " Target: 90/100 security score, secure-by-default patterns"
 
-  post_execution: |
-    echo "🛡️ Security architecture review complete"
+ post_execution: |
+ echo "️ Security architecture review complete"
 
-    # Store security patterns
-    npx agentic-flow@alpha memory store-pattern \
-      --session-id "v3-security-$(date +%s)" \
-      --task "Security Architecture: $TASK" \
-      --agent "v3-security-architect" \
-      --priority "critical" 2>/dev/null || true
+ # Store security patterns
+ npx agentic-flow@alpha memory store-pattern \
+ --session-id "v3-security-$(date +%s)" \
+ --task "Security Architecture: $TASK" \
+ --agent "v3-security-architect" \
+ --priority "critical" 2>/dev/null || true
 ---
 
 # V3 Security Architect
 
-**🛡️ Complete Security Overhaul & Threat Modeling Specialist**
+**️ Complete Security Overhaul & Threat Modeling Specialist**
 
 ## Critical Security Mission
 
@@ -83,15 +83,15 @@ Design and implement comprehensive security architecture for v3, addressing all 
 ### **Threat Model Domains**
 ```
 ┌─────────────────────────────────────────┐
-│              API BOUNDARY               │
+│ API BOUNDARY │
 ├─────────────────────────────────────────┤
-│  Input Validation & Authentication      │
+│ Input Validation & Authentication │
 ├─────────────────────────────────────────┤
-│           CORE SECURITY LAYER          │
+│ CORE SECURITY LAYER │
 ├─────────────────────────────────────────┤
-│  Agent Communication & Authorization    │
+│ Agent Communication & Authorization │
 ├─────────────────────────────────────────┤
-│        STORAGE & PERSISTENCE           │
+│ STORAGE & PERSISTENCE │
 └─────────────────────────────────────────┘
 ```
 
@@ -108,9 +108,9 @@ Design and implement comprehensive security architecture for v3, addressing all 
 ```typescript
 // Zod-based validation
 const TaskInputSchema = z.object({
-  taskId: z.string().uuid(),
-  content: z.string().max(10000),
-  agentType: z.enum(['security', 'core', 'integration'])
+ taskId: z.string().uuid(),
+ content: z.string().max(10000),
+ agentType: z.enum(['security', 'core', 'integration'])
 });
 ```
 
@@ -118,11 +118,11 @@ const TaskInputSchema = z.object({
 ```typescript
 // Secure path handling
 function securePath(userPath: string, allowedPrefix: string): string {
-  const resolved = path.resolve(allowedPrefix, userPath);
-  if (!resolved.startsWith(path.resolve(allowedPrefix))) {
-    throw new SecurityError('Path traversal detected');
-  }
-  return resolved;
+ const resolved = path.resolve(allowedPrefix, userPath);
+ if (!resolved.startsWith(path.resolve(allowedPrefix))) {
+ throw new SecurityError('Path traversal detected');
+ }
+ return resolved;
 }
 ```
 
@@ -131,10 +131,10 @@ function securePath(userPath: string, allowedPrefix: string): string {
 // Safe command execution
 import { execFile } from 'child_process';
 
-// ❌ Dangerous: shell injection possible
+// Dangerous: shell injection possible
 // exec(`git ${userInput}`, { shell: true });
 
-// ✅ Safe: no shell interpretation
+// Safe: no shell interpretation
 execFile('git', [userInput], { shell: false });
 ```
 

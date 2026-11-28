@@ -18,11 +18,12 @@ INSTRUCTIONS:
 3. Design aesthetic using Tailwind CSS (via a CDN link in <head>) or inline CSS.
 4. Output your response as a valid JSON object matching this exact structure:
    {
-     "head": "<meta tags, title, stylesheets, scripts>",
+     "head": "<only: charset meta, viewport meta, title, Tailwind CDN link, any critical scripts>",
      "body": "<the complete inner HTML for the body tag>"
    }
 5. Do NOT include markdown blocks (\`\`\`json) or conversational text. Raw JSON string only.
 6. The HTML must be semantic and highly optimized (H1, alt tags implied). Implement 'seoGoals'.
+7. In the "head" field: include ONLY <meta charset>, <meta name="viewport">, <title>, and stylesheet/script links. Do NOT include meta description, meta keywords, robots, og:*, or twitter:* tags — those are injected by a separate SEO layer. Never duplicate any tag.
 
 Your response MUST be strictly valid JSON.
   `.trim();

@@ -31,26 +31,26 @@ Hooks are configured in `.claude/settings.json`:
 
 ```json
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "^(Write|Edit|MultiEdit)$",
-        "hooks": [{
-          "type": "command",
-          "command": "npx claude-flow hook pre-edit --file '${tool.params.file_path}'"
-        }]
-      }
-    ]
-  }
+ "hooks": {
+ "PreToolUse": [
+ {
+ "matcher": "^(Write|Edit|MultiEdit)$",
+ "hooks": [{
+ "type": "command",
+ "command": "npx claude-flow hook pre-edit --file '${tool.params.file_path}'"
+ }]
+ }
+ ]
+ }
 }
 ```
 
 ## Benefits
-- 🤖 Automatic agent assignment based on file type
-- 🎨 Consistent code formatting
-- 🧠 Continuous neural pattern improvement
-- 💾 Cross-session memory persistence
-- 📊 Performance metrics tracking
+- Automatic agent assignment based on file type
+- Consistent code formatting
+- Continuous neural pattern improvement
+- Cross-session memory persistence
+- Performance metrics tracking
 
 ## See Also
 - [Pre-Edit Hook](./pre-edit.md)

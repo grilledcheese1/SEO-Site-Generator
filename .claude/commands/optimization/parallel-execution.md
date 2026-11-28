@@ -9,9 +9,9 @@ Execute independent subtasks in parallel for maximum efficiency.
 ```
 Tool: mcp__claude-flow__task_orchestrate
 Parameters: {
-  "task": "Build complete REST API with auth, CRUD operations, and tests",
-  "strategy": "parallel",
-  "maxAgents": 8
+ "task": "Build complete REST API with auth, CRUD operations, and tests",
+ "strategy": "parallel",
+ "maxAgents": 8
 }
 ```
 
@@ -36,10 +36,10 @@ npx claude-flow parallel "Build REST API" --max-agents 8
 ```
 
 ## Performance Gains
-- 🚀 2.8-4.4x faster execution
-- 💪 Optimal CPU utilization
-- 🔄 Automatic load balancing
-- 📈 Linear scalability with agents
+- 2.8-4.4x faster execution
+- Optimal CPU utilization
+- Automatic load balancing
+- Linear scalability with agents
 
 ## Monitoring
 ```

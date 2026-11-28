@@ -24,11 +24,11 @@ Parameters: {"operation": "session", "timeframe": "24h"}
 
 # Result shows:
 {
-  "metrics": {
-    "tokensSaved": 15420,
-    "operations": 45,
-    "efficiency": "343 tokens/operation"
-  }
+ "metrics": {
+ "tokensSaved": 15420,
+ "operations": 45,
+ "efficiency": "343 tokens/operation"
+ }
 }
 ```
 
@@ -39,7 +39,7 @@ Parameters: {"operation": "session", "timeframe": "24h"}
 4. **Review session summaries** for insights
 
 ## Token Reduction Results
-- 📉 32.3% average token reduction
-- 🎯 More focused operations
-- 🔄 Intelligent result reuse
-- 📊 Cumulative improvements
+- 32.3% average token reduction
+- More focused operations
+- Intelligent result reuse
+- Cumulative improvements

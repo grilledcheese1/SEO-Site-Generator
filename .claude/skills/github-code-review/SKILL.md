@@ -6,23 +6,23 @@ category: github
 tags: [code-review, github, swarm, pr-management, automation]
 author: Claude Code Flow
 requires:
-  - github-cli
-  - ruv-swarm
-  - claude-flow
+ - github-cli
+ - ruv-swarm
+ - claude-flow
 capabilities:
-  - Multi-agent code review
-  - Automated PR management
-  - Security and performance analysis
-  - Swarm-based review orchestration
-  - Intelligent comment generation
-  - Quality gate enforcement
+ - Multi-agent code review
+ - Automated PR management
+ - Security and performance analysis
+ - Swarm-based review orchestration
+ - Intelligent comment generation
+ - Quality gate enforcement
 ---
 
 # GitHub Code Review Skill
 
 > **AI-Powered Code Review**: Deploy specialized review agents to perform comprehensive, intelligent code reviews that go beyond traditional static analysis.
 
-## 🎯 Quick Start
+## Quick Start
 
 ### Simple Review
 ```bash
@@ -30,7 +30,7 @@ capabilities:
 gh pr view 123 --json files,diff | npx ruv-swarm github review-init --pr 123
 
 # Post review status
-gh pr comment 123 --body "🔍 Multi-agent code review initiated"
+gh pr comment 123 --body " Multi-agent code review initiated"
 ```
 
 ### Complete Review Workflow
@@ -41,16 +41,16 @@ PR_DIFF=$(gh pr diff 123)
 
 # Initialize comprehensive review
 npx ruv-swarm github review-init \
-  --pr 123 \
-  --pr-data "$PR_DATA" \
-  --diff "$PR_DIFF" \
-  --agents "security,performance,style,architecture,accessibility" \
-  --depth comprehensive
+ --pr 123 \
+ --pr-data "$PR_DATA" \
+ --diff "$PR_DIFF" \
+ --agents "security,performance,style,architecture,accessibility" \
+ --depth comprehensive
 ```
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
 <details>
 <summary><strong>Core Features</strong></summary>
@@ -96,7 +96,7 @@ npx ruv-swarm github review-init \
 
 ---
 
-## 🚀 Core Features
+## Core Features
 
 ### Multi-Agent Review System
 
@@ -109,25 +109,25 @@ PR_DIFF=$(gh pr diff 123)
 
 # Start multi-agent review
 npx ruv-swarm github review-init \
-  --pr 123 \
-  --pr-data "$PR_DATA" \
-  --diff "$PR_DIFF" \
-  --agents "security,performance,style,architecture,accessibility" \
-  --depth comprehensive
+ --pr 123 \
+ --pr-data "$PR_DATA" \
+ --diff "$PR_DIFF" \
+ --agents "security,performance,style,architecture,accessibility" \
+ --depth comprehensive
 
 # Post initial review status
-gh pr comment 123 --body "🔍 Multi-agent code review initiated"
+gh pr comment 123 --body " Multi-agent code review initiated"
 ```
 
 **Benefits:**
-- ✅ Parallel review by specialized agents
-- ✅ Comprehensive coverage across multiple domains
-- ✅ Faster review cycles with coordinated analysis
-- ✅ Consistent quality standards enforcement
+- Parallel review by specialized agents
+- Comprehensive coverage across multiple domains
+- Faster review cycles with coordinated analysis
+- Consistent quality standards enforcement
 
 ---
 
-## 🤖 Specialized Review Agents
+## Specialized Review Agents
 
 ### Security Review Agent
 
@@ -139,19 +139,19 @@ CHANGED_FILES=$(gh pr view 123 --json files --jq '.files[].path')
 
 # Run security-focused review
 SECURITY_RESULTS=$(npx ruv-swarm github review-security \
-  --pr 123 \
-  --files "$CHANGED_FILES" \
-  --check "owasp,cve,secrets,permissions" \
-  --suggest-fixes)
+ --pr 123 \
+ --files "$CHANGED_FILES" \
+ --check "owasp,cve,secrets,permissions" \
+ --suggest-fixes)
 
 # Post findings based on severity
 if echo "$SECURITY_RESULTS" | grep -q "critical"; then
-  # Request changes for critical issues
-  gh pr review 123 --request-changes --body "$SECURITY_RESULTS"
-  gh pr edit 123 --add-label "security-review-required"
+ # Request changes for critical issues
+ gh pr review 123 --request-changes --body "$SECURITY_RESULTS"
+ gh pr edit 123 --add-label "security-review-required"
 else
-  # Post as comment for non-critical issues
-  gh pr comment 123 --body "$SECURITY_RESULTS"
+ # Post as comment for non-critical issues
+ gh pr comment 123 --body "$SECURITY_RESULTS"
 fi
 ```
 
@@ -160,22 +160,22 @@ fi
 
 ```javascript
 {
-  "checks": [
-    "SQL injection vulnerabilities",
-    "XSS attack vectors",
-    "Authentication bypasses",
-    "Authorization flaws",
-    "Cryptographic weaknesses",
-    "Dependency vulnerabilities",
-    "Secret exposure",
-    "CORS misconfigurations"
-  ],
-  "actions": [
-    "Block PR on critical issues",
-    "Suggest secure alternatives",
-    "Add security test cases",
-    "Update security documentation"
-  ]
+ "checks": [
+ "SQL injection vulnerabilities",
+ "XSS attack vectors",
+ "Authentication bypasses",
+ "Authorization flaws",
+ "Cryptographic weaknesses",
+ "Dependency vulnerabilities",
+ "Secret exposure",
+ "CORS misconfigurations"
+ ],
+ "actions": [
+ "Block PR on critical issues",
+ "Suggest secure alternatives",
+ "Add security test cases",
+ "Update security documentation"
+ ]
 }
 ```
 
@@ -185,9 +185,9 @@ fi
 <summary><strong>Comment Template: Security Issue</strong></summary>
 
 ```markdown
-🔒 **Security Issue: [Type]**
+ **Security Issue: [Type]**
 
-**Severity**: 🔴 Critical / 🟡 High / 🟢 Low
+**Severity**: Critical / 🟡 High / 🟢 Low
 
 **Description**:
 [Clear explanation of the security issue]
@@ -216,10 +216,10 @@ fi
 ```bash
 # Run performance analysis
 npx ruv-swarm github review-performance \
-  --pr 123 \
-  --profile "cpu,memory,io" \
-  --benchmark-against main \
-  --suggest-optimizations
+ --pr 123 \
+ --profile "cpu,memory,io" \
+ --benchmark-against main \
+ --suggest-optimizations
 ```
 
 <details>
@@ -227,21 +227,21 @@ npx ruv-swarm github review-performance \
 
 ```javascript
 {
-  "metrics": [
-    "Algorithm complexity (Big O analysis)",
-    "Database query efficiency",
-    "Memory allocation patterns",
-    "Cache utilization",
-    "Network request optimization",
-    "Bundle size impact",
-    "Render performance"
-  ],
-  "benchmarks": [
-    "Compare with baseline",
-    "Load test simulations",
-    "Memory leak detection",
-    "Bottleneck identification"
-  ]
+ "metrics": [
+ "Algorithm complexity (Big O analysis)",
+ "Database query efficiency",
+ "Memory allocation patterns",
+ "Cache utilization",
+ "Network request optimization",
+ "Bundle size impact",
+ "Render performance"
+ ],
+ "benchmarks": [
+ "Compare with baseline",
+ "Load test simulations",
+ "Memory leak detection",
+ "Bottleneck identification"
+ ]
 }
 ```
 
@@ -256,10 +256,10 @@ npx ruv-swarm github review-performance \
 ```bash
 # Architecture review
 npx ruv-swarm github review-architecture \
-  --pr 123 \
-  --check "patterns,coupling,cohesion,solid" \
-  --visualize-impact \
-  --suggest-refactoring
+ --pr 123 \
+ --check "patterns,coupling,cohesion,solid" \
+ --visualize-impact \
+ --suggest-refactoring
 ```
 
 <details>
@@ -267,21 +267,21 @@ npx ruv-swarm github review-architecture \
 
 ```javascript
 {
-  "patterns": [
-    "Design pattern adherence",
-    "SOLID principles",
-    "DRY violations",
-    "Separation of concerns",
-    "Dependency injection",
-    "Layer violations",
-    "Circular dependencies"
-  ],
-  "metrics": [
-    "Coupling metrics",
-    "Cohesion scores",
-    "Complexity measures",
-    "Maintainability index"
-  ]
+ "patterns": [
+ "Design pattern adherence",
+ "SOLID principles",
+ "DRY violations",
+ "Separation of concerns",
+ "Dependency injection",
+ "Layer violations",
+ "Circular dependencies"
+ ],
+ "metrics": [
+ "Coupling metrics",
+ "Cohesion scores",
+ "Complexity measures",
+ "Maintainability index"
+ ]
 }
 ```
 
@@ -296,9 +296,9 @@ npx ruv-swarm github review-architecture \
 ```bash
 # Style enforcement with auto-fix
 npx ruv-swarm github review-style \
-  --pr 123 \
-  --check "formatting,naming,docs,tests" \
-  --auto-fix "formatting,imports,whitespace"
+ --pr 123 \
+ --check "formatting,naming,docs,tests" \
+ --auto-fix "formatting,imports,whitespace"
 ```
 
 <details>
@@ -306,21 +306,21 @@ npx ruv-swarm github review-style \
 
 ```javascript
 {
-  "checks": [
-    "Code formatting",
-    "Naming conventions",
-    "Documentation standards",
-    "Comment quality",
-    "Test coverage",
-    "Error handling patterns",
-    "Logging standards"
-  ],
-  "auto-fix": [
-    "Formatting issues",
-    "Import organization",
-    "Trailing whitespace",
-    "Simple naming issues"
-  ]
+ "checks": [
+ "Code formatting",
+ "Naming conventions",
+ "Documentation standards",
+ "Comment quality",
+ "Test coverage",
+ "Error handling patterns",
+ "Logging standards"
+ ],
+ "auto-fix": [
+ "Formatting issues",
+ "Import organization",
+ "Trailing whitespace",
+ "Simple naming issues"
+ ]
 }
 ```
 
@@ -328,7 +328,7 @@ npx ruv-swarm github review-style \
 
 ---
 
-## 🔄 PR-Based Swarm Management
+## PR-Based Swarm Management
 
 ### Create Swarm from PR
 
@@ -341,7 +341,7 @@ gh pr view 123 --json labels | npx ruv-swarm swarm auto-spawn
 
 # Create swarm with full PR context
 gh pr view 123 --json body,labels,author,assignees | \
-  npx ruv-swarm swarm init --from-pr-data
+ npx ruv-swarm swarm init --from-pr-data
 ```
 
 ### Label-Based Agent Assignment
@@ -350,14 +350,14 @@ Map PR labels to specialized agents:
 
 ```json
 {
-  "label-mapping": {
-    "bug": ["debugger", "tester"],
-    "feature": ["architect", "coder", "tester"],
-    "refactor": ["analyst", "coder"],
-    "docs": ["researcher", "writer"],
-    "performance": ["analyst", "optimizer"],
-    "security": ["security", "authentication", "audit"]
-  }
+ "label-mapping": {
+ "bug": ["debugger", "tester"],
+ "feature": ["architect", "coder", "tester"],
+ "refactor": ["analyst", "coder"],
+ "docs": ["researcher", "writer"],
+ "performance": ["analyst", "optimizer"],
+ "security": ["security", "authentication", "audit"]
+ }
 }
 ```
 
@@ -373,7 +373,7 @@ npx ruv-swarm github pr-topology --pr 123
 
 ---
 
-## 🎬 PR Comment Commands
+## PR Comment Commands
 
 Execute swarm commands directly from PR comments:
 
@@ -395,21 +395,21 @@ const { createServer } = require('http');
 const { execSync } = require('child_process');
 
 createServer((req, res) => {
-  if (req.url === '/github-webhook') {
-    const event = JSON.parse(body);
+ if (req.url === '/github-webhook') {
+ const event = JSON.parse(body);
 
-    if (event.action === 'opened' && event.pull_request) {
-      execSync(`npx ruv-swarm github pr-init ${event.pull_request.number}`);
-    }
+ if (event.action === 'opened' && event.pull_request) {
+ execSync(`npx ruv-swarm github pr-init ${event.pull_request.number}`);
+ }
 
-    if (event.comment && event.comment.body.startsWith('/swarm')) {
-      const command = event.comment.body;
-      execSync(`npx ruv-swarm github handle-comment --pr ${event.issue.number} --command "${command}"`);
-    }
+ if (event.comment && event.comment.body.startsWith('/swarm')) {
+ const command = event.comment.body;
+ execSync(`npx ruv-swarm github handle-comment --pr ${event.issue.number} --command "${command}"`);
+ }
 
-    res.writeHead(200);
-    res.end('OK');
-  }
+ res.writeHead(200);
+ res.end('OK');
+ }
 }).listen(3000);
 ```
 
@@ -417,7 +417,7 @@ createServer((req, res) => {
 
 ---
 
-## ⚙️ Review Configuration
+## ️ Review Configuration
 
 ### Configuration File
 
@@ -425,69 +425,69 @@ createServer((req, res) => {
 # .github/review-swarm.yml
 version: 1
 review:
-  auto-trigger: true
-  required-agents:
-    - security
-    - performance
-    - style
-  optional-agents:
-    - architecture
-    - accessibility
-    - i18n
+ auto-trigger: true
+ required-agents:
+ - security
+ - performance
+ - style
+ optional-agents:
+ - architecture
+ - accessibility
+ - i18n
 
-  thresholds:
-    security: block      # Block merge on security issues
-    performance: warn    # Warn on performance issues
-    style: suggest       # Suggest style improvements
+ thresholds:
+ security: block # Block merge on security issues
+ performance: warn # Warn on performance issues
+ style: suggest # Suggest style improvements
 
-  rules:
-    security:
-      - no-eval
-      - no-hardcoded-secrets
-      - proper-auth-checks
-      - validate-input
-    performance:
-      - no-n-plus-one
-      - efficient-queries
-      - proper-caching
-      - optimize-loops
-    architecture:
-      - max-coupling: 5
-      - min-cohesion: 0.7
-      - follow-patterns
-      - avoid-circular-deps
+ rules:
+ security:
+ - no-eval
+ - no-hardcoded-secrets
+ - proper-auth-checks
+ - validate-input
+ performance:
+ - no-n-plus-one
+ - efficient-queries
+ - proper-caching
+ - optimize-loops
+ architecture:
+ - max-coupling: 5
+ - min-cohesion: 0.7
+ - follow-patterns
+ - avoid-circular-deps
 ```
 
 ### Custom Review Triggers
 
 ```javascript
 {
-  "triggers": {
-    "high-risk-files": {
-      "paths": ["**/auth/**", "**/payment/**", "**/admin/**"],
-      "agents": ["security", "architecture"],
-      "depth": "comprehensive",
-      "require-approval": true
-    },
-    "performance-critical": {
-      "paths": ["**/api/**", "**/database/**", "**/cache/**"],
-      "agents": ["performance", "database"],
-      "benchmarks": true,
-      "regression-threshold": "5%"
-    },
-    "ui-changes": {
-      "paths": ["**/components/**", "**/styles/**", "**/pages/**"],
-      "agents": ["accessibility", "style", "i18n"],
-      "visual-tests": true,
-      "responsive-check": true
-    }
-  }
+ "triggers": {
+ "high-risk-files": {
+ "paths": ["**/auth/**", "**/payment/**", "**/admin/**"],
+ "agents": ["security", "architecture"],
+ "depth": "comprehensive",
+ "require-approval": true
+ },
+ "performance-critical": {
+ "paths": ["**/api/**", "**/database/**", "**/cache/**"],
+ "agents": ["performance", "database"],
+ "benchmarks": true,
+ "regression-threshold": "5%"
+ },
+ "ui-changes": {
+ "paths": ["**/components/**", "**/styles/**", "**/pages/**"],
+ "agents": ["accessibility", "style", "i18n"],
+ "visual-tests": true,
+ "responsive-check": true
+ }
+ }
 }
 ```
 
 ---
 
-## 🤖 Automated Workflows
+## Automated Workflows
 
 ### Auto-Review on PR Creation
 
@@ -495,60 +495,60 @@ review:
 # .github/workflows/auto-review.yml
 name: Automated Code Review
 on:
-  pull_request:
-    types: [opened, synchronize]
-  issue_comment:
-    types: [created]
+ pull_request:
+ types: [opened, synchronize]
+ issue_comment:
+ types: [created]
 
 jobs:
-  swarm-review:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+ swarm-review:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v3
+ with:
+ fetch-depth: 0
 
-      - name: Setup GitHub CLI
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | gh auth login --with-token
+ - name: Setup GitHub CLI
+ run: echo "${{ secrets.GITHUB_TOKEN }}" | gh auth login --with-token
 
-      - name: Run Review Swarm
-        run: |
-          # Get PR context with gh CLI
-          PR_NUM=${{ github.event.pull_request.number }}
-          PR_DATA=$(gh pr view $PR_NUM --json files,title,body,labels)
-          PR_DIFF=$(gh pr diff $PR_NUM)
+ - name: Run Review Swarm
+ run: |
+ # Get PR context with gh CLI
+ PR_NUM=${{ github.event.pull_request.number }}
+ PR_DATA=$(gh pr view $PR_NUM --json files,title,body,labels)
+ PR_DIFF=$(gh pr diff $PR_NUM)
 
-          # Run swarm review
-          REVIEW_OUTPUT=$(npx ruv-swarm github review-all \
-            --pr $PR_NUM \
-            --pr-data "$PR_DATA" \
-            --diff "$PR_DIFF" \
-            --agents "security,performance,style,architecture")
+ # Run swarm review
+ REVIEW_OUTPUT=$(npx ruv-swarm github review-all \
+ --pr $PR_NUM \
+ --pr-data "$PR_DATA" \
+ --diff "$PR_DIFF" \
+ --agents "security,performance,style,architecture")
 
-          # Post review results
-          echo "$REVIEW_OUTPUT" | gh pr review $PR_NUM --comment -F -
+ # Post review results
+ echo "$REVIEW_OUTPUT" | gh pr review $PR_NUM --comment -F -
 
-          # Update PR status
-          if echo "$REVIEW_OUTPUT" | grep -q "approved"; then
-            gh pr review $PR_NUM --approve
-          elif echo "$REVIEW_OUTPUT" | grep -q "changes-requested"; then
-            gh pr review $PR_NUM --request-changes -b "See review comments above"
-          fi
+ # Update PR status
+ if echo "$REVIEW_OUTPUT" | grep -q "approved"; then
+ gh pr review $PR_NUM --approve
+ elif echo "$REVIEW_OUTPUT" | grep -q "changes-requested"; then
+ gh pr review $PR_NUM --request-changes -b "See review comments above"
+ fi
 
-      - name: Update Labels
-        run: |
-          # Add labels based on review results
-          if echo "$REVIEW_OUTPUT" | grep -q "security"; then
-            gh pr edit $PR_NUM --add-label "security-review"
-          fi
-          if echo "$REVIEW_OUTPUT" | grep -q "performance"; then
-            gh pr edit $PR_NUM --add-label "performance-review"
-          fi
+ - name: Update Labels
+ run: |
+ # Add labels based on review results
+ if echo "$REVIEW_OUTPUT" | grep -q "security"; then
+ gh pr edit $PR_NUM --add-label "security-review"
+ fi
+ if echo "$REVIEW_OUTPUT" | grep -q "performance"; then
+ gh pr edit $PR_NUM --add-label "performance-review"
+ fi
 ```
 
 ---
 
-## 💬 Intelligent Comment Generation
+## Intelligent Comment Generation
 
 ### Generate Contextual Review Comments
 
@@ -559,28 +559,28 @@ PR_FILES=$(gh pr view 123 --json files)
 
 # Generate review comments
 COMMENTS=$(npx ruv-swarm github review-comment \
-  --pr 123 \
-  --diff "$PR_DIFF" \
-  --files "$PR_FILES" \
-  --style "constructive" \
-  --include-examples \
-  --suggest-fixes)
+ --pr 123 \
+ --diff "$PR_DIFF" \
+ --files "$PR_FILES" \
+ --style "constructive" \
+ --include-examples \
+ --suggest-fixes)
 
 # Post comments using gh CLI
 echo "$COMMENTS" | jq -c '.[]' | while read -r comment; do
-  FILE=$(echo "$comment" | jq -r '.path')
-  LINE=$(echo "$comment" | jq -r '.line')
-  BODY=$(echo "$comment" | jq -r '.body')
-  COMMIT_ID=$(gh pr view 123 --json headRefOid -q .headRefOid)
+ FILE=$(echo "$comment" | jq -r '.path')
+ LINE=$(echo "$comment" | jq -r '.line')
+ BODY=$(echo "$comment" | jq -r '.body')
+ COMMIT_ID=$(gh pr view 123 --json headRefOid -q .headRefOid)
 
-  # Create inline review comments
-  gh api \
-    --method POST \
-    /repos/:owner/:repo/pulls/123/comments \
-    -f path="$FILE" \
-    -f line="$LINE" \
-    -f body="$BODY" \
-    -f commit_id="$COMMIT_ID"
+ # Create inline review comments
+ gh api \
+ --method POST \
+ /repos/:owner/:repo/pulls/123/comments \
+ -f path="$FILE" \
+ -f line="$LINE" \
+ -f body="$BODY" \
+ -f commit_id="$COMMIT_ID"
 done
 ```
 
@@ -589,28 +589,28 @@ done
 ```bash
 # Manage review comments efficiently
 npx ruv-swarm github review-comments \
-  --pr 123 \
-  --group-by "agent,severity" \
-  --summarize \
-  --resolve-outdated
+ --pr 123 \
+ --group-by "agent,severity" \
+ --summarize \
+ --resolve-outdated
 ```
 
 ---
 
-## 🚪 Quality Gates & Checks
+## Quality Gates & Checks
 
 ### Status Checks
 
 ```yaml
 # Required status checks in branch protection
 protection_rules:
-  required_status_checks:
-    strict: true
-    contexts:
-      - "review-swarm/security"
-      - "review-swarm/performance"
-      - "review-swarm/architecture"
-      - "review-swarm/tests"
+ required_status_checks:
+ strict: true
+ contexts:
+ - "review-swarm/security"
+ - "review-swarm/performance"
+ - "review-swarm/architecture"
+ - "review-swarm/tests"
 ```
 
 ### Define Quality Gates
@@ -618,13 +618,13 @@ protection_rules:
 ```bash
 # Set quality gate thresholds
 npx ruv-swarm github quality-gates \
-  --define '{
-    "security": {"threshold": "no-critical"},
-    "performance": {"regression": "<5%"},
-    "coverage": {"minimum": "80%"},
-    "architecture": {"complexity": "<10"},
-    "duplication": {"maximum": "5%"}
-  }'
+ --define '{
+ "security": {"threshold": "no-critical"},
+ "performance": {"regression": "<5%"},
+ "coverage": {"minimum": "80%"},
+ "architecture": {"complexity": "<10"},
+ "duplication": {"maximum": "5%"}
+ }'
 ```
 
 ### Track Review Metrics
@@ -632,15 +632,15 @@ npx ruv-swarm github quality-gates \
 ```bash
 # Monitor review effectiveness
 npx ruv-swarm github review-metrics \
-  --period 30d \
-  --metrics "issues-found,false-positives,fix-rate,time-to-review" \
-  --export-dashboard \
-  --format json
+ --period 30d \
+ --metrics "issues-found,false-positives,fix-rate,time-to-review" \
+ --export-dashboard \
+ --format json
 ```
 
 ---
 
-## 🎓 Advanced Features
+## Advanced Features
 
 ### Context-Aware Reviews
 
@@ -649,11 +649,11 @@ Analyze PRs with full project context:
 ```bash
 # Review with comprehensive context
 npx ruv-swarm github review-context \
-  --pr 123 \
-  --load-related-prs \
-  --analyze-impact \
-  --check-breaking-changes \
-  --dependency-analysis
+ --pr 123 \
+ --load-related-prs \
+ --analyze-impact \
+ --check-breaking-changes \
+ --dependency-analysis
 ```
 
 ### Learning from History
@@ -663,16 +663,16 @@ Train review agents on your codebase patterns:
 ```bash
 # Learn from past reviews
 npx ruv-swarm github review-learn \
-  --analyze-past-reviews \
-  --identify-patterns \
-  --improve-suggestions \
-  --reduce-false-positives
+ --analyze-past-reviews \
+ --identify-patterns \
+ --improve-suggestions \
+ --reduce-false-positives
 
 # Train on your codebase
 npx ruv-swarm github review-train \
-  --learn-patterns \
-  --adapt-to-style \
-  --improve-accuracy
+ --learn-patterns \
+ --adapt-to-style \
+ --improve-accuracy
 ```
 
 ### Cross-PR Analysis
@@ -682,10 +682,10 @@ Coordinate reviews across related pull requests:
 ```bash
 # Analyze related PRs together
 npx ruv-swarm github review-batch \
-  --prs "123,124,125" \
-  --check-consistency \
-  --verify-integration \
-  --combined-impact
+ --prs "123,124,125" \
+ --check-consistency \
+ --verify-integration \
+ --combined-impact
 ```
 
 ### Multi-PR Swarm Coordination
@@ -693,64 +693,64 @@ npx ruv-swarm github review-batch \
 ```bash
 # Coordinate swarms across related PRs
 npx ruv-swarm github multi-pr \
-  --prs "123,124,125" \
-  --strategy "parallel" \
-  --share-memory
+ --prs "123,124,125" \
+ --strategy "parallel" \
+ --share-memory
 ```
 
 ---
 
-## 🛠️ Custom Review Agents
+## ️ Custom Review Agents
 
 ### Create Custom Agent
 
 ```javascript
 // custom-review-agent.js
 class CustomReviewAgent {
-  constructor(config) {
-    this.config = config;
-    this.rules = config.rules || [];
-  }
+ constructor(config) {
+ this.config = config;
+ this.rules = config.rules || [];
+ }
 
-  async review(pr) {
-    const issues = [];
+ async review(pr) {
+ const issues = [];
 
-    // Custom logic: Check for TODO comments in production code
-    if (await this.checkTodoComments(pr)) {
-      issues.push({
-        severity: 'warning',
-        file: pr.file,
-        line: pr.line,
-        message: 'TODO comment found in production code',
-        suggestion: 'Resolve TODO or create issue to track it'
-      });
-    }
+ // Custom logic: Check for TODO comments in production code
+ if (await this.checkTodoComments(pr)) {
+ issues.push({
+ severity: 'warning',
+ file: pr.file,
+ line: pr.line,
+ message: 'TODO comment found in production code',
+ suggestion: 'Resolve TODO or create issue to track it'
+ });
+ }
 
-    // Custom logic: Verify API versioning
-    if (await this.checkApiVersioning(pr)) {
-      issues.push({
-        severity: 'error',
-        file: pr.file,
-        line: pr.line,
-        message: 'API endpoint missing versioning',
-        suggestion: 'Add /v1/, /v2/ prefix to API routes'
-      });
-    }
+ // Custom logic: Verify API versioning
+ if (await this.checkApiVersioning(pr)) {
+ issues.push({
+ severity: 'error',
+ file: pr.file,
+ line: pr.line,
+ message: 'API endpoint missing versioning',
+ suggestion: 'Add /v1/, /v2/ prefix to API routes'
+ });
+ }
 
-    return issues;
-  }
+ return issues;
+ }
 
-  async checkTodoComments(pr) {
-    // Implementation
-    const todoRegex = /\/\/\s*TODO|\/\*\s*TODO/gi;
-    return todoRegex.test(pr.diff);
-  }
+ async checkTodoComments(pr) {
+ // Implementation
+ const todoRegex = /\/\/\s*TODO|\/\*\s*TODO/gi;
+ return todoRegex.test(pr.diff);
+ }
 
-  async checkApiVersioning(pr) {
-    // Implementation
-    const apiRegex = /app\.(get|post|put|delete)\(['"]\/api\/(?!v\d+)/;
-    return apiRegex.test(pr.diff);
-  }
+ async checkApiVersioning(pr) {
+ // Implementation
+ const apiRegex = /app\.(get|post|put|delete)\(['"]\/api\/(?!v\d+)/;
+ return apiRegex.test(pr.diff);
+ }
 }
 
 module.exports = CustomReviewAgent;
@@ -761,14 +761,14 @@ module.exports = CustomReviewAgent;
 ```bash
 # Register custom review agent
 npx ruv-swarm github register-agent \
-  --name "custom-reviewer" \
-  --file "./custom-review-agent.js" \
-  --category "standards"
+ --name "custom-reviewer" \
+ --file "./custom-review-agent.js" \
+ --category "standards"
 ```
 
 ---
 
-## 🔧 CI/CD Integration
+## CI/CD Integration
 
 ### Integration with Build Pipeline
 
@@ -778,23 +778,23 @@ name: Build and Review
 on: [pull_request]
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - run: npm install
-      - run: npm test
-      - run: npm run build
+ build-and-test:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v3
+ - run: npm install
+ - run: npm test
+ - run: npm run build
 
-  swarm-review:
-    needs: build-and-test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Run Swarm Review
-        run: |
-          npx ruv-swarm github review-all \
-            --pr ${{ github.event.pull_request.number }} \
-            --include-build-results
+ swarm-review:
+ needs: build-and-test
+ runs-on: ubuntu-latest
+ steps:
+ - name: Run Swarm Review
+ run: |
+ npx ruv-swarm github review-all \
+ --pr ${{ github.event.pull_request.number }} \
+ --include-build-results
 ```
 
 ### Automated PR Fixes
@@ -802,9 +802,9 @@ jobs:
 ```bash
 # Auto-fix common issues
 npx ruv-swarm github pr-fix 123 \
-  --issues "lint,test-failures,formatting" \
-  --commit-fixes \
-  --push-changes
+ --issues "lint,test-failures,formatting" \
+ --commit-fixes \
+ --push-changes
 ```
 
 ### Progress Updates to PR
@@ -817,24 +817,24 @@ gh pr comment 123 --body "$PROGRESS"
 
 # Update PR labels based on progress
 if [[ $(echo "$PROGRESS" | grep -o '[0-9]\+%' | sed 's/%//') -gt 90 ]]; then
-  gh pr edit 123 --add-label "ready-for-review"
+ gh pr edit 123 --add-label "ready-for-review"
 fi
 ```
 
 ---
 
-## 📋 Complete Workflow Examples
+## Complete Workflow Examples
 
 ### Example 1: Security-Critical PR
 
 ```bash
 # Review authentication system changes
 npx ruv-swarm github review-init \
-  --pr 456 \
-  --agents "security,authentication,audit" \
-  --depth "maximum" \
-  --require-security-approval \
-  --penetration-test
+ --pr 456 \
+ --agents "security,authentication,audit" \
+ --depth "maximum" \
+ --require-security-approval \
+ --penetration-test
 ```
 
 ### Example 2: Performance-Sensitive PR
@@ -842,11 +842,11 @@ npx ruv-swarm github review-init \
 ```bash
 # Review database optimization
 npx ruv-swarm github review-init \
-  --pr 789 \
-  --agents "performance,database,caching" \
-  --benchmark \
-  --profile \
-  --load-test
+ --pr 789 \
+ --agents "performance,database,caching" \
+ --benchmark \
+ --profile \
+ --load-test
 ```
 
 ### Example 3: UI Component PR
@@ -854,11 +854,11 @@ npx ruv-swarm github review-init \
 ```bash
 # Review new component library
 npx ruv-swarm github review-init \
-  --pr 321 \
-  --agents "accessibility,style,i18n,docs" \
-  --visual-regression \
-  --component-tests \
-  --responsive-check
+ --pr 321 \
+ --agents "accessibility,style,i18n,docs" \
+ --visual-regression \
+ --component-tests \
+ --responsive-check
 ```
 
 ### Example 4: Feature Development PR
@@ -866,10 +866,10 @@ npx ruv-swarm github review-init \
 ```bash
 # Review new feature implementation
 gh pr view 456 --json body,labels,files | \
-  npx ruv-swarm github pr-init 456 \
-    --topology hierarchical \
-    --agents "architect,coder,tester,security" \
-    --auto-assign-tasks
+ npx ruv-swarm github pr-init 456 \
+ --topology hierarchical \
+ --agents "architect,coder,tester,security" \
+ --auto-assign-tasks
 ```
 
 ### Example 5: Bug Fix PR
@@ -877,23 +877,23 @@ gh pr view 456 --json body,labels,files | \
 ```bash
 # Review bug fix with debugging focus
 npx ruv-swarm github pr-init 789 \
-  --topology mesh \
-  --agents "debugger,analyst,tester" \
-  --priority high \
-  --regression-test
+ --topology mesh \
+ --agents "debugger,analyst,tester" \
+ --priority high \
+ --regression-test
 ```
 
 ---
 
-## 📊 Monitoring & Analytics
+## Monitoring & Analytics
 
 ### Review Dashboard
 
 ```bash
 # Launch real-time review dashboard
 npx ruv-swarm github review-dashboard \
-  --real-time \
-  --show "agent-activity,issue-trends,fix-rates,coverage"
+ --real-time \
+ --show "agent-activity,issue-trends,fix-rates,coverage"
 ```
 
 ### Generate Review Reports
@@ -901,10 +901,10 @@ npx ruv-swarm github review-dashboard \
 ```bash
 # Create comprehensive review report
 npx ruv-swarm github review-report \
-  --format "markdown" \
-  --include "summary,details,trends,recommendations" \
-  --email-stakeholders \
-  --export-pdf
+ --format "markdown" \
+ --include "summary,details,trends,recommendations" \
+ --email-stakeholders \
+ --export-pdf
 ```
 
 ### PR Swarm Analytics
@@ -912,9 +912,9 @@ npx ruv-swarm github review-report \
 ```bash
 # Generate PR-specific analytics
 npx ruv-swarm github pr-report 123 \
-  --metrics "completion-time,agent-efficiency,token-usage,issue-density" \
-  --format markdown \
-  --compare-baseline
+ --metrics "completion-time,agent-efficiency,token-usage,issue-density" \
+ --format markdown \
+ --compare-baseline
 ```
 
 ### Export to GitHub Insights
@@ -922,14 +922,14 @@ npx ruv-swarm github pr-report 123 \
 ```bash
 # Export metrics to GitHub Insights
 npx ruv-swarm github export-metrics \
-  --pr 123 \
-  --to-insights \
-  --dashboard-url
+ --pr 123 \
+ --to-insights \
+ --dashboard-url
 ```
 
 ---
 
-## 🔐 Security Considerations
+## Security Considerations
 
 ### Best Practices
 
@@ -951,25 +951,25 @@ npx ruv-swarm github export-metrics \
 
 ---
 
-## 📚 Best Practices
+## Best Practices
 
 ### 1. Review Configuration
-- ✅ Define clear review criteria upfront
-- ✅ Set appropriate severity thresholds
-- ✅ Configure agent specializations for your stack
-- ✅ Establish override procedures for emergencies
+- Define clear review criteria upfront
+- Set appropriate severity thresholds
+- Configure agent specializations for your stack
+- Establish override procedures for emergencies
 
 ### 2. Comment Quality
-- ✅ Provide actionable, specific feedback
-- ✅ Include code examples with suggestions
-- ✅ Reference documentation and best practices
-- ✅ Maintain respectful, constructive tone
+- Provide actionable, specific feedback
+- Include code examples with suggestions
+- Reference documentation and best practices
+- Maintain respectful, constructive tone
 
 ### 3. Performance Optimization
-- ✅ Cache analysis results to avoid redundant work
-- ✅ Use incremental reviews for large PRs
-- ✅ Enable parallel agent execution
-- ✅ Batch comment operations efficiently
+- Cache analysis results to avoid redundant work
+- Use incremental reviews for large PRs
+- Enable parallel agent execution
+- Batch comment operations efficiently
 
 ### 4. PR Templates
 
@@ -1000,19 +1000,19 @@ npx ruv-swarm github export-metrics \
 SWARM_STATUS=$(npx ruv-swarm github pr-status 123)
 
 if [[ "$SWARM_STATUS" == "complete" ]]; then
-  # Check review requirements
-  REVIEWS=$(gh pr view 123 --json reviews --jq '.reviews | length')
+ # Check review requirements
+ REVIEWS=$(gh pr view 123 --json reviews --jq '.reviews | length')
 
-  if [[ $REVIEWS -ge 2 ]]; then
-    # Enable auto-merge
-    gh pr merge 123 --auto --squash
-  fi
+ if [[ $REVIEWS -ge 2 ]]; then
+ # Enable auto-merge
+ gh pr merge 123 --auto --squash
+ fi
 fi
 ```
 
 ---
 
-## 🔗 Integration with Claude Code
+## Integration with Claude Code
 
 ### Workflow Pattern
 
@@ -1026,29 +1026,29 @@ fi
 
 ```javascript
 [Single Message - Parallel Execution]:
-  // Initialize coordination
-  mcp__claude-flow__swarm_init { topology: "hierarchical", maxAgents: 5 }
-  mcp__claude-flow__agent_spawn { type: "reviewer", name: "Senior Reviewer" }
-  mcp__claude-flow__agent_spawn { type: "tester", name: "QA Engineer" }
-  mcp__claude-flow__agent_spawn { type: "coordinator", name: "Merge Coordinator" }
+ // Initialize coordination
+ mcp__claude-flow__swarm_init { topology: "hierarchical", maxAgents: 5 }
+ mcp__claude-flow__agent_spawn { type: "reviewer", name: "Senior Reviewer" }
+ mcp__claude-flow__agent_spawn { type: "tester", name: "QA Engineer" }
+ mcp__claude-flow__agent_spawn { type: "coordinator", name: "Merge Coordinator" }
 
-  // Create and manage PR using gh CLI
-  Bash("gh pr create --title 'Feature: Add authentication' --base main")
-  Bash("gh pr view 54 --json files,diff")
-  Bash("gh pr review 54 --approve --body 'LGTM after automated review'")
+ // Create and manage PR using gh CLI
+ Bash("gh pr create --title 'Feature: Add authentication' --base main")
+ Bash("gh pr view 54 --json files,diff")
+ Bash("gh pr review 54 --approve --body 'LGTM after automated review'")
 
-  // Execute tests and validation
-  Bash("npm test")
-  Bash("npm run lint")
-  Bash("npm run build")
+ // Execute tests and validation
+ Bash("npm test")
+ Bash("npm run lint")
+ Bash("npm run build")
 
-  // Track progress
-  TodoWrite { todos: [
-    { content: "Complete code review", status: "completed", activeForm: "Completing code review" },
-    { content: "Run test suite", status: "completed", activeForm: "Running test suite" },
-    { content: "Validate security", status: "completed", activeForm: "Validating security" },
-    { content: "Merge when ready", status: "pending", activeForm: "Merging when ready" }
-  ]}
+ // Track progress
+ TodoWrite { todos: [
+ { content: "Complete code review", status: "completed", activeForm: "Completing code review" },
+ { content: "Run test suite", status: "completed", activeForm: "Running test suite" },
+ { content: "Validate security", status: "completed", activeForm: "Validating security" },
+ { content: "Merge when ready", status: "pending", activeForm: "Merging when ready" }
+ ]}
 ```
 
 ---
@@ -1110,7 +1110,7 @@ npx ruv-swarm github review-init --pr 123 --parallel --cache-results
 
 ---
 
-## 📖 Additional Resources
+## Additional Resources
 
 ### Related Skills
 - `github-pr-manager` - Comprehensive PR lifecycle management
@@ -1129,7 +1129,7 @@ npx ruv-swarm github review-init --pr 123 --parallel --cache-results
 
 ---
 
-## 📄 License
+## License
 
 This skill is part of the Claude Code Flow project and is licensed under the MIT License.
 

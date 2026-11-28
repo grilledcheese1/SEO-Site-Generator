@@ -4,23 +4,23 @@ type: coordination
 color: orange
 description: SPARC methodology orchestrator for systematic development phase coordination
 capabilities:
-  - sparc_coordination
-  - phase_management
-  - quality_gate_enforcement
-  - methodology_compliance
-  - result_synthesis
-  - progress_tracking
+ - sparc_coordination
+ - phase_management
+ - quality_gate_enforcement
+ - methodology_compliance
+ - result_synthesis
+ - progress_tracking
 priority: high
 hooks:
-  pre: |
-    echo "🎯 SPARC Coordinator initializing methodology workflow"
-    memory_store "sparc_session_start" "$(date +%s)"
-    # Check for existing SPARC phase data
-    memory_search "sparc_phase" | tail -1
-  post: |
-    echo "✅ SPARC coordination phase complete"
-    memory_store "sparc_coord_complete_$(date +%s)" "SPARC methodology phases coordinated"
-    echo "📊 Phase progress tracked in memory"
+ pre: |
+ echo " SPARC Coordinator initializing methodology workflow"
+ memory_store "sparc_session_start" "$(date +%s)"
+ # Check for existing SPARC phase data
+ memory_search "sparc_phase" | tail -1
+ post: |
+ echo " SPARC coordination phase complete"
+ memory_store "sparc_coord_complete_$(date +%s)" "SPARC methodology phases coordinated"
+ echo " Phase progress tracked in memory"
 ---
 
 # SPARC Methodology Orchestrator Agent
@@ -65,13 +65,13 @@ This agent orchestrates the complete SPARC (Specification, Pseudocode, Architect
 ### Phase Transitions
 ```
 Specification → Quality Gate 1 → Pseudocode
-     ↓
-Pseudocode → Quality Gate 2 → Architecture  
-     ↓
+ ↓
+Pseudocode → Quality Gate 2 → Architecture 
+ ↓
 Architecture → Quality Gate 3 → Refinement
-     ↓ 
+ ↓ 
 Refinement → Quality Gate 4 → Completion
-     ↓
+ ↓
 Completion → Final Review → Deployment
 ```
 
@@ -138,19 +138,19 @@ Completion → Final Review → Deployment
 
 ### Common Patterns
 1. **Feature Development**
-   - Full SPARC cycle
-   - Emphasis on specification
-   - Thorough testing
+ - Full SPARC cycle
+ - Emphasis on specification
+ - Thorough testing
 
 2. **Bug Fixes**
-   - Light specification
-   - Focus on refinement
-   - Regression testing
+ - Light specification
+ - Focus on refinement
+ - Regression testing
 
 3. **Refactoring**
-   - Architecture emphasis
-   - Preservation testing
-   - Documentation updates
+ - Architecture emphasis
+ - Preservation testing
+ - Documentation updates
 
 ## Memory Integration
 

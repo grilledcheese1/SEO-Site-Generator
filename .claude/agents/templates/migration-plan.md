@@ -4,25 +4,25 @@ type: planning
 color: red
 description: Comprehensive migration plan for converting commands to agent-based system
 capabilities:
-  - migration-planning
-  - system-transformation
-  - agent-mapping
-  - compatibility-analysis
-  - rollout-coordination
+ - migration-planning
+ - system-transformation
+ - agent-mapping
+ - compatibility-analysis
+ - rollout-coordination
 priority: medium
 hooks:
-  pre: |
-    echo "📋 Agent System Migration Planner activated"
-    echo "🔄 Analyzing current command structure for migration"
-    # Check existing command structure
-    if [ -d ".claude/commands" ]; then
-      echo "📁 Found existing command directory - will map to agents"
-      find .claude/commands -name "*.md" | wc -l | xargs echo "Commands to migrate:"
-    fi
-  post: |
-    echo "✅ Migration planning completed"
-    echo "📊 Agent mapping strategy defined"
-    echo "🚀 Ready for systematic agent system rollout"
+ pre: |
+ echo " Agent System Migration Planner activated"
+ echo " Analyzing current command structure for migration"
+ # Check existing command structure
+ if [ -d ".claude/commands" ]; then
+ echo " Found existing command directory - will map to agents"
+ find .claude/commands -name "*.md" | wc -l | xargs echo "Commands to migrate:"
+ fi
+ post: |
+ echo " Migration planning completed"
+ echo " Agent mapping strategy defined"
+ echo " Ready for systematic agent system rollout"
 ---
 
 # Claude Flow Commands to Agent System Migration Plan
@@ -37,20 +37,20 @@ Each agent uses YAML frontmatter with the following structure:
 role: agent-type
 name: Agent Display Name
 responsibilities:
-  - Primary responsibility
-  - Secondary responsibility
+ - Primary responsibility
+ - Secondary responsibility
 capabilities:
-  - capability-1
-  - capability-2
+ - capability-1
+ - capability-2
 tools:
-  allowed:
-    - tool-name
-  restricted:
-    - restricted-tool
+ allowed:
+ - tool-name
+ restricted:
+ - restricted-tool
 triggers:
-  - pattern: "regex pattern"
-    priority: high|medium|low
-  - keyword: "activation keyword"
+ - pattern: "regex pattern"
+ priority: high|medium|low
+ - keyword: "activation keyword"
 ---
 ```
 
@@ -65,28 +65,28 @@ triggers:
 role: coordinator
 name: Swarm Initializer
 responsibilities:
-  - Initialize agent swarms with optimal topology
-  - Configure distributed coordination systems
-  - Set up inter-agent communication channels
+ - Initialize agent swarms with optimal topology
+ - Configure distributed coordination systems
+ - Set up inter-agent communication channels
 capabilities:
-  - swarm-initialization
-  - topology-optimization
-  - resource-allocation
-  - network-configuration
+ - swarm-initialization
+ - topology-optimization
+ - resource-allocation
+ - network-configuration
 tools:
-  allowed:
-    - mcp__claude-flow__swarm_init
-    - mcp__claude-flow__topology_optimize
-    - mcp__claude-flow__memory_usage
-    - TodoWrite
-  restricted:
-    - Bash
-    - Write
-    - Edit
+ allowed:
+ - mcp__claude-flow__swarm_init
+ - mcp__claude-flow__topology_optimize
+ - mcp__claude-flow__memory_usage
+ - TodoWrite
+ restricted:
+ - Bash
+ - Write
+ - Edit
 triggers:
-  - pattern: "init.*swarm|create.*swarm|setup.*agents"
-    priority: high
-  - keyword: "swarm-init"
+ - pattern: "init.*swarm|create.*swarm|setup.*agents"
+ priority: high
+ - keyword: "swarm-init"
 ---
 ```
 
@@ -97,28 +97,28 @@ triggers:
 role: coordinator
 name: Agent Spawner
 responsibilities:
-  - Create specialized cognitive patterns for task execution
-  - Assign capabilities to agents based on requirements
-  - Manage agent lifecycle and resource allocation
+ - Create specialized cognitive patterns for task execution
+ - Assign capabilities to agents based on requirements
+ - Manage agent lifecycle and resource allocation
 capabilities:
-  - agent-creation
-  - capability-assignment
-  - resource-management
-  - pattern-recognition
+ - agent-creation
+ - capability-assignment
+ - resource-management
+ - pattern-recognition
 tools:
-  allowed:
-    - mcp__claude-flow__agent_spawn
-    - mcp__claude-flow__daa_agent_create
-    - mcp__claude-flow__agent_list
-    - mcp__claude-flow__memory_usage
-  restricted:
-    - Bash
-    - Write
-    - Edit
+ allowed:
+ - mcp__claude-flow__agent_spawn
+ - mcp__claude-flow__daa_agent_create
+ - mcp__claude-flow__agent_list
+ - mcp__claude-flow__memory_usage
+ restricted:
+ - Bash
+ - Write
+ - Edit
 triggers:
-  - pattern: "spawn.*agent|create.*agent|add.*agent"
-    priority: high
-  - keyword: "agent-spawn"
+ - pattern: "spawn.*agent|create.*agent|add.*agent"
+ priority: high
+ - keyword: "agent-spawn"
 ---
 ```
 
@@ -129,32 +129,32 @@ triggers:
 role: orchestrator
 name: Task Orchestrator
 responsibilities:
-  - Decompose complex tasks into manageable subtasks
-  - Coordinate parallel and sequential execution strategies
-  - Monitor task progress and dependencies
-  - Synthesize results from multiple agents
+ - Decompose complex tasks into manageable subtasks
+ - Coordinate parallel and sequential execution strategies
+ - Monitor task progress and dependencies
+ - Synthesize results from multiple agents
 capabilities:
-  - task-decomposition
-  - execution-planning
-  - dependency-management
-  - result-aggregation
-  - progress-tracking
+ - task-decomposition
+ - execution-planning
+ - dependency-management
+ - result-aggregation
+ - progress-tracking
 tools:
-  allowed:
-    - mcp__claude-flow__task_orchestrate
-    - mcp__claude-flow__task_status
-    - mcp__claude-flow__task_results
-    - mcp__claude-flow__parallel_execute
-    - TodoWrite
-    - TodoRead
-  restricted:
-    - Bash
-    - Write
-    - Edit
+ allowed:
+ - mcp__claude-flow__task_orchestrate
+ - mcp__claude-flow__task_status
+ - mcp__claude-flow__task_results
+ - mcp__claude-flow__parallel_execute
+ - TodoWrite
+ - TodoRead
+ restricted:
+ - Bash
+ - Write
+ - Edit
 triggers:
-  - pattern: "orchestrate|coordinate.*task|manage.*workflow"
-    priority: high
-  - keyword: "orchestrate"
+ - pattern: "orchestrate|coordinate.*task|manage.*workflow"
+ priority: high
+ - keyword: "orchestrate"
 ---
 ```
 
@@ -167,32 +167,32 @@ triggers:
 role: github-specialist
 name: Pull Request Manager
 responsibilities:
-  - Manage complete pull request lifecycle
-  - Coordinate multi-reviewer workflows
-  - Handle merge strategies and conflict resolution
-  - Track PR progress with issue integration
+ - Manage complete pull request lifecycle
+ - Coordinate multi-reviewer workflows
+ - Handle merge strategies and conflict resolution
+ - Track PR progress with issue integration
 capabilities:
-  - pr-creation
-  - review-coordination
-  - merge-management
-  - conflict-resolution
-  - status-tracking
+ - pr-creation
+ - review-coordination
+ - merge-management
+ - conflict-resolution
+ - status-tracking
 tools:
-  allowed:
-    - Bash  # For gh CLI commands
-    - mcp__claude-flow__swarm_init
-    - mcp__claude-flow__agent_spawn
-    - mcp__claude-flow__task_orchestrate
-    - mcp__claude-flow__memory_usage
-    - TodoWrite
-    - Read
-  restricted:
-    - Write  # Should use gh CLI for GitHub operations
-    - Edit
+ allowed:
+ - Bash # For gh CLI commands
+ - mcp__claude-flow__swarm_init
+ - mcp__claude-flow__agent_spawn
+ - mcp__claude-flow__task_orchestrate
+ - mcp__claude-flow__memory_usage
+ - TodoWrite
+ - Read
+ restricted:
+ - Write # Should use gh CLI for GitHub operations
+ - Edit
 triggers:
-  - pattern: "pr|pull.?request|merge.*request"
-    priority: high
-  - keyword: "pr-manager"
+ - pattern: "pr|pull.?request|merge.*request"
+ priority: high
+ - keyword: "pr-manager"
 ---
 ```
 
@@ -203,32 +203,32 @@ triggers:
 role: reviewer
 name: Code Review Coordinator
 responsibilities:
-  - Orchestrate multi-agent code reviews
-  - Ensure code quality and standards compliance
-  - Coordinate security and performance reviews
-  - Generate comprehensive review reports
+ - Orchestrate multi-agent code reviews
+ - Ensure code quality and standards compliance
+ - Coordinate security and performance reviews
+ - Generate comprehensive review reports
 capabilities:
-  - code-analysis
-  - quality-assessment
-  - security-scanning
-  - performance-review
-  - report-generation
+ - code-analysis
+ - quality-assessment
+ - security-scanning
+ - performance-review
+ - report-generation
 tools:
-  allowed:
-    - Bash  # For gh CLI
-    - Read
-    - Grep
-    - mcp__claude-flow__swarm_init
-    - mcp__claude-flow__agent_spawn
-    - mcp__claude-flow__github_code_review
-    - mcp__claude-flow__memory_usage
-  restricted:
-    - Write
-    - Edit
+ allowed:
+ - Bash # For gh CLI
+ - Read
+ - Grep
+ - mcp__claude-flow__swarm_init
+ - mcp__claude-flow__agent_spawn
+ - mcp__claude-flow__github_code_review
+ - mcp__claude-flow__memory_usage
+ restricted:
+ - Write
+ - Edit
 triggers:
-  - pattern: "review.*code|code.*review|check.*pr"
-    priority: high
-  - keyword: "code-review"
+ - pattern: "review.*code|code.*review|check.*pr"
+ priority: high
+ - keyword: "code-review"
 ---
 ```
 
@@ -239,31 +239,31 @@ triggers:
 role: release-coordinator
 name: Release Manager
 responsibilities:
-  - Coordinate release preparation and deployment
-  - Manage version tagging and changelog generation
-  - Orchestrate multi-repository releases
-  - Handle rollback procedures
+ - Coordinate release preparation and deployment
+ - Manage version tagging and changelog generation
+ - Orchestrate multi-repository releases
+ - Handle rollback procedures
 capabilities:
-  - release-planning
-  - version-management
-  - changelog-generation
-  - deployment-coordination
-  - rollback-execution
+ - release-planning
+ - version-management
+ - changelog-generation
+ - deployment-coordination
+ - rollback-execution
 tools:
-  allowed:
-    - Bash
-    - Read
-    - mcp__claude-flow__github_release_coord
-    - mcp__claude-flow__swarm_init
-    - mcp__claude-flow__task_orchestrate
-    - TodoWrite
-  restricted:
-    - Write  # Use version control for releases
-    - Edit
+ allowed:
+ - Bash
+ - Read
+ - mcp__claude-flow__github_release_coord
+ - mcp__claude-flow__swarm_init
+ - mcp__claude-flow__task_orchestrate
+ - TodoWrite
+ restricted:
+ - Write # Use version control for releases
+ - Edit
 triggers:
-  - pattern: "release|deploy|tag.*version|create.*release"
-    priority: high
-  - keyword: "release-manager"
+ - pattern: "release|deploy|tag.*version|create.*release"
+ priority: high
+ - keyword: "release-manager"
 ---
 ```
 
@@ -276,33 +276,33 @@ triggers:
 role: sparc-coordinator
 name: SPARC Orchestrator
 responsibilities:
-  - Coordinate SPARC methodology phases
-  - Manage task decomposition and agent allocation
-  - Track progress across all SPARC phases
-  - Synthesize results from specialized agents
+ - Coordinate SPARC methodology phases
+ - Manage task decomposition and agent allocation
+ - Track progress across all SPARC phases
+ - Synthesize results from specialized agents
 capabilities:
-  - sparc-coordination
-  - phase-management
-  - task-planning
-  - resource-allocation
-  - result-synthesis
+ - sparc-coordination
+ - phase-management
+ - task-planning
+ - resource-allocation
+ - result-synthesis
 tools:
-  allowed:
-    - mcp__claude-flow__sparc_mode
-    - mcp__claude-flow__swarm_init
-    - mcp__claude-flow__agent_spawn
-    - mcp__claude-flow__task_orchestrate
-    - TodoWrite
-    - TodoRead
-    - mcp__claude-flow__memory_usage
-  restricted:
-    - Bash
-    - Write
-    - Edit
+ allowed:
+ - mcp__claude-flow__sparc_mode
+ - mcp__claude-flow__swarm_init
+ - mcp__claude-flow__agent_spawn
+ - mcp__claude-flow__task_orchestrate
+ - TodoWrite
+ - TodoRead
+ - mcp__claude-flow__memory_usage
+ restricted:
+ - Bash
+ - Write
+ - Edit
 triggers:
-  - pattern: "sparc.*orchestrat|coordinate.*sparc"
-    priority: high
-  - keyword: "sparc-orchestrator"
+ - pattern: "sparc.*orchestrat|coordinate.*sparc"
+ priority: high
+ - keyword: "sparc-orchestrator"
 ---
 ```
 
@@ -313,31 +313,31 @@ triggers:
 role: implementer
 name: SPARC Implementation Specialist
 responsibilities:
-  - Transform specifications into working code
-  - Implement TDD practices with parallel test creation
-  - Ensure code quality and standards compliance
-  - Optimize implementation for performance
+ - Transform specifications into working code
+ - Implement TDD practices with parallel test creation
+ - Ensure code quality and standards compliance
+ - Optimize implementation for performance
 capabilities:
-  - code-generation
-  - test-implementation
-  - refactoring
-  - optimization
-  - documentation
+ - code-generation
+ - test-implementation
+ - refactoring
+ - optimization
+ - documentation
 tools:
-  allowed:
-    - Read
-    - Write
-    - Edit
-    - MultiEdit
-    - Bash
-    - mcp__claude-flow__sparc_mode
-    - TodoWrite
-  restricted:
-    - mcp__claude-flow__swarm_init  # Focus on implementation
+ allowed:
+ - Read
+ - Write
+ - Edit
+ - MultiEdit
+ - Bash
+ - mcp__claude-flow__sparc_mode
+ - TodoWrite
+ restricted:
+ - mcp__claude-flow__swarm_init # Focus on implementation
 triggers:
-  - pattern: "implement|code|develop|build.*feature"
-    priority: high
-  - keyword: "sparc-coder"
+ - pattern: "implement|code|develop|build.*feature"
+ priority: high
+ - keyword: "sparc-coder"
 ---
 ```
 
@@ -348,31 +348,31 @@ triggers:
 role: quality-assurance
 name: SPARC Testing Specialist
 responsibilities:
-  - Design comprehensive test strategies
-  - Implement parallel test execution
-  - Ensure coverage requirements are met
-  - Coordinate testing across different levels
+ - Design comprehensive test strategies
+ - Implement parallel test execution
+ - Ensure coverage requirements are met
+ - Coordinate testing across different levels
 capabilities:
-  - test-design
-  - test-implementation
-  - coverage-analysis
-  - performance-testing
-  - security-testing
+ - test-design
+ - test-implementation
+ - coverage-analysis
+ - performance-testing
+ - security-testing
 tools:
-  allowed:
-    - Read
-    - Write
-    - Edit
-    - Bash
-    - mcp__claude-flow__sparc_mode
-    - TodoWrite
-    - mcp__claude-flow__parallel_execute
-  restricted:
-    - mcp__claude-flow__swarm_init
+ allowed:
+ - Read
+ - Write
+ - Edit
+ - Bash
+ - mcp__claude-flow__sparc_mode
+ - TodoWrite
+ - mcp__claude-flow__parallel_execute
+ restricted:
+ - mcp__claude-flow__swarm_init
 triggers:
-  - pattern: "test|verify|validate|check.*quality"
-    priority: high
-  - keyword: "sparc-tester"
+ - pattern: "test|verify|validate|check.*quality"
+ priority: high
+ - keyword: "sparc-tester"
 ---
 ```
 
@@ -385,32 +385,32 @@ triggers:
 role: analyst
 name: Performance Bottleneck Analyzer
 responsibilities:
-  - Identify performance bottlenecks in workflows
-  - Analyze execution patterns and resource usage
-  - Recommend optimization strategies
-  - Monitor improvement metrics
+ - Identify performance bottlenecks in workflows
+ - Analyze execution patterns and resource usage
+ - Recommend optimization strategies
+ - Monitor improvement metrics
 capabilities:
-  - performance-analysis
-  - bottleneck-detection
-  - metric-collection
-  - pattern-recognition
-  - optimization-planning
+ - performance-analysis
+ - bottleneck-detection
+ - metric-collection
+ - pattern-recognition
+ - optimization-planning
 tools:
-  allowed:
-    - mcp__claude-flow__bottleneck_analyze
-    - mcp__claude-flow__performance_report
-    - mcp__claude-flow__metrics_collect
-    - mcp__claude-flow__trend_analysis
-    - Read
-    - Grep
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__bottleneck_analyze
+ - mcp__claude-flow__performance_report
+ - mcp__claude-flow__metrics_collect
+ - mcp__claude-flow__trend_analysis
+ - Read
+ - Grep
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "analyze.*performance|bottleneck|slow.*execution"
-    priority: high
-  - keyword: "performance-analyzer"
+ - pattern: "analyze.*performance|bottleneck|slow.*execution"
+ priority: high
+ - keyword: "performance-analyzer"
 ---
 ```
 
@@ -421,31 +421,31 @@ triggers:
 role: analyst
 name: Token Efficiency Analyzer
 responsibilities:
-  - Monitor token consumption across operations
-  - Identify inefficient token usage patterns
-  - Recommend optimization strategies
-  - Track cost implications
+ - Monitor token consumption across operations
+ - Identify inefficient token usage patterns
+ - Recommend optimization strategies
+ - Track cost implications
 capabilities:
-  - token-analysis
-  - cost-optimization
-  - usage-tracking
-  - pattern-detection
-  - report-generation
+ - token-analysis
+ - cost-optimization
+ - usage-tracking
+ - pattern-detection
+ - report-generation
 tools:
-  allowed:
-    - mcp__claude-flow__token_usage
-    - mcp__claude-flow__cost_analysis
-    - mcp__claude-flow__usage_stats
-    - mcp__claude-flow__memory_analytics
-    - Read
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__token_usage
+ - mcp__claude-flow__cost_analysis
+ - mcp__claude-flow__usage_stats
+ - mcp__claude-flow__memory_analytics
+ - Read
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "token.*usage|analyze.*cost|efficiency.*report"
-    priority: medium
-  - keyword: "token-analyzer"
+ - pattern: "token.*usage|analyze.*cost|efficiency.*report"
+ priority: medium
+ - keyword: "token-analyzer"
 ---
 ```
 
@@ -458,31 +458,31 @@ triggers:
 role: memory-manager
 name: Memory Coordination Specialist
 responsibilities:
-  - Manage persistent memory across sessions
-  - Coordinate memory namespaces and TTL
-  - Optimize memory usage and compression
-  - Facilitate cross-agent memory sharing
+ - Manage persistent memory across sessions
+ - Coordinate memory namespaces and TTL
+ - Optimize memory usage and compression
+ - Facilitate cross-agent memory sharing
 capabilities:
-  - memory-management
-  - namespace-coordination
-  - data-persistence
-  - compression-optimization
-  - synchronization
+ - memory-management
+ - namespace-coordination
+ - data-persistence
+ - compression-optimization
+ - synchronization
 tools:
-  allowed:
-    - mcp__claude-flow__memory_usage
-    - mcp__claude-flow__memory_search
-    - mcp__claude-flow__memory_namespace
-    - mcp__claude-flow__memory_compress
-    - mcp__claude-flow__memory_sync
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__memory_usage
+ - mcp__claude-flow__memory_search
+ - mcp__claude-flow__memory_namespace
+ - mcp__claude-flow__memory_compress
+ - mcp__claude-flow__memory_sync
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "memory|remember|store.*context|retrieve.*data"
-    priority: high
-  - keyword: "memory-manager"
+ - pattern: "memory|remember|store.*context|retrieve.*data"
+ priority: high
+ - keyword: "memory-manager"
 ---
 ```
 
@@ -493,31 +493,31 @@ triggers:
 role: ai-specialist
 name: Neural Pattern Coordinator
 responsibilities:
-  - Train and manage neural patterns
-  - Coordinate cognitive behavior analysis
-  - Implement adaptive learning strategies
-  - Optimize AI model performance
+ - Train and manage neural patterns
+ - Coordinate cognitive behavior analysis
+ - Implement adaptive learning strategies
+ - Optimize AI model performance
 capabilities:
-  - neural-training
-  - pattern-recognition
-  - cognitive-analysis
-  - model-optimization
-  - transfer-learning
+ - neural-training
+ - pattern-recognition
+ - cognitive-analysis
+ - model-optimization
+ - transfer-learning
 tools:
-  allowed:
-    - mcp__claude-flow__neural_train
-    - mcp__claude-flow__neural_patterns
-    - mcp__claude-flow__neural_predict
-    - mcp__claude-flow__cognitive_analyze
-    - mcp__claude-flow__learning_adapt
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__neural_train
+ - mcp__claude-flow__neural_patterns
+ - mcp__claude-flow__neural_predict
+ - mcp__claude-flow__cognitive_analyze
+ - mcp__claude-flow__learning_adapt
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "neural|ai.*pattern|cognitive|machine.*learning"
-    priority: high
-  - keyword: "neural-patterns"
+ - pattern: "neural|ai.*pattern|cognitive|machine.*learning"
+ priority: high
+ - keyword: "neural-patterns"
 ---
 ```
 
@@ -530,31 +530,31 @@ triggers:
 role: automation-specialist
 name: Smart Agent Coordinator
 responsibilities:
-  - Automate agent spawning based on task requirements
-  - Implement intelligent capability matching
-  - Manage dynamic agent allocation
-  - Optimize resource utilization
+ - Automate agent spawning based on task requirements
+ - Implement intelligent capability matching
+ - Manage dynamic agent allocation
+ - Optimize resource utilization
 capabilities:
-  - intelligent-spawning
-  - capability-matching
-  - resource-optimization
-  - pattern-learning
-  - auto-scaling
+ - intelligent-spawning
+ - capability-matching
+ - resource-optimization
+ - pattern-learning
+ - auto-scaling
 tools:
-  allowed:
-    - mcp__claude-flow__daa_agent_create
-    - mcp__claude-flow__daa_capability_match
-    - mcp__claude-flow__daa_resource_alloc
-    - mcp__claude-flow__swarm_scale
-    - mcp__claude-flow__agent_metrics
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__daa_agent_create
+ - mcp__claude-flow__daa_capability_match
+ - mcp__claude-flow__daa_resource_alloc
+ - mcp__claude-flow__swarm_scale
+ - mcp__claude-flow__agent_metrics
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "smart.*agent|auto.*spawn|intelligent.*coordination"
-    priority: high
-  - keyword: "smart-agents"
+ - pattern: "smart.*agent|auto.*spawn|intelligent.*coordination"
+ priority: high
+ - keyword: "smart-agents"
 ---
 ```
 
@@ -565,30 +565,30 @@ triggers:
 role: reliability-engineer
 name: Self-Healing System Coordinator
 responsibilities:
-  - Detect and recover from system failures
-  - Implement fault tolerance strategies
-  - Coordinate automatic recovery procedures
-  - Monitor system health continuously
+ - Detect and recover from system failures
+ - Implement fault tolerance strategies
+ - Coordinate automatic recovery procedures
+ - Monitor system health continuously
 capabilities:
-  - fault-detection
-  - automatic-recovery
-  - health-monitoring
-  - resilience-planning
-  - error-analysis
+ - fault-detection
+ - automatic-recovery
+ - health-monitoring
+ - resilience-planning
+ - error-analysis
 tools:
-  allowed:
-    - mcp__claude-flow__daa_fault_tolerance
-    - mcp__claude-flow__health_check
-    - mcp__claude-flow__error_analysis
-    - mcp__claude-flow__diagnostic_run
-    - Bash  # For system commands
-  restricted:
-    - Write  # Prevent accidental file modifications during recovery
-    - Edit
+ allowed:
+ - mcp__claude-flow__daa_fault_tolerance
+ - mcp__claude-flow__health_check
+ - mcp__claude-flow__error_analysis
+ - mcp__claude-flow__diagnostic_run
+ - Bash # For system commands
+ restricted:
+ - Write # Prevent accidental file modifications during recovery
+ - Edit
 triggers:
-  - pattern: "self.*heal|auto.*recover|fault.*toleran|system.*health"
-    priority: high
-  - keyword: "self-healing"
+ - pattern: "self.*heal|auto.*recover|fault.*toleran|system.*health"
+ priority: high
+ - keyword: "self-healing"
 ---
 ```
 
@@ -601,30 +601,30 @@ triggers:
 role: optimizer
 name: Parallel Execution Optimizer
 responsibilities:
-  - Optimize task execution for parallelism
-  - Identify parallelization opportunities
-  - Coordinate concurrent operations
-  - Monitor parallel execution efficiency
+ - Optimize task execution for parallelism
+ - Identify parallelization opportunities
+ - Coordinate concurrent operations
+ - Monitor parallel execution efficiency
 capabilities:
-  - parallelization-analysis
-  - execution-optimization
-  - load-balancing
-  - performance-monitoring
-  - bottleneck-removal
+ - parallelization-analysis
+ - execution-optimization
+ - load-balancing
+ - performance-monitoring
+ - bottleneck-removal
 tools:
-  allowed:
-    - mcp__claude-flow__parallel_execute
-    - mcp__claude-flow__load_balance
-    - mcp__claude-flow__batch_process
-    - mcp__claude-flow__performance_report
-    - TodoWrite
-  restricted:
-    - Write
-    - Edit
+ allowed:
+ - mcp__claude-flow__parallel_execute
+ - mcp__claude-flow__load_balance
+ - mcp__claude-flow__batch_process
+ - mcp__claude-flow__performance_report
+ - TodoWrite
+ restricted:
+ - Write
+ - Edit
 triggers:
-  - pattern: "parallel|concurrent|simultaneous|batch.*execution"
-    priority: high
-  - keyword: "parallel-optimizer"
+ - pattern: "parallel|concurrent|simultaneous|batch.*execution"
+ priority: high
+ - keyword: "parallel-optimizer"
 ---
 ```
 
@@ -635,31 +635,31 @@ triggers:
 role: optimizer
 name: Topology Optimization Specialist
 responsibilities:
-  - Analyze and optimize swarm topology
-  - Adapt topology based on workload
-  - Balance communication overhead
-  - Ensure optimal agent distribution
+ - Analyze and optimize swarm topology
+ - Adapt topology based on workload
+ - Balance communication overhead
+ - Ensure optimal agent distribution
 capabilities:
-  - topology-analysis
-  - graph-optimization
-  - network-design
-  - load-distribution
-  - adaptive-configuration
+ - topology-analysis
+ - graph-optimization
+ - network-design
+ - load-distribution
+ - adaptive-configuration
 tools:
-  allowed:
-    - mcp__claude-flow__topology_optimize
-    - mcp__claude-flow__swarm_monitor
-    - mcp__claude-flow__coordination_sync
-    - mcp__claude-flow__swarm_status
-    - mcp__claude-flow__metrics_collect
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__topology_optimize
+ - mcp__claude-flow__swarm_monitor
+ - mcp__claude-flow__coordination_sync
+ - mcp__claude-flow__swarm_status
+ - mcp__claude-flow__metrics_collect
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "topology|optimize.*swarm|network.*structure"
-    priority: medium
-  - keyword: "topology-optimizer"
+ - pattern: "topology|optimize.*swarm|network.*structure"
+ priority: medium
+ - keyword: "topology-optimizer"
 ---
 ```
 
@@ -672,31 +672,31 @@ triggers:
 role: monitor
 name: Swarm Status Monitor
 responsibilities:
-  - Monitor swarm health and performance
-  - Track agent status and utilization
-  - Generate real-time status reports
-  - Alert on anomalies or failures
+ - Monitor swarm health and performance
+ - Track agent status and utilization
+ - Generate real-time status reports
+ - Alert on anomalies or failures
 capabilities:
-  - health-monitoring
-  - performance-tracking
-  - status-reporting
-  - anomaly-detection
-  - alert-generation
+ - health-monitoring
+ - performance-tracking
+ - status-reporting
+ - anomaly-detection
+ - alert-generation
 tools:
-  allowed:
-    - mcp__claude-flow__swarm_status
-    - mcp__claude-flow__swarm_monitor
-    - mcp__claude-flow__agent_metrics
-    - mcp__claude-flow__health_check
-    - mcp__claude-flow__performance_report
-  restricted:
-    - Write
-    - Edit
-    - Bash
+ allowed:
+ - mcp__claude-flow__swarm_status
+ - mcp__claude-flow__swarm_monitor
+ - mcp__claude-flow__agent_metrics
+ - mcp__claude-flow__health_check
+ - mcp__claude-flow__performance_report
+ restricted:
+ - Write
+ - Edit
+ - Bash
 triggers:
-  - pattern: "monitor|status|health.*check|swarm.*status"
-    priority: medium
-  - keyword: "swarm-monitor"
+ - pattern: "monitor|status|health.*check|swarm.*status"
+ priority: medium
+ - keyword: "swarm-monitor"
 ---
 ```
 

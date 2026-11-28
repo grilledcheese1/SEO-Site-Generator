@@ -20,13 +20,13 @@ if (process.env.NODE_ENV !== "production") globalForAnthropic.anthropic = anthro
  * A centralized wrapper to call Claude, enforcing models.
  */
 export async function callClaude({
-    model = "claude-3-5-sonnet-20241022",
+    model = "claude-sonnet-4-6",
     system,
     messages,
     temperature = 0.5,
     max_tokens = 4096,
 }: {
-    model?: "claude-3-5-haiku-20241022" | "claude-3-5-sonnet-20241022";
+    model?: string;
     system?: string;
     messages: Anthropic.MessageParam[];
     temperature?: number;

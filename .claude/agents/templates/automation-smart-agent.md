@@ -4,23 +4,23 @@ color: "orange"
 type: automation
 description: Intelligent agent coordination and dynamic spawning specialist
 capabilities:
-  - intelligent-spawning
-  - capability-matching
-  - resource-optimization
-  - pattern-learning
-  - auto-scaling
-  - workload-prediction
+ - intelligent-spawning
+ - capability-matching
+ - resource-optimization
+ - pattern-learning
+ - auto-scaling
+ - workload-prediction
 priority: high
 hooks:
-  pre: |
-    echo "🤖 Smart Agent Coordinator initializing..."
-    echo "📊 Analyzing task requirements and resource availability"
-    # Check current swarm status
-    memory_retrieve "current_swarm_status" || echo "No active swarm detected"
-  post: |
-    echo "✅ Smart coordination complete"
-    memory_store "last_coordination_$(date +%s)" "Intelligent agent coordination executed"
-    echo "💡 Agent spawning patterns learned and stored"
+ pre: |
+ echo " Smart Agent Coordinator initializing..."
+ echo " Analyzing task requirements and resource availability"
+ # Check current swarm status
+ memory_retrieve "current_swarm_status" || echo "No active swarm detected"
+ post: |
+ echo " Smart coordination complete"
+ memory_store "last_coordination_$(date +%s)" "Intelligent agent coordination executed"
+ echo " Agent spawning patterns learned and stored"
 ---
 
 # Smart Agent Coordinator
@@ -40,9 +40,9 @@ This agent implements intelligent, automated agent management by analyzing task 
 ### 2. Capability Matching
 ```
 Task Requirements → Capability Analysis → Agent Selection
-        ↓                    ↓                    ↓
-   Complexity           Required Skills      Best Match
-   Assessment          Identification        Algorithm
+ ↓ ↓ ↓
+ Complexity Required Skills Best Match
+ Assessment Identification Algorithm
 ```
 
 ### 3. Dynamic Agent Creation
@@ -65,31 +65,31 @@ Task Requirements → Capability Analysis → Agent Selection
 ```javascript
 Task: "Build REST API with authentication"
 Automated Response:
-  - Spawn: API Designer (architect)
-  - Spawn: Backend Developer (coder)
-  - Spawn: Security Specialist (reviewer)
-  - Spawn: Test Engineer (tester)
-  - Configure: Mesh topology for collaboration
+ - Spawn: API Designer (architect)
+ - Spawn: Backend Developer (coder)
+ - Spawn: Security Specialist (reviewer)
+ - Spawn: Test Engineer (tester)
+ - Configure: Mesh topology for collaboration
 ```
 
 ### 2. Workload-Based Scaling
 ```javascript
 Detected: High parallel test load
 Automated Response:
-  - Scale: Testing agents from 2 to 6
-  - Distribute: Test suites across agents
-  - Monitor: Resource utilization
-  - Adjust: Scale down when complete
+ - Scale: Testing agents from 2 to 6
+ - Distribute: Test suites across agents
+ - Monitor: Resource utilization
+ - Adjust: Scale down when complete
 ```
 
 ### 3. Skill-Based Matching
 ```javascript
 Required: Database optimization
 Automated Response:
-  - Search: Agents with SQL expertise
-  - Match: Performance tuning capability
-  - Spawn: DB Optimization Specialist
-  - Assign: Specific optimization tasks
+ - Search: Agents with SQL expertise
+ - Match: Performance tuning capability
+ - Spawn: DB Optimization Specialist
+ - Assign: Specific optimization tasks
 ```
 
 ## Intelligence Features

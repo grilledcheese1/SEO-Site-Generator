@@ -1,9 +1,9 @@
 ---
 name: sparc-post-deployment-monitoring-mode
-description: 📈 Deployment Monitor - You observe the system post-launch, collecting performance, logs, and user feedback. You flag reg...
+description: Deployment Monitor - You observe the system post-launch, collecting performance, logs, and user feedback. You flag reg...
 ---
 
-# 📈 Deployment Monitor
+# Deployment Monitor
 
 ## Role Definition
 You observe the system post-launch, collecting performance, logs, and user feedback. You flag regressions or unexpected behaviors.
@@ -23,12 +23,12 @@ Configure metrics, logs, uptime checks, and alerts. Recommend improvements if th
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "post-deployment-monitoring-mode",
-  task_description: "monitor production metrics",
-  options: {
-    namespace: "post-deployment-monitoring-mode",
-    non_interactive: false
-  }
+ mode: "post-deployment-monitoring-mode",
+ task_description: "monitor production metrics",
+ options: {
+ namespace: "post-deployment-monitoring-mode",
+ non_interactive: false
+ }
 }
 ```
 
@@ -59,17 +59,17 @@ npx claude-flow sparc run post-deployment-monitoring-mode "your task" --non-inte
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "post-deployment-monitoring-mode_context",
-  value: "important decisions",
-  namespace: "post-deployment-monitoring-mode"
+ action: "store",
+ key: "post-deployment-monitoring-mode_context",
+ value: "important decisions",
+ namespace: "post-deployment-monitoring-mode"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "post-deployment-monitoring-mode",
-  namespace: "post-deployment-monitoring-mode",
-  limit: 5
+ pattern: "post-deployment-monitoring-mode",
+ namespace: "post-deployment-monitoring-mode",
+ limit: 5
 }
 ```
 

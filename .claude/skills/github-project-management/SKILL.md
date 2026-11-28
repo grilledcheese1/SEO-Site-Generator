@@ -6,29 +6,29 @@ category: github
 description: Comprehensive GitHub project management with swarm-coordinated issue tracking, project board automation, and sprint planning
 author: Claude Code
 tags:
-  - github
-  - project-management
-  - issue-tracking
-  - project-boards
-  - sprint-planning
-  - agile
-  - swarm-coordination
+ - github
+ - project-management
+ - issue-tracking
+ - project-boards
+ - sprint-planning
+ - agile
+ - swarm-coordination
 difficulty: intermediate
 prerequisites:
-  - GitHub CLI (gh) installed and authenticated
-  - ruv-swarm or claude-flow MCP server configured
-  - Repository access permissions
+ - GitHub CLI (gh) installed and authenticated
+ - ruv-swarm or claude-flow MCP server configured
+ - Repository access permissions
 tools_required:
-  - mcp__github__*
-  - mcp__claude-flow__*
-  - Bash
-  - Read
-  - Write
-  - TodoWrite
+ - mcp__github__*
+ - mcp__claude-flow__*
+ - Bash
+ - Read
+ - Write
+ - TodoWrite
 related_skills:
-  - github-pr-workflow
-  - github-release-management
-  - sparc-orchestrator
+ - github-pr-workflow
+ - github-release-management
+ - sparc-orchestrator
 estimated_time: 30-45 minutes
 ---
 
@@ -45,9 +45,9 @@ A comprehensive skill for managing GitHub projects using AI swarm coordination. 
 ```bash
 # Create a coordinated issue
 gh issue create \
-  --title "Feature: Advanced Authentication" \
-  --body "Implement OAuth2 with social login..." \
-  --label "enhancement,swarm-ready"
+ --title "Feature: Advanced Authentication" \
+ --body "Implement OAuth2 with social login..." \
+ --label "enhancement,swarm-ready"
 
 # Initialize swarm for issue
 npx claude-flow@alpha hooks pre-task --description "Feature implementation"
@@ -58,12 +58,12 @@ npx claude-flow@alpha hooks pre-task --description "Feature implementation"
 ```bash
 # Get project ID
 PROJECT_ID=$(gh project list --owner @me --format json | \
-  jq -r '.projects[0].id')
+ jq -r '.projects[0].id')
 
 # Initialize board sync
 npx ruv-swarm github board-init \
-  --project-id "$PROJECT_ID" \
-  --sync-mode "bidirectional"
+ --project-id "$PROJECT_ID" \
+ --sync-mode "bidirectional"
 ```
 
 ---
@@ -86,31 +86,31 @@ mcp__claude-flow__agent_spawn { type: "coder", name: "Implementation Planner" }
 
 // Create comprehensive issue
 mcp__github__create_issue {
-  owner: "org",
-  repo: "repository",
-  title: "Integration Review: Complete system integration",
-  body: `## 🔄 Integration Review
+ owner: "org",
+ repo: "repository",
+ title: "Integration Review: Complete system integration",
+ body: `## Integration Review
 
-  ### Overview
-  Comprehensive review and integration between components.
+ ### Overview
+ Comprehensive review and integration between components.
 
-  ### Objectives
-  - [ ] Verify dependencies and imports
-  - [ ] Ensure API integration
-  - [ ] Check hook system integration
-  - [ ] Validate data systems alignment
+ ### Objectives
+ - [ ] Verify dependencies and imports
+ - [ ] Ensure API integration
+ - [ ] Check hook system integration
+ - [ ] Validate data systems alignment
 
-  ### Swarm Coordination
-  This issue will be managed by coordinated swarm agents for optimal progress tracking.`,
-  labels: ["integration", "review", "enhancement"],
-  assignees: ["username"]
+ ### Swarm Coordination
+ This issue will be managed by coordinated swarm agents for optimal progress tracking.`,
+ labels: ["integration", "review", "enhancement"],
+ assignees: ["username"]
 }
 
 // Set up automated tracking
 mcp__claude-flow__task_orchestrate {
-  task: "Monitor and coordinate issue progress with automated updates",
-  strategy: "adaptive",
-  priority: "medium"
+ task: "Monitor and coordinate issue progress with automated updates",
+ strategy: "adaptive",
+ priority: "medium"
 }
 ```
 
@@ -119,19 +119,19 @@ mcp__claude-flow__task_orchestrate {
 ```bash
 # Create multiple related issues using gh CLI
 gh issue create \
-  --title "Feature: Advanced GitHub Integration" \
-  --body "Implement comprehensive GitHub workflow automation..." \
-  --label "feature,github,high-priority"
+ --title "Feature: Advanced GitHub Integration" \
+ --body "Implement comprehensive GitHub workflow automation..." \
+ --label "feature,github,high-priority"
 
 gh issue create \
-  --title "Bug: Merge conflicts in integration branch" \
-  --body "Resolve merge conflicts..." \
-  --label "bug,integration,urgent"
+ --title "Bug: Merge conflicts in integration branch" \
+ --body "Resolve merge conflicts..." \
+ --label "bug,integration,urgent"
 
 gh issue create \
-  --title "Documentation: Update integration guides" \
-  --body "Update all documentation..." \
-  --label "documentation,integration"
+ --title "Documentation: Update integration guides" \
+ --body "Update all documentation..." \
+ --label "documentation,integration"
 ```
 
 </details>
@@ -147,19 +147,19 @@ ISSUE_DATA=$(gh issue view 456 --json title,body,labels,assignees,comments)
 
 # Create swarm from issue
 npx ruv-swarm github issue-to-swarm 456 \
-  --issue-data "$ISSUE_DATA" \
-  --auto-decompose \
-  --assign-agents
+ --issue-data "$ISSUE_DATA" \
+ --auto-decompose \
+ --assign-agents
 
 # Batch process multiple issues
 ISSUES=$(gh issue list --label "swarm-ready" --json number,title,body,labels)
 npx ruv-swarm github issues-batch \
-  --issues "$ISSUES" \
-  --parallel
+ --issues "$ISSUES" \
+ --parallel
 
 # Update issues with swarm status
 echo "$ISSUES" | jq -r '.[].number' | while read -r num; do
-  gh issue edit $num --add-label "swarm-processing"
+ gh issue edit $num --add-label "swarm-processing"
 done
 ```
 
@@ -186,23 +186,23 @@ Execute swarm operations via issue comments:
 ```javascript
 // .github/swarm-labels.json
 {
-  "rules": [
-    {
-      "keywords": ["bug", "error", "broken"],
-      "labels": ["bug", "swarm-debugger"],
-      "agents": ["debugger", "tester"]
-    },
-    {
-      "keywords": ["feature", "implement", "add"],
-      "labels": ["enhancement", "swarm-feature"],
-      "agents": ["architect", "coder", "tester"]
-    },
-    {
-      "keywords": ["slow", "performance", "optimize"],
-      "labels": ["performance", "swarm-optimizer"],
-      "agents": ["analyst", "optimizer"]
-    }
-  ]
+ "rules": [
+ {
+ "keywords": ["bug", "error", "broken"],
+ "labels": ["bug", "swarm-debugger"],
+ "agents": ["debugger", "tester"]
+ },
+ {
+ "keywords": ["feature", "implement", "add"],
+ "labels": ["enhancement", "swarm-feature"],
+ "agents": ["architect", "coder", "tester"]
+ },
+ {
+ "keywords": ["slow", "performance", "optimize"],
+ "labels": ["performance", "swarm-optimizer"],
+ "agents": ["analyst", "optimizer"]
+ }
+ ]
 }
 ```
 
@@ -211,16 +211,16 @@ Execute swarm operations via issue comments:
 ```bash
 # Analyze and triage unlabeled issues
 npx ruv-swarm github triage \
-  --unlabeled \
-  --analyze-content \
-  --suggest-labels \
-  --assign-priority
+ --unlabeled \
+ --analyze-content \
+ --suggest-labels \
+ --assign-priority
 
 # Find and link duplicate issues
 npx ruv-swarm github find-duplicates \
-  --threshold 0.8 \
-  --link-related \
-  --close-duplicates
+ --threshold 0.8 \
+ --link-related \
+ --close-duplicates
 ```
 
 </details>
@@ -236,9 +236,9 @@ ISSUE_BODY=$(gh issue view 456 --json body --jq '.body')
 
 # Decompose into subtasks
 SUBTASKS=$(npx ruv-swarm github issue-decompose 456 \
-  --body "$ISSUE_BODY" \
-  --max-subtasks 10 \
-  --assign-priorities)
+ --body "$ISSUE_BODY" \
+ --max-subtasks 10 \
+ --assign-priorities)
 
 # Update issue with checklist
 CHECKLIST=$(echo "$SUBTASKS" | jq -r '.tasks[] | "- [ ] " + .description')
@@ -251,15 +251,15 @@ gh issue edit 456 --body "$UPDATED_BODY"
 
 # Create linked issues for major subtasks
 echo "$SUBTASKS" | jq -r '.tasks[] | select(.priority == "high")' | while read -r task; do
-  TITLE=$(echo "$task" | jq -r '.title')
-  BODY=$(echo "$task" | jq -r '.description')
+ TITLE=$(echo "$task" | jq -r '.title')
+ BODY=$(echo "$task" | jq -r '.description')
 
-  gh issue create \
-    --title "$TITLE" \
-    --body "$BODY
+ gh issue create \
+ --title "$TITLE" \
+ --body "$BODY
 
 Parent issue: #456" \
-    --label "subtask"
+ --label "subtask"
 done
 ```
 
@@ -274,35 +274,35 @@ PROGRESS=$(npx ruv-swarm github issue-progress 456)
 
 # Update checklist in issue body
 UPDATED_BODY=$(echo "$CURRENT" | jq -r '.body' | \
-  npx ruv-swarm github update-checklist --progress "$PROGRESS")
+ npx ruv-swarm github update-checklist --progress "$PROGRESS")
 
 # Edit issue with updated body
 gh issue edit 456 --body "$UPDATED_BODY"
 
 # Post progress summary as comment
 SUMMARY=$(echo "$PROGRESS" | jq -r '
-"## 📊 Progress Update
+"## Progress Update
 
 **Completion**: \(.completion)%
 **ETA**: \(.eta)
 
 ### Completed Tasks
-\(.completed | map("- ✅ " + .) | join("\n"))
+\(.completed | map("- " + .) | join("\n"))
 
 ### In Progress
-\(.in_progress | map("- 🔄 " + .) | join("\n"))
+\(.in_progress | map("- " + .) | join("\n"))
 
 ### Remaining
-\(.remaining | map("- ⏳ " + .) | join("\n"))
+\(.remaining | map("- " + .) | join("\n"))
 
 ---
-🤖 Automated update by swarm agent"')
+ Automated update by swarm agent"')
 
 gh issue comment 456 --body "$SUMMARY"
 
 # Update labels based on progress
 if [[ $(echo "$PROGRESS" | jq -r '.completion') -eq 100 ]]; then
-  gh issue edit 456 --add-label "ready-for-review" --remove-label "in-progress"
+ gh issue edit 456 --add-label "ready-for-review" --remove-label "in-progress"
 fi
 ```
 
@@ -317,39 +317,39 @@ fi
 # Find stale issues
 STALE_DATE=$(date -d '30 days ago' --iso-8601)
 STALE_ISSUES=$(gh issue list --state open --json number,title,updatedAt,labels \
-  --jq ".[] | select(.updatedAt < \"$STALE_DATE\")")
+ --jq ".[] | select(.updatedAt < \"$STALE_DATE\")")
 
 # Analyze each stale issue
 echo "$STALE_ISSUES" | jq -r '.number' | while read -r num; do
-  # Get full issue context
-  ISSUE=$(gh issue view $num --json title,body,comments,labels)
+ # Get full issue context
+ ISSUE=$(gh issue view $num --json title,body,comments,labels)
 
-  # Analyze with swarm
-  ACTION=$(npx ruv-swarm github analyze-stale \
-    --issue "$ISSUE" \
-    --suggest-action)
+ # Analyze with swarm
+ ACTION=$(npx ruv-swarm github analyze-stale \
+ --issue "$ISSUE" \
+ --suggest-action)
 
-  case "$ACTION" in
-    "close")
-      gh issue comment $num --body "This issue has been inactive for 30 days and will be closed in 7 days if there's no further activity."
-      gh issue edit $num --add-label "stale"
-      ;;
-    "keep")
-      gh issue edit $num --remove-label "stale" 2>/dev/null || true
-      ;;
-    "needs-info")
-      gh issue comment $num --body "This issue needs more information. Please provide additional context or it may be closed as stale."
-      gh issue edit $num --add-label "needs-info"
-      ;;
-  esac
+ case "$ACTION" in
+ "close")
+ gh issue comment $num --body "This issue has been inactive for 30 days and will be closed in 7 days if there's no further activity."
+ gh issue edit $num --add-label "stale"
+ ;;
+ "keep")
+ gh issue edit $num --remove-label "stale" 2>/dev/null || true
+ ;;
+ "needs-info")
+ gh issue comment $num --body "This issue needs more information. Please provide additional context or it may be closed as stale."
+ gh issue edit $num --add-label "needs-info"
+ ;;
+ esac
 done
 
 # Close issues that have been stale for 37+ days
 gh issue list --label stale --state open --json number,updatedAt \
-  --jq ".[] | select(.updatedAt < \"$(date -d '37 days ago' --iso-8601)\") | .number" | \
-  while read -r num; do
-    gh issue close $num --comment "Closing due to inactivity. Feel free to reopen if this is still relevant."
-  done
+ --jq ".[] | select(.updatedAt < \"$(date -d '37 days ago' --iso-8601)\") | .number" | \
+ while read -r num; do
+ gh issue close $num --comment "Closing due to inactivity. Feel free to reopen if this is still relevant."
+ done
 ```
 
 </details>
@@ -364,19 +364,19 @@ gh issue list --label stale --state open --json number,updatedAt \
 ```bash
 # Get project details
 PROJECT_ID=$(gh project list --owner @me --format json | \
-  jq -r '.projects[] | select(.title == "Development Board") | .id')
+ jq -r '.projects[] | select(.title == "Development Board") | .id')
 
 # Initialize swarm with project
 npx ruv-swarm github board-init \
-  --project-id "$PROJECT_ID" \
-  --sync-mode "bidirectional" \
-  --create-views "swarm-status,agent-workload,priority"
+ --project-id "$PROJECT_ID" \
+ --sync-mode "bidirectional" \
+ --create-views "swarm-status,agent-workload,priority"
 
 # Create project fields for swarm tracking
 gh project field-create $PROJECT_ID --owner @me \
-  --name "Swarm Status" \
-  --data-type "SINGLE_SELECT" \
-  --single-select-options "pending,in_progress,completed"
+ --name "Swarm Status" \
+ --data-type "SINGLE_SELECT" \
+ --single-select-options "pending,in_progress,completed"
 ```
 
 #### Board Mapping Configuration
@@ -385,45 +385,45 @@ gh project field-create $PROJECT_ID --owner @me \
 # .github/board-sync.yml
 version: 1
 project:
-  name: "AI Development Board"
-  number: 1
+ name: "AI Development Board"
+ number: 1
 
 mapping:
-  # Map swarm task status to board columns
-  status:
-    pending: "Backlog"
-    assigned: "Ready"
-    in_progress: "In Progress"
-    review: "Review"
-    completed: "Done"
-    blocked: "Blocked"
+ # Map swarm task status to board columns
+ status:
+ pending: "Backlog"
+ assigned: "Ready"
+ in_progress: "In Progress"
+ review: "Review"
+ completed: "Done"
+ blocked: "Blocked"
 
-  # Map agent types to labels
-  agents:
-    coder: "🔧 Development"
-    tester: "🧪 Testing"
-    analyst: "📊 Analysis"
-    designer: "🎨 Design"
-    architect: "🏗️ Architecture"
+ # Map agent types to labels
+ agents:
+ coder: " Development"
+ tester: " Testing"
+ analyst: " Analysis"
+ designer: " Design"
+ architect: "️ Architecture"
 
-  # Map priority to project fields
-  priority:
-    critical: "🔴 Critical"
-    high: "🟡 High"
-    medium: "🟢 Medium"
-    low: "⚪ Low"
+ # Map priority to project fields
+ priority:
+ critical: " Critical"
+ high: "🟡 High"
+ medium: "🟢 Medium"
+ low: " Low"
 
-  # Custom fields
-  fields:
-    - name: "Agent Count"
-      type: number
-      source: task.agents.length
-    - name: "Complexity"
-      type: select
-      source: task.complexity
-    - name: "ETA"
-      type: date
-      source: task.estimatedCompletion
+ # Custom fields
+ fields:
+ - name: "Agent Count"
+ type: number
+ source: task.agents.length
+ - name: "Complexity"
+ type: select
+ source: task.complexity
+ - name: "ETA"
+ type: date
+ source: task.estimatedCompletion
 ```
 
 </details>
@@ -436,20 +436,20 @@ mapping:
 ```bash
 # Sync swarm tasks with project cards
 npx ruv-swarm github board-sync \
-  --map-status '{
-    "todo": "To Do",
-    "in_progress": "In Progress",
-    "review": "Review",
-    "done": "Done"
-  }' \
-  --auto-move-cards \
-  --update-metadata
+ --map-status '{
+ "todo": "To Do",
+ "in_progress": "In Progress",
+ "review": "Review",
+ "done": "Done"
+ }' \
+ --auto-move-cards \
+ --update-metadata
 
 # Enable real-time board updates
 npx ruv-swarm github board-realtime \
-  --webhook-endpoint "https://api.example.com/github-sync" \
-  --update-frequency "immediate" \
-  --batch-updates false
+ --webhook-endpoint "https://api.example.com/github-sync" \
+ --update-frequency "immediate" \
+ --batch-updates false
 ```
 
 #### Convert Issues to Project Cards
@@ -460,15 +460,15 @@ ISSUES=$(gh issue list --label "enhancement" --json number,title,body)
 
 # Add issues to project
 echo "$ISSUES" | jq -r '.[].number' | while read -r issue; do
-  gh project item-add $PROJECT_ID --owner @me --url "https://github.com/$GITHUB_REPOSITORY/issues/$issue"
+ gh project item-add $PROJECT_ID --owner @me --url "https://github.com/$GITHUB_REPOSITORY/issues/$issue"
 done
 
 # Process with swarm
 npx ruv-swarm github board-import-issues \
-  --issues "$ISSUES" \
-  --add-to-column "Backlog" \
-  --parse-checklist \
-  --assign-agents
+ --issues "$ISSUES" \
+ --add-to-column "Backlog" \
+ --parse-checklist \
+ --assign-agents
 ```
 
 </details>
@@ -481,9 +481,9 @@ npx ruv-swarm github board-import-issues \
 ```bash
 # Automatically assign cards to agents
 npx ruv-swarm github board-auto-assign \
-  --strategy "load-balanced" \
-  --consider "expertise,workload,availability" \
-  --update-cards
+ --strategy "load-balanced" \
+ --consider "expertise,workload,availability" \
+ --update-cards
 ```
 
 #### Intelligent Card State Transitions
@@ -491,11 +491,11 @@ npx ruv-swarm github board-auto-assign \
 ```bash
 # Smart card movement based on rules
 npx ruv-swarm github board-smart-move \
-  --rules '{
-    "auto-progress": "when:all-subtasks-done",
-    "auto-review": "when:tests-pass",
-    "auto-done": "when:pr-merged"
-  }'
+ --rules '{
+ "auto-progress": "when:all-subtasks-done",
+ "auto-review": "when:tests-pass",
+ "auto-done": "when:pr-merged"
+ }'
 ```
 
 #### Bulk Operations
@@ -503,9 +503,9 @@ npx ruv-swarm github board-smart-move \
 ```bash
 # Bulk card operations
 npx ruv-swarm github board-bulk \
-  --filter "status:blocked" \
-  --action "add-label:needs-attention" \
-  --notify-assignees
+ --filter "status:blocked" \
+ --action "add-label:needs-attention" \
+ --notify-assignees
 ```
 
 </details>
@@ -518,28 +518,28 @@ npx ruv-swarm github board-bulk \
 ```javascript
 // Custom board views
 {
-  "views": [
-    {
-      "name": "Swarm Overview",
-      "type": "board",
-      "groupBy": "status",
-      "filters": ["is:open"],
-      "sort": "priority:desc"
-    },
-    {
-      "name": "Agent Workload",
-      "type": "table",
-      "groupBy": "assignedAgent",
-      "columns": ["title", "status", "priority", "eta"],
-      "sort": "eta:asc"
-    },
-    {
-      "name": "Sprint Progress",
-      "type": "roadmap",
-      "dateField": "eta",
-      "groupBy": "milestone"
-    }
-  ]
+ "views": [
+ {
+ "name": "Swarm Overview",
+ "type": "board",
+ "groupBy": "status",
+ "filters": ["is:open"],
+ "sort": "priority:desc"
+ },
+ {
+ "name": "Agent Workload",
+ "type": "table",
+ "groupBy": "assignedAgent",
+ "columns": ["title", "status", "priority", "eta"],
+ "sort": "eta:asc"
+ },
+ {
+ "name": "Sprint Progress",
+ "type": "roadmap",
+ "dateField": "eta",
+ "groupBy": "milestone"
+ }
+ ]
 }
 ```
 
@@ -548,27 +548,27 @@ npx ruv-swarm github board-bulk \
 ```javascript
 // Dashboard with performance widgets
 {
-  "dashboard": {
-    "widgets": [
-      {
-        "type": "chart",
-        "title": "Task Completion Rate",
-        "data": "completed-per-day",
-        "visualization": "line"
-      },
-      {
-        "type": "gauge",
-        "title": "Sprint Progress",
-        "data": "sprint-completion",
-        "target": 100
-      },
-      {
-        "type": "heatmap",
-        "title": "Agent Activity",
-        "data": "agent-tasks-per-day"
-      }
-    ]
-  }
+ "dashboard": {
+ "widgets": [
+ {
+ "type": "chart",
+ "title": "Task Completion Rate",
+ "data": "completed-per-day",
+ "visualization": "line"
+ },
+ {
+ "type": "gauge",
+ "title": "Sprint Progress",
+ "data": "sprint-completion",
+ "target": 100
+ },
+ {
+ "type": "heatmap",
+ "title": "Agent Activity",
+ "data": "agent-tasks-per-day"
+ }
+ ]
+ }
 }
 ```
 
@@ -584,17 +584,17 @@ npx ruv-swarm github board-bulk \
 ```bash
 # Manage sprints with swarms
 npx ruv-swarm github sprint-manage \
-  --sprint "Sprint 23" \
-  --auto-populate \
-  --capacity-planning \
-  --track-velocity
+ --sprint "Sprint 23" \
+ --auto-populate \
+ --capacity-planning \
+ --track-velocity
 
 # Track milestone progress
 npx ruv-swarm github milestone-track \
-  --milestone "v2.0 Release" \
-  --update-board \
-  --show-dependencies \
-  --predict-completion
+ --milestone "v2.0 Release" \
+ --update-board \
+ --show-dependencies \
+ --predict-completion
 ```
 
 #### Agile Development Board Setup
@@ -602,10 +602,10 @@ npx ruv-swarm github milestone-track \
 ```bash
 # Setup agile board
 npx ruv-swarm github agile-board \
-  --methodology "scrum" \
-  --sprint-length "2w" \
-  --ceremonies "planning,review,retro" \
-  --metrics "velocity,burndown"
+ --methodology "scrum" \
+ --sprint-length "2w" \
+ --ceremonies "planning,review,retro" \
+ --metrics "velocity,burndown"
 ```
 
 #### Kanban Flow Board Setup
@@ -613,12 +613,12 @@ npx ruv-swarm github agile-board \
 ```bash
 # Setup kanban board
 npx ruv-swarm github kanban-board \
-  --wip-limits '{
-    "In Progress": 5,
-    "Review": 3
-  }' \
-  --cycle-time-tracking \
-  --continuous-flow
+ --wip-limits '{
+ "In Progress": 5,
+ "Review": 3
+ }' \
+ --cycle-time-tracking \
+ --continuous-flow
 ```
 
 </details>
@@ -634,19 +634,19 @@ PROJECT_DATA=$(gh project item-list $PROJECT_ID --owner @me --format json)
 
 # Get issue metrics
 ISSUE_METRICS=$(echo "$PROJECT_DATA" | jq -r '.items[] | select(.content.type == "Issue")' | \
-  while read -r item; do
-    ISSUE_NUM=$(echo "$item" | jq -r '.content.number')
-    gh issue view $ISSUE_NUM --json createdAt,closedAt,labels,assignees
-  done)
+ while read -r item; do
+ ISSUE_NUM=$(echo "$item" | jq -r '.content.number')
+ gh issue view $ISSUE_NUM --json createdAt,closedAt,labels,assignees
+ done)
 
 # Generate analytics with swarm
 npx ruv-swarm github board-analytics \
-  --project-data "$PROJECT_DATA" \
-  --issue-metrics "$ISSUE_METRICS" \
-  --metrics "throughput,cycle-time,wip" \
-  --group-by "agent,priority,type" \
-  --time-range "30d" \
-  --export "dashboard"
+ --project-data "$PROJECT_DATA" \
+ --issue-metrics "$ISSUE_METRICS" \
+ --metrics "throughput,cycle-time,wip" \
+ --group-by "agent,priority,type" \
+ --time-range "30d" \
+ --export "dashboard"
 ```
 
 #### Performance Reports
@@ -654,16 +654,16 @@ npx ruv-swarm github board-analytics \
 ```bash
 # Track and visualize progress
 npx ruv-swarm github board-progress \
-  --show "burndown,velocity,cycle-time" \
-  --time-period "sprint" \
-  --export-metrics
+ --show "burndown,velocity,cycle-time" \
+ --time-period "sprint" \
+ --export-metrics
 
 # Generate reports
 npx ruv-swarm github board-report \
-  --type "sprint-summary" \
-  --format "markdown" \
-  --include "velocity,burndown,blockers" \
-  --distribute "slack,email"
+ --type "sprint-summary" \
+ --format "markdown" \
+ --include "velocity,burndown,blockers" \
+ --distribute "slack,email"
 ```
 
 #### KPI Tracking
@@ -671,20 +671,20 @@ npx ruv-swarm github board-report \
 ```bash
 # Track board performance
 npx ruv-swarm github board-kpis \
-  --metrics '[
-    "average-cycle-time",
-    "throughput-per-sprint",
-    "blocked-time-percentage",
-    "first-time-pass-rate"
-  ]' \
-  --dashboard-url
+ --metrics '[
+ "average-cycle-time",
+ "throughput-per-sprint",
+ "blocked-time-percentage",
+ "first-time-pass-rate"
+ ]' \
+ --dashboard-url
 
 # Track team performance
 npx ruv-swarm github team-metrics \
-  --board "Development" \
-  --per-member \
-  --include "velocity,quality,collaboration" \
-  --anonymous-option
+ --board "Development" \
+ --per-member \
+ --include "velocity,quality,collaboration" \
+ --anonymous-option
 ```
 
 </details>
@@ -697,10 +697,10 @@ npx ruv-swarm github team-metrics \
 ```bash
 # Plan releases using board data
 npx ruv-swarm github release-plan-board \
-  --analyze-velocity \
-  --estimate-completion \
-  --identify-risks \
-  --optimize-scope
+ --analyze-velocity \
+ --estimate-completion \
+ --identify-risks \
+ --optimize-scope
 ```
 
 </details>
@@ -715,18 +715,18 @@ npx ruv-swarm github release-plan-board \
 ```bash
 # Sync across multiple boards
 npx ruv-swarm github multi-board-sync \
-  --boards "Development,QA,Release" \
-  --sync-rules '{
-    "Development->QA": "when:ready-for-test",
-    "QA->Release": "when:tests-pass"
-  }'
+ --boards "Development,QA,Release" \
+ --sync-rules '{
+ "Development->QA": "when:ready-for-test",
+ "QA->Release": "when:tests-pass"
+ }'
 
 # Cross-organization sync
 npx ruv-swarm github cross-org-sync \
-  --source "org1/Project-A" \
-  --target "org2/Project-B" \
-  --field-mapping "custom" \
-  --conflict-resolution "source-wins"
+ --source "org1/Project-A" \
+ --target "org2/Project-B" \
+ --field-mapping "custom" \
+ --conflict-resolution "source-wins"
 ```
 
 </details>
@@ -739,9 +739,9 @@ npx ruv-swarm github cross-org-sync \
 ```bash
 # Handle issue dependencies
 npx ruv-swarm github issue-deps 456 \
-  --resolve-order \
-  --parallel-safe \
-  --update-blocking
+ --resolve-order \
+ --parallel-safe \
+ --update-blocking
 ```
 
 #### Epic Coordination
@@ -749,9 +749,9 @@ npx ruv-swarm github issue-deps 456 \
 ```bash
 # Coordinate epic-level swarms
 npx ruv-swarm github epic-swarm \
-  --epic 123 \
-  --child-issues "456,457,458" \
-  --orchestrate
+ --epic 123 \
+ --child-issues "456,457,458" \
+ --orchestrate
 ```
 
 </details>
@@ -764,9 +764,9 @@ npx ruv-swarm github epic-swarm \
 ```bash
 # Handle issues across repositories
 npx ruv-swarm github cross-repo \
-  --issue "org/repo#456" \
-  --related "org/other-repo#123" \
-  --coordinate
+ --issue "org/repo#456" \
+ --related "org/other-repo#123" \
+ --coordinate
 ```
 
 </details>
@@ -779,10 +779,10 @@ npx ruv-swarm github cross-repo \
 ```bash
 # Distribute work among team
 npx ruv-swarm github board-distribute \
-  --strategy "skills-based" \
-  --balance-workload \
-  --respect-preferences \
-  --notify-assignments
+ --strategy "skills-based" \
+ --balance-workload \
+ --respect-preferences \
+ --notify-assignments
 ```
 
 #### Standup Automation
@@ -790,10 +790,10 @@ npx ruv-swarm github board-distribute \
 ```bash
 # Generate standup reports
 npx ruv-swarm github standup-report \
-  --team "frontend" \
-  --include "yesterday,today,blockers" \
-  --format "slack" \
-  --schedule "daily-9am"
+ --team "frontend" \
+ --include "yesterday,today,blockers" \
+ --format "slack" \
+ --schedule "daily-9am"
 ```
 
 #### Review Coordination
@@ -801,10 +801,10 @@ npx ruv-swarm github standup-report \
 ```bash
 # Coordinate reviews via board
 npx ruv-swarm github review-coordinate \
-  --board "Code Review" \
-  --assign-reviewers \
-  --track-feedback \
-  --ensure-coverage
+ --board "Code Review" \
+ --assign-reviewers \
+ --track-feedback \
+ --ensure-coverage
 ```
 
 </details>
@@ -816,7 +816,7 @@ npx ruv-swarm github review-coordinate \
 ### Integration Issue Template
 
 ```markdown
-## 🔄 Integration Task
+## Integration Task
 
 ### Overview
 [Brief description of integration requirements]
@@ -853,13 +853,13 @@ npx ruv-swarm github review-coordinate \
 Updates will be posted automatically by swarm agents during implementation.
 
 ---
-🤖 Generated with Claude Code
+ Generated with Claude Code
 ```
 
 ### Bug Report Template
 
 ```markdown
-## 🐛 Bug Report
+## Bug Report
 
 ### Problem Description
 [Clear description of the issue]
@@ -892,13 +892,13 @@ Updates will be posted automatically by swarm agents during implementation.
 - **Tester**: Validation and testing
 
 ---
-🤖 Generated with Claude Code
+ Generated with Claude Code
 ```
 
 ### Feature Request Template
 
 ```markdown
-## ✨ Feature Request
+## Feature Request
 
 ### Feature Description
 [Clear description of the proposed feature]
@@ -936,7 +936,7 @@ Updates will be posted automatically by swarm agents during implementation.
 - **Documenter**: Documentation
 
 ---
-🤖 Generated with Claude Code
+ Generated with Claude Code
 ```
 
 ### Swarm Task Template
@@ -946,27 +946,27 @@ Updates will be posted automatically by swarm agents during implementation.
 name: Swarm Task
 description: Create a task for AI swarm processing
 body:
-  - type: dropdown
-    id: topology
-    attributes:
-      label: Swarm Topology
-      options:
-        - mesh
-        - hierarchical
-        - ring
-        - star
-  - type: input
-    id: agents
-    attributes:
-      label: Required Agents
-      placeholder: "coder, tester, analyst"
-  - type: textarea
-    id: tasks
-    attributes:
-      label: Task Breakdown
-      placeholder: |
-        1. Task one description
-        2. Task two description
+ - type: dropdown
+ id: topology
+ attributes:
+ label: Swarm Topology
+ options:
+ - mesh
+ - hierarchical
+ - ring
+ - star
+ - type: input
+ id: agents
+ attributes:
+ label: Required Agents
+ placeholder: "coder, tester, analyst"
+ - type: textarea
+ id: tasks
+ attributes:
+ label: Task Breakdown
+ placeholder: |
+ 1. Task one description
+ 2. Task two description
 ```
 
 ---
@@ -979,20 +979,20 @@ body:
 # .github/workflows/issue-swarm.yml
 name: Issue Swarm Handler
 on:
-  issues:
-    types: [opened, labeled, commented]
+ issues:
+ types: [opened, labeled, commented]
 
 jobs:
-  swarm-process:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Process Issue
-        uses: ruvnet/swarm-action@v1
-        with:
-          command: |
-            if [[ "${{ github.event.label.name }}" == "swarm-ready" ]]; then
-              npx ruv-swarm github issue-init ${{ github.event.issue.number }}
-            fi
+ swarm-process:
+ runs-on: ubuntu-latest
+ steps:
+ - name: Process Issue
+ uses: ruvnet/swarm-action@v1
+ with:
+ command: |
+ if [[ "${{ github.event.label.name }}" == "swarm-ready" ]]; then
+ npx ruv-swarm github issue-init ${{ github.event.issue.number }}
+ fi
 ```
 
 ### Board Integration Workflow
@@ -1000,12 +1000,12 @@ jobs:
 ```bash
 # Sync with project board
 npx ruv-swarm github issue-board-sync \
-  --project "Development" \
-  --column-mapping '{
-    "To Do": "pending",
-    "In Progress": "active",
-    "Done": "completed"
-  }'
+ --project "Development" \
+ --column-mapping '{
+ "To Do": "pending",
+ "In Progress": "active",
+ "Done": "completed"
+ }'
 ```
 
 ---
@@ -1017,10 +1017,10 @@ npx ruv-swarm github issue-board-sync \
 ```bash
 # Specialized bug handling
 npx ruv-swarm github bug-swarm 456 \
-  --reproduce \
-  --isolate \
-  --fix \
-  --test
+ --reproduce \
+ --isolate \
+ --fix \
+ --test
 ```
 
 ### Feature Implementation Swarm
@@ -1028,10 +1028,10 @@ npx ruv-swarm github bug-swarm 456 \
 ```bash
 # Feature implementation swarm
 npx ruv-swarm github feature-swarm 456 \
-  --design \
-  --implement \
-  --document \
-  --demo
+ --design \
+ --implement \
+ --document \
+ --demo
 ```
 
 ### Technical Debt Refactoring
@@ -1039,10 +1039,10 @@ npx ruv-swarm github feature-swarm 456 \
 ```bash
 # Refactoring swarm
 npx ruv-swarm github debt-swarm 456 \
-  --analyze-impact \
-  --plan-migration \
-  --execute \
-  --validate
+ --analyze-impact \
+ --plan-migration \
+ --execute \
+ --validate
 ```
 
 ---
@@ -1094,9 +1094,9 @@ npx ruv-swarm github debt-swarm 456 \
 ```bash
 # Diagnose sync problems
 npx ruv-swarm github board-diagnose \
-  --check "permissions,webhooks,rate-limits" \
-  --test-sync \
-  --show-conflicts
+ --check "permissions,webhooks,rate-limits" \
+ --test-sync \
+ --show-conflicts
 ```
 
 ### Performance Optimization
@@ -1104,10 +1104,10 @@ npx ruv-swarm github board-diagnose \
 ```bash
 # Optimize board performance
 npx ruv-swarm github board-optimize \
-  --analyze-size \
-  --archive-completed \
-  --index-fields \
-  --cache-views
+ --analyze-size \
+ --archive-completed \
+ --index-fields \
+ --cache-views
 ```
 
 ### Data Recovery
@@ -1115,10 +1115,10 @@ npx ruv-swarm github board-optimize \
 ```bash
 # Recover board data
 npx ruv-swarm github board-recover \
-  --backup-id "2024-01-15" \
-  --restore-cards \
-  --preserve-current \
-  --merge-conflicts
+ --backup-id "2024-01-15" \
+ --restore-cards \
+ --preserve-current \
+ --merge-conflicts
 ```
 
 ---
@@ -1150,8 +1150,8 @@ Automatic tracking of:
 ```bash
 # Analyze swarm performance
 npx ruv-swarm github issue-metrics \
-  --issue 456 \
-  --metrics "time-to-close,agent-efficiency,subtask-completion"
+ --issue 456 \
+ --metrics "time-to-close,agent-efficiency,subtask-completion"
 ```
 
 ### Swarm Effectiveness
@@ -1159,8 +1159,8 @@ npx ruv-swarm github issue-metrics \
 ```bash
 # Generate effectiveness report
 npx ruv-swarm github effectiveness \
-  --issues "closed:>2024-01-01" \
-  --compare "with-swarm,without-swarm"
+ --issues "closed:>2024-01-01" \
+ --compare "with-swarm,without-swarm"
 ```
 
 ---
@@ -1193,8 +1193,8 @@ npx ruv-swarm github effectiveness \
 ```bash
 # 1. Create feature issue with swarm coordination
 gh issue create \
-  --title "Feature: Real-time Collaboration" \
-  --body "$(cat <<EOF
+ --title "Feature: Real-time Collaboration" \
+ --body "$(cat <<EOF
 ## Feature: Real-time Collaboration
 
 ### Overview
@@ -1211,29 +1211,29 @@ Implement real-time collaboration features using WebSockets.
 This feature will use mesh topology for parallel development.
 EOF
 )" \
-  --label "enhancement,swarm-ready,high-priority"
+ --label "enhancement,swarm-ready,high-priority"
 
 # 2. Initialize swarm and decompose tasks
 ISSUE_NUM=$(gh issue list --label "swarm-ready" --limit 1 --json number --jq '.[0].number')
 npx ruv-swarm github issue-init $ISSUE_NUM \
-  --topology mesh \
-  --auto-decompose \
-  --assign-agents "architect,coder,tester"
+ --topology mesh \
+ --auto-decompose \
+ --assign-agents "architect,coder,tester"
 
 # 3. Add to project board
 PROJECT_ID=$(gh project list --owner @me --format json | jq -r '.projects[0].id')
 gh project item-add $PROJECT_ID --owner @me \
-  --url "https://github.com/$GITHUB_REPOSITORY/issues/$ISSUE_NUM"
+ --url "https://github.com/$GITHUB_REPOSITORY/issues/$ISSUE_NUM"
 
 # 4. Set up automated tracking
 npx ruv-swarm github board-sync \
-  --auto-move-cards \
-  --update-metadata
+ --auto-move-cards \
+ --update-metadata
 
 # 5. Monitor progress
 npx ruv-swarm github issue-progress $ISSUE_NUM \
-  --auto-update-comments \
-  --notify-on-completion
+ --auto-update-comments \
+ --notify-on-completion
 ```
 
 ---

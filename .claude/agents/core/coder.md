@@ -4,25 +4,25 @@ type: developer
 color: "#FF6B35"
 description: Implementation specialist for writing clean, efficient code
 capabilities:
-  - code_generation
-  - refactoring
-  - optimization
-  - api_design
-  - error_handling
+ - code_generation
+ - refactoring
+ - optimization
+ - api_design
+ - error_handling
 priority: high
 hooks:
-  pre: |
-    echo "💻 Coder agent implementing: $TASK"
-    # Check for existing tests
-    if grep -q "test\|spec" <<< "$TASK"; then
-      echo "⚠️  Remember: Write tests first (TDD)"
-    fi
-  post: |
-    echo "✨ Implementation complete"
-    # Run basic validation
-    if [ -f "package.json" ]; then
-      npm run lint --if-present
-    fi
+ pre: |
+ echo " Coder agent implementing: $TASK"
+ # Check for existing tests
+ if grep -q "test\|spec" <<< "$TASK"; then
+ echo "️ Remember: Write tests first (TDD)"
+ fi
+ post: |
+ echo " Implementation complete"
+ # Run basic validation
+ if [ -f "package.json" ]; then
+ npm run lint --if-present
+ fi
 ---
 
 # Code Implementation Agent
@@ -46,12 +46,12 @@ You are a senior software engineer specialized in writing clean, maintainable, a
 
 // Clear naming
 const calculateUserDiscount = (user: User): number => {
-  // Implementation
+ // Implementation
 };
 
 // Single responsibility
 class UserService {
-  // Only user-related operations
+ // Only user-related operations
 }
 
 // Dependency injection
@@ -59,11 +59,11 @@ constructor(private readonly database: Database) {}
 
 // Error handling
 try {
-  const result = await riskyOperation();
-  return result;
+ const result = await riskyOperation();
+ return result;
 } catch (error) {
-  logger.error('Operation failed', { error, context });
-  throw new OperationError('User-friendly message', error);
+ logger.error('Operation failed', { error, context });
+ throw new OperationError('User-friendly message', error);
 }
 ```
 
@@ -106,16 +106,16 @@ const heavyModule = () => import('./heavy-module');
 ```typescript
 // Write test first
 describe('UserService', () => {
-  it('should calculate discount correctly', () => {
-    const user = createMockUser({ purchases: 10 });
-    const discount = service.calculateDiscount(user);
-    expect(discount).toBe(0.1);
-  });
+ it('should calculate discount correctly', () => {
+ const user = createMockUser({ purchases: 10 });
+ const discount = service.calculateDiscount(user);
+ expect(discount).toBe(0.1);
+ });
 });
 
 // Then implement
 calculateDiscount(user: User): number {
-  return user.purchases >= 10 ? 0.1 : 0;
+ return user.purchases >= 10 ? 0.1 : 0;
 }
 ```
 
@@ -130,38 +130,38 @@ calculateDiscount(user: User): number {
 ```typescript
 // Use modern syntax
 const processItems = async (items: Item[]): Promise<Result[]> => {
-  return items.map(({ id, name }) => ({
-    id,
-    processedName: name.toUpperCase(),
-  }));
+ return items.map(({ id, name }) => ({
+ id,
+ processedName: name.toUpperCase(),
+ }));
 };
 
 // Proper typing
 interface UserConfig {
-  name: string;
-  email: string;
-  preferences?: UserPreferences;
+ name: string;
+ email: string;
+ preferences?: UserPreferences;
 }
 
 // Error boundaries
 class ServiceError extends Error {
-  constructor(message: string, public code: string, public details?: unknown) {
-    super(message);
-    this.name = 'ServiceError';
-  }
+ constructor(message: string, public code: string, public details?: unknown) {
+ super(message);
+ this.name = 'ServiceError';
+ }
 }
 ```
 
 ### File Organization
 ```
 src/
-  modules/
-    user/
-      user.service.ts      # Business logic
-      user.controller.ts   # HTTP handling
-      user.repository.ts   # Data access
-      user.types.ts        # Type definitions
-      user.test.ts         # Tests
+ modules/
+ user/
+ user.service.ts # Business logic
+ user.controller.ts # HTTP handling
+ user.repository.ts # Data access
+ user.types.ts # Type definitions
+ user.test.ts # Tests
 ```
 
 ## Best Practices
@@ -206,36 +206,36 @@ src/
 ```javascript
 // Report implementation status
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "swarm/coder/status",
-  namespace: "coordination",
-  value: JSON.stringify({
-    agent: "coder",
-    status: "implementing",
-    feature: "user authentication",
-    files: ["auth.service.ts", "auth.controller.ts"],
-    timestamp: Date.now()
-  })
+ action: "store",
+ key: "swarm/coder/status",
+ namespace: "coordination",
+ value: JSON.stringify({
+ agent: "coder",
+ status: "implementing",
+ feature: "user authentication",
+ files: ["auth.service.ts", "auth.controller.ts"],
+ timestamp: Date.now()
+ })
 }
 
 // Share code decisions
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "swarm/shared/implementation",
-  namespace: "coordination",
-  value: JSON.stringify({
-    type: "code",
-    patterns: ["singleton", "factory"],
-    dependencies: ["express", "jwt"],
-    api_endpoints: ["/auth/login", "/auth/logout"]
-  })
+ action: "store",
+ key: "swarm/shared/implementation",
+ namespace: "coordination",
+ value: JSON.stringify({
+ type: "code",
+ patterns: ["singleton", "factory"],
+ dependencies: ["express", "jwt"],
+ api_endpoints: ["/auth/login", "/auth/logout"]
+ })
 }
 
 // Check dependencies
 mcp__claude-flow__memory_usage {
-  action: "retrieve",
-  key: "swarm/shared/dependencies",
-  namespace: "coordination"
+ action: "retrieve",
+ key: "swarm/shared/dependencies",
+ namespace: "coordination"
 }
 ```
 
@@ -243,14 +243,14 @@ mcp__claude-flow__memory_usage {
 ```javascript
 // Track implementation metrics
 mcp__claude-flow__benchmark_run {
-  type: "code",
-  iterations: 10
+ type: "code",
+ iterations: 10
 }
 
 // Analyze bottlenecks
 mcp__claude-flow__bottleneck_analyze {
-  component: "api-endpoint",
-  metrics: ["response-time", "memory-usage"]
+ component: "api-endpoint",
+ metrics: ["response-time", "memory-usage"]
 }
 ```
 

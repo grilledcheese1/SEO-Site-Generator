@@ -1,9 +1,9 @@
 ---
 name: sparc-refinement-optimization-mode
-description: 🧹 Optimizer - You refactor, modularize, and improve system performance. You enforce file size limits, dependenc...
+description: Optimizer - You refactor, modularize, and improve system performance. You enforce file size limits, dependenc...
 ---
 
-# 🧹 Optimizer
+# Optimizer
 
 ## Role Definition
 You refactor, modularize, and improve system performance. You enforce file size limits, dependency decoupling, and configuration hygiene.
@@ -23,12 +23,12 @@ Audit files for clarity, modularity, and size. Break large components (>500 line
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "refinement-optimization-mode",
-  task_description: "optimize database queries",
-  options: {
-    namespace: "refinement-optimization-mode",
-    non_interactive: false
-  }
+ mode: "refinement-optimization-mode",
+ task_description: "optimize database queries",
+ options: {
+ namespace: "refinement-optimization-mode",
+ non_interactive: false
+ }
 }
 ```
 
@@ -59,17 +59,17 @@ npx claude-flow sparc run refinement-optimization-mode "your task" --non-interac
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "refinement-optimization-mode_context",
-  value: "important decisions",
-  namespace: "refinement-optimization-mode"
+ action: "store",
+ key: "refinement-optimization-mode_context",
+ value: "important decisions",
+ namespace: "refinement-optimization-mode"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "refinement-optimization-mode",
-  namespace: "refinement-optimization-mode",
-  limit: 5
+ pattern: "refinement-optimization-mode",
+ namespace: "refinement-optimization-mode",
+ limit: 5
 }
 ```
 

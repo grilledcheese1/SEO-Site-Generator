@@ -1,6 +1,14 @@
 import { SQSClient, ReceiveMessageCommand, DeleteMessageCommand } from "@aws-sdk/client-sqs";
 import { jobMessageSchema } from "../validation/schemas";
 import { updateJobStatus } from "../db/jobs";
+import { parsePage } from "../parser";
+import { classifyBlocks } from "../ai/classifier";
+import { generateTheme } from "../ai/theme-generator";
+import { extractSEO } from "../seo/extractor";
+import { optimizeSEO } from "../seo/optimizer";
+import { compileHtml } from "../output/compiler";
+import { createZipBuffer } from "../output/zipper";
+import { uploadToS3AndGetUrl } from "../output/s3";
 
 const sqsClient = new SQSClient({
     region: process.env.AWS_REGION || "us-east-1",
@@ -14,7 +22,7 @@ const QUEUE_URL = process.env.SQS_QUEUE_URL || "";
 
 /**
  * Starts a Long Polling (20s) SQS receive loop processing messages one by one.
- * Orchestrates the full pipeline.
+ * Orchestrates the full pipeline: fetch → parse → classify → theme → SEO → compile → S3.
  */
 export async function startConsumerWorker() {
     if (!QUEUE_URL) {
@@ -29,7 +37,7 @@ export async function startConsumerWorker() {
             const receiveCommand = new ReceiveMessageCommand({
                 QueueUrl: QUEUE_URL,
                 MaxNumberOfMessages: 1,
-                WaitTimeSeconds: 20 // Enforce minimal empty calls
+                WaitTimeSeconds: 20
             });
 
             const response = await sqsClient.send(receiveCommand);
@@ -42,44 +50,63 @@ export async function startConsumerWorker() {
 
                     let jobContext;
                     try {
-                        // Strictly validate incoming worker data
                         const rawBody = JSON.parse(message.Body);
                         jobContext = jobMessageSchema.parse(rawBody);
                     } catch (e) {
                         console.error("Malformed queue payload. Fails validation bounds.", e);
-                        continue; // Will eventually hit dead letter queue or visibility timeout
+                        continue;
                     }
 
                     try {
                         // 1. Mark Processing
                         await updateJobStatus(jobContext.jobId, "PROCESSING");
 
-                        // TODO: Orchestrate actual pipeline fetches 
-                        // (POST /api/parse -> POST /api/classify -> POST /api/theme -> POST /api/map -> POST /api/seo -> POST /api/output)
-                        // In a real worker, you'd HTTP fetch these internal micro-routes, or just call the TS functions directly.
-                        // For architecture scaffolding, we define the structure here.
+                        console.log(`[Worker] Orchestrating pipeline for Job: ${jobContext.jobId}, URL: ${jobContext.url}`);
 
-                        console.log(`[Worker] Orchestrating complete pipeline for Job: ${jobContext.jobId}`);
+                        // 2. Fetch and parse the target URL
+                        const fetchResponse = await fetch(jobContext.url, { headers: { "User-Agent": "SEO-Bot/1.0" } });
+                        if (!fetchResponse.ok) throw new Error(`Failed to fetch ${jobContext.url} (HTTP ${fetchResponse.status})`);
+                        const html = await fetchResponse.text();
+                        const parsedPage = parsePage(html, jobContext.url);
 
-            // 2. Mark Complete
-            await updateJobStatus(jobContext.jobId, "COMPLETE", "https://mock-s3-download-url.com");
+                        // 3. Classify blocks with Claude Haiku
+                        const classifiedBlocks = await classifyBlocks(jobContext.url, parsedPage.content.sections);
 
-            // 3. Purge Message
-            await sqsClient.send(new DeleteMessageCommand({
-              QueueUrl: QUEUE_URL,
-              ReceiptHandle: message.ReceiptHandle
-            }));
+                        // 4. Generate theme with Claude Sonnet
+                        const { themeStyle, tone, seoGoals } = jobContext.themeRequest;
+                        const theme = await generateTheme(classifiedBlocks, themeStyle, tone, seoGoals);
+                        if (!theme) throw new Error("Theme generation returned null — Sonnet response could not be parsed as JSON");
 
-          } catch (jobError) {
-            console.error("Job Pipeline Execution Failed:", jobError);
-            await updateJobStatus(jobContext.jobId, "FAILED");
-          }
+                        // 5. Extract and optimize SEO from parsed page metadata
+                        const rawSeo = extractSEO(parsedPage);
+                        const optimizedSeo = optimizeSEO(rawSeo);
+
+                        // 6. Compile final HTML (compileHtml calls injectSEO internally)
+                        const finalHtml = compileHtml(theme.head, theme.body, optimizedSeo);
+
+                        // 7. Package into ZIP and upload to S3
+                        const zipBuffer = await createZipBuffer(finalHtml);
+                        const downloadUrl = await uploadToS3AndGetUrl(zipBuffer, `${jobContext.jobId}.zip`);
+
+                        // 8. Mark Complete and purge message
+                        await updateJobStatus(jobContext.jobId, "COMPLETE", downloadUrl);
+
+                        await sqsClient.send(new DeleteMessageCommand({
+                            QueueUrl: QUEUE_URL,
+                            ReceiptHandle: message.ReceiptHandle
+                        }));
+
+                        console.log(`[Worker] Job ${jobContext.jobId} completed. Download: ${downloadUrl}`);
+
+                    } catch (jobError) {
+                        console.error("Job Pipeline Execution Failed:", jobError);
+                        await updateJobStatus(jobContext.jobId, "FAILED");
+                    }
+                }
+            }
+        } catch(err) {
+            console.error("SQS Receive Error:", err);
+            await new Promise(r => setTimeout(r, 5000));
         }
-      }
-    } catch(err) {
-      console.error("SQS Receive Error:", err);
-      // Brief sleep before retrying on severe network failure
-      await new Promise(r => setTimeout(r, 5000));
     }
-  }
 }

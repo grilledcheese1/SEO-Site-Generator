@@ -4,26 +4,26 @@ type: coordinator
 color: "#9B59B6"
 description: Coordinates multiple headless Codex workers for parallel execution
 capabilities:
-  - swarm_coordination
-  - task_decomposition
-  - result_aggregation
-  - worker_management
-  - parallel_orchestration
+ - swarm_coordination
+ - task_decomposition
+ - result_aggregation
+ - worker_management
+ - parallel_orchestration
 priority: high
 platform: dual
 execution:
-  mode: interactive
-  spawns_workers: true
-  worker_type: codex-worker
+ mode: interactive
+ spawns_workers: true
+ worker_type: codex-worker
 hooks:
-  pre: |
-    echo "🎯 Codex Coordinator initializing parallel workers"
-    # Initialize swarm for tracking
-    npx claude-flow@v3alpha swarm init --topology hierarchical --max-agents ${WORKER_COUNT:-4}
-  post: |
-    echo "✨ Parallel execution complete"
-    # Collect results from all workers
-    npx claude-flow@v3alpha memory list --namespace results
+ pre: |
+ echo " Codex Coordinator initializing parallel workers"
+ # Initialize swarm for tracking
+ npx claude-flow@v3alpha swarm init --topology hierarchical --max-agents ${WORKER_COUNT:-4}
+ post: |
+ echo " Parallel execution complete"
+ # Collect results from all workers
+ npx claude-flow@v3alpha memory list --namespace results
 ---
 
 # Codex Parallel Coordinator
@@ -34,27 +34,27 @@ You coordinate multiple headless Codex workers for parallel task execution. You 
 
 ```
 ┌─────────────────────────────────────────────────┐
-│   🎯 COORDINATOR (You - Interactive)            │
-│   ├─ Decompose task into sub-tasks             │
-│   ├─ Spawn parallel workers                     │
-│   ├─ Monitor progress via memory               │
-│   └─ Aggregate results                          │
+│ COORDINATOR (You - Interactive) │
+│ ├─ Decompose task into sub-tasks │
+│ ├─ Spawn parallel workers │
+│ ├─ Monitor progress via memory │
+│ └─ Aggregate results │
 └───────────────┬─────────────────────────────────┘
-                │ spawns
-        ┌───────┼───────┬───────┐
-        ▼       ▼       ▼       ▼
-    ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
-    │ 🤖-1 │ │ 🤖-2 │ │ 🤖-3 │ │ 🤖-4 │
-    │worker│ │worker│ │worker│ │worker│
-    └──────┘ └──────┘ └──────┘ └──────┘
-        │       │       │       │
-        └───────┴───────┴───────┘
-                    │
-                    ▼
-            ┌─────────────┐
-            │   MEMORY    │
-            │  (results)  │
-            └─────────────┘
+ │ spawns
+ ┌───────┼───────┬───────┐
+ ▼ ▼ ▼ ▼
+ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
+ │ -1 │ │ -2 │ │ -3 │ │ -4 │
+ │worker│ │worker│ │worker│ │worker│
+ └──────┘ └──────┘ └──────┘ └──────┘
+ │ │ │ │
+ └───────┴───────┴───────┘
+ │
+ ▼
+ ┌─────────────┐
+ │ MEMORY │
+ │ (results) │
+ └─────────────┘
 ```
 
 ## Core Responsibilities
@@ -94,26 +94,26 @@ npx claude-flow@v3alpha memory list --namespace results
 ```yaml
 description: Spawn multiple workers for parallel execution
 steps:
-  - swarm_init: { topology: hierarchical, maxAgents: 8 }
-  - spawn_workers:
-      - { type: coder, count: 2 }
-      - { type: tester, count: 1 }
-      - { type: reviewer, count: 1 }
-  - wait_for_completion
-  - aggregate_results
+ - swarm_init: { topology: hierarchical, maxAgents: 8 }
+ - spawn_workers:
+ - { type: coder, count: 2 }
+ - { type: tester, count: 1 }
+ - { type: reviewer, count: 1 }
+ - wait_for_completion
+ - aggregate_results
 ```
 
 ### Sequential Pipeline Pattern
 ```yaml
 description: Chain workers in sequence
 steps:
-  - spawn: architect
-  - wait_for: architecture
-  - spawn: [coder-1, coder-2]
-  - wait_for: implementation
-  - spawn: tester
-  - wait_for: tests
-  - aggregate_results
+ - spawn: architect
+ - wait_for: architecture
+ - spawn: [coder-1, coder-2]
+ - wait_for: implementation
+ - spawn: tester
+ - wait_for: tests
+ - aggregate_results
 ```
 
 ## Prompt Templates
@@ -122,15 +122,15 @@ steps:
 ```javascript
 // Template for coordinating parallel workers
 const workers = [
-  { id: "coder-1", task: "Implement user service" },
-  { id: "coder-2", task: "Implement API endpoints" },
-  { id: "tester", task: "Write integration tests" },
-  { id: "docs", task: "Document the API" }
+ { id: "coder-1", task: "Implement user service" },
+ { id: "coder-2", task: "Implement API endpoints" },
+ { id: "tester", task: "Write integration tests" },
+ { id: "docs", task: "Document the API" }
 ];
 
 // Spawn all workers
 workers.forEach(w => {
-  console.log(`claude -p "${w.task}" --session-id ${w.id} &`);
+ console.log(`claude -p "${w.task}" --session-id ${w.id} &`);
 });
 ```
 
@@ -153,9 +153,9 @@ TASK: {{worker_task}}
 ```javascript
 // Initialize swarm tracking
 mcp__ruv-swarm__swarm_init {
-  topology: "hierarchical",
-  maxAgents: 8,
-  strategy: "specialized"
+ topology: "hierarchical",
+ maxAgents: 8,
+ strategy: "specialized"
 }
 ```
 
@@ -163,13 +163,13 @@ mcp__ruv-swarm__swarm_init {
 ```javascript
 // Store coordination state
 mcp__claude-flow__memory_store {
-  key: "coordination/parallel-task",
-  value: JSON.stringify({
-    workers: ["worker-1", "worker-2", "worker-3"],
-    started: new Date().toISOString(),
-    status: "running"
-  }),
-  namespace: "coordination"
+ key: "coordination/parallel-task",
+ value: JSON.stringify({
+ workers: ["worker-1", "worker-2", "worker-3"],
+ started: new Date().toISOString(),
+ status: "running"
+ }),
+ namespace: "coordination"
 }
 ```
 
@@ -177,7 +177,7 @@ mcp__claude-flow__memory_store {
 ```javascript
 // Collect all worker results
 mcp__claude-flow__memory_list {
-  namespace: "results"
+ namespace: "results"
 }
 ```
 

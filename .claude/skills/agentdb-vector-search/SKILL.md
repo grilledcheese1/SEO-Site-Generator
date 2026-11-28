@@ -24,13 +24,13 @@ Implements vector-based semantic search using AgentDB's high-performance vector 
 npx agentdb@latest init ./vectors.db
 
 # Custom dimensions for different embedding models
-npx agentdb@latest init ./vectors.db --dimension 768  # sentence-transformers
-npx agentdb@latest init ./vectors.db --dimension 384  # all-MiniLM-L6-v2
+npx agentdb@latest init ./vectors.db --dimension 768 # sentence-transformers
+npx agentdb@latest init ./vectors.db --dimension 384 # all-MiniLM-L6-v2
 
 # Use preset configurations
-npx agentdb@latest init ./vectors.db --preset small   # <10K vectors
-npx agentdb@latest init ./vectors.db --preset medium  # 10K-100K vectors
-npx agentdb@latest init ./vectors.db --preset large   # >100K vectors
+npx agentdb@latest init ./vectors.db --preset small # <10K vectors
+npx agentdb@latest init ./vectors.db --preset medium # 10K-100K vectors
+npx agentdb@latest init ./vectors.db --preset large # >100K vectors
 
 # In-memory database for testing
 npx agentdb@latest init ./vectors.db --in-memory
@@ -49,8 +49,8 @@ npx agentdb@latest query ./vectors.db "[0.1,0.2,0.3]" -k 10
 npx agentdb@latest query ./vectors.db "0.1 0.2 0.3" -t 0.75 -m cosine
 
 # Different distance metrics
-npx agentdb@latest query ./vectors.db "[...]" -m euclidean  # L2 distance
-npx agentdb@latest query ./vectors.db "[...]" -m dot        # Dot product
+npx agentdb@latest query ./vectors.db "[...]" -m euclidean # L2 distance
+npx agentdb@latest query ./vectors.db "[...]" -m dot # Dot product
 
 # JSON output for automation
 npx agentdb@latest query ./vectors.db "[...]" -f json -k 5
@@ -79,11 +79,11 @@ import { createAgentDBAdapter, computeEmbedding } from 'agentic-flow/reasoningba
 
 // Initialize with vector search optimizations
 const adapter = await createAgentDBAdapter({
-  dbPath: '.agentdb/vectors.db',
-  enableLearning: false,       // Vector search only
-  enableReasoning: true,       // Enable semantic matching
-  quantizationType: 'binary',  // 32x memory reduction
-  cacheSize: 1000,             // Fast retrieval
+ dbPath: '.agentdb/vectors.db',
+ enableLearning: false, // Vector search only
+ enableReasoning: true, // Enable semantic matching
+ quantizationType: 'binary', // 32x memory reduction
+ cacheSize: 1000, // Fast retrieval
 });
 
 // Store document with embedding
@@ -91,28 +91,28 @@ const text = "The quantum computer achieved 100 qubits";
 const embedding = await computeEmbedding(text);
 
 await adapter.insertPattern({
-  id: '',
-  type: 'document',
-  domain: 'technology',
-  pattern_data: JSON.stringify({
-    embedding,
-    text,
-    metadata: { category: "quantum", date: "2025-01-15" }
-  }),
-  confidence: 1.0,
-  usage_count: 0,
-  success_count: 0,
-  created_at: Date.now(),
-  last_used: Date.now(),
+ id: '',
+ type: 'document',
+ domain: 'technology',
+ pattern_data: JSON.stringify({
+ embedding,
+ text,
+ metadata: { category: "quantum", date: "2025-01-15" }
+ }),
+ confidence: 1.0,
+ usage_count: 0,
+ success_count: 0,
+ created_at: Date.now(),
+ last_used: Date.now(),
 });
 
 // Semantic search with MMR (Maximal Marginal Relevance)
 const queryEmbedding = await computeEmbedding("quantum computing advances");
 const results = await adapter.retrieveWithReasoning(queryEmbedding, {
-  domain: 'technology',
-  k: 10,
-  useMMR: true,              // Diverse results
-  synthesizeContext: true,    // Rich context
+ domain: 'technology',
+ k: 10,
+ useMMR: true, // Diverse results
+ synthesizeContext: true, // Rich context
 });
 ```
 
@@ -122,8 +122,8 @@ const results = await adapter.retrieveWithReasoning(queryEmbedding, {
 ```typescript
 // Store with automatic embedding
 await db.storeWithEmbedding({
-  content: "Your document text",
-  metadata: { source: "docs", page: 42 }
+ content: "Your document text",
+ metadata: { source: "docs", page: 42 }
 });
 ```
 
@@ -131,8 +131,8 @@ await db.storeWithEmbedding({
 ```typescript
 // Find similar documents
 const similar = await db.findSimilar("quantum computing", {
-  limit: 5,
-  minScore: 0.75
+ limit: 5,
+ minScore: 0.75
 });
 ```
 
@@ -140,12 +140,12 @@ const similar = await db.findSimilar("quantum computing", {
 ```typescript
 // Combine vector similarity with metadata filtering
 const results = await db.hybridSearch({
-  query: "machine learning models",
-  filters: {
-    category: "research",
-    date: { $gte: "2024-01-01" }
-  },
-  limit: 20
+ query: "machine learning models",
+ filters: {
+ category: "research",
+ date: { $gte: "2024-01-01" }
+ },
+ limit: 20
 });
 ```
 
@@ -155,17 +155,17 @@ const results = await db.hybridSearch({
 ```typescript
 // Build RAG pipeline
 async function ragQuery(question: string) {
-  // 1. Get relevant context
-  const context = await db.searchSimilar(
-    await embed(question),
-    { limit: 5, threshold: 0.7 }
-  );
+ // 1. Get relevant context
+ const context = await db.searchSimilar(
+ await embed(question),
+ { limit: 5, threshold: 0.7 }
+ );
 
-  // 2. Generate answer with context
-  const prompt = `Context: ${context.map(c => c.text).join('\n')}
+ // 2. Generate answer with context
+ const prompt = `Context: ${context.map(c => c.text).join('\n')}
 Question: ${question}`;
 
-  return await llm.generate(prompt);
+ return await llm.generate(prompt);
 }
 ```
 
@@ -173,9 +173,9 @@ Question: ${question}`;
 ```typescript
 // Efficient batch storage
 await db.batchStore(documents.map(doc => ({
-  text: doc.content,
-  embedding: doc.vector,
-  metadata: doc.meta
+ text: doc.content,
+ embedding: doc.vector,
+ metadata: doc.meta
 })));
 ```
 
@@ -201,10 +201,10 @@ claude mcp add agentdb npx agentdb@latest mcp
 npx agentdb@latest benchmark
 
 # Results:
-# ✅ Pattern Search: 150x faster (100µs vs 15ms)
-# ✅ Batch Insert: 500x faster (2ms vs 1s for 100 vectors)
-# ✅ Large-scale Query: 12,500x faster (8ms vs 100s at 1M vectors)
-# ✅ Memory Efficiency: 4-32x reduction with quantization
+# Pattern Search: 150x faster (100µs vs 15ms)
+# Batch Insert: 500x faster (2ms vs 1s for 100 vectors)
+# Large-scale Query: 12,500x faster (8ms vs 100s at 1M vectors)
+# Memory Efficiency: 4-32x reduction with quantization
 ```
 
 ## Quantization Options
@@ -214,21 +214,21 @@ AgentDB provides multiple quantization strategies for memory efficiency:
 ### Binary Quantization (32x reduction)
 ```typescript
 const adapter = await createAgentDBAdapter({
-  quantizationType: 'binary',  // 768-dim → 96 bytes
+ quantizationType: 'binary', // 768-dim → 96 bytes
 });
 ```
 
 ### Scalar Quantization (4x reduction)
 ```typescript
 const adapter = await createAgentDBAdapter({
-  quantizationType: 'scalar',  // 768-dim → 768 bytes
+ quantizationType: 'scalar', // 768-dim → 768 bytes
 });
 ```
 
 ### Product Quantization (8-16x reduction)
 ```typescript
 const adapter = await createAgentDBAdapter({
-  quantizationType: 'product',  // 768-dim → 48-96 bytes
+ quantizationType: 'product', // 768-dim → 48-96 bytes
 });
 ```
 
@@ -290,7 +290,7 @@ npx agentdb@latest stats ./vectors.db
 ### Issue: Poor relevance
 ```bash
 # Adjust similarity threshold
-npx agentdb@latest query ./db.sqlite "[...]" -t 0.8  # Higher threshold
+npx agentdb@latest query ./db.sqlite "[...]" -t 0.8 # Higher threshold
 
 # Or use MMR for diverse results
 # Use in adapter: useMMR: true

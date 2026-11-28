@@ -47,15 +47,15 @@ EOF
 
 ## Complete Specification
 
-### 📋 YAML Frontmatter (REQUIRED)
+### YAML Frontmatter (REQUIRED)
 
 Every SKILL.md **must** start with YAML frontmatter containing exactly two required fields:
 
 ```yaml
 ---
-name: "Skill Name"                    # REQUIRED: Max 64 chars
-description: "What this skill does    # REQUIRED: Max 1024 chars
-and when Claude should use it."       # Include BOTH what & when
+name: "Skill Name" # REQUIRED: Max 64 chars
+description: "What this skill does # REQUIRED: Max 1024 chars
+and when Claude should use it." # Include BOTH what & when
 ---
 ```
 
@@ -68,52 +68,52 @@ and when Claude should use it."       # Include BOTH what & when
 - **Usage**: Shown in skill lists, UI, and loaded into Claude's system prompt
 - **Best Practice**: Use Title Case, be concise and descriptive
 - **Examples**:
-  - ✅ "API Documentation Generator"
-  - ✅ "React Component Builder"
-  - ✅ "Database Schema Designer"
-  - ❌ "skill-1" (not descriptive)
-  - ❌ "This is a very long skill name that exceeds sixty-four characters" (too long)
+ - "API Documentation Generator"
+ - "React Component Builder"
+ - "Database Schema Designer"
+ - "skill-1" (not descriptive)
+ - "This is a very long skill name that exceeds sixty-four characters" (too long)
 
 **`description`** (REQUIRED):
 - **Type**: String
 - **Max Length**: 1024 characters
 - **Format**: Plain text or minimal markdown
 - **Content**: MUST include:
-  1. **What** the skill does (functionality)
-  2. **When** Claude should invoke it (trigger conditions)
+ 1. **What** the skill does (functionality)
+ 2. **When** Claude should invoke it (trigger conditions)
 - **Usage**: Loaded into Claude's system prompt for autonomous matching
 - **Best Practice**: Front-load key trigger words, be specific about use cases
 - **Examples**:
-  - ✅ "Generate OpenAPI 3.0 documentation from Express.js routes. Use when creating API docs, documenting endpoints, or building API specifications."
-  - ✅ "Create React functional components with TypeScript, hooks, and tests. Use when scaffolding new components or converting class components."
-  - ❌ "A comprehensive guide to API documentation" (no "when" clause)
-  - ❌ "Documentation tool" (too vague)
+ - "Generate OpenAPI 3.0 documentation from Express.js routes. Use when creating API docs, documenting endpoints, or building API specifications."
+ - "Create React functional components with TypeScript, hooks, and tests. Use when scaffolding new components or converting class components."
+ - "A comprehensive guide to API documentation" (no "when" clause)
+ - "Documentation tool" (too vague)
 
 #### YAML Formatting Rules
 
 ```yaml
 ---
-# ✅ CORRECT: Simple string
+# CORRECT: Simple string
 name: "API Builder"
 description: "Creates REST APIs with Express and TypeScript."
 
-# ✅ CORRECT: Multi-line description
+# CORRECT: Multi-line description
 name: "Full-Stack Generator"
 description: "Generates full-stack applications with React frontend and Node.js backend. Use when starting new projects or scaffolding applications."
 
-# ✅ CORRECT: Special characters quoted
+# CORRECT: Special characters quoted
 name: "JSON:API Builder"
 description: "Creates JSON:API compliant endpoints: pagination, filtering, relationships."
 
-# ❌ WRONG: Missing quotes with special chars
-name: API:Builder  # YAML parse error!
+# WRONG: Missing quotes with special chars
+name: API:Builder # YAML parse error!
 
-# ❌ WRONG: Extra fields (ignored but discouraged)
+# WRONG: Extra fields (ignored but discouraged)
 name: "My Skill"
 description: "My description"
-version: "1.0.0"       # NOT part of spec
-author: "Me"           # NOT part of spec
-tags: ["dev", "api"]   # NOT part of spec
+version: "1.0.0" # NOT part of spec
+author: "Me" # NOT part of spec
+tags: ["dev", "api"] # NOT part of spec
 ---
 ```
 
@@ -121,13 +121,13 @@ tags: ["dev", "api"]   # NOT part of spec
 
 ---
 
-### 📂 Directory Structure
+### Directory Structure
 
 #### Minimal Skill (Required)
 ```
-~/.claude/skills/                    # Personal skills location
-└── my-skill/                        # Skill directory (MUST be at top level!)
-    └── SKILL.md                     # REQUIRED: Main skill file
+~/.claude/skills/ # Personal skills location
+└── my-skill/ # Skill directory (MUST be at top level!)
+ └── SKILL.md # REQUIRED: Main skill file
 ```
 
 **IMPORTANT**: Skills MUST be directly under `~/.claude/skills/[skill-name]/`.
@@ -136,25 +136,25 @@ Claude Code does NOT support nested subdirectories or namespaces!
 #### Full-Featured Skill (Recommended)
 ```
 ~/.claude/skills/
-└── my-skill/                        # Top-level skill directory
-        ├── SKILL.md                 # REQUIRED: Main skill file
-        ├── README.md                # Optional: Human-readable docs
-        ├── scripts/                 # Optional: Executable scripts
-        │   ├── setup.sh
-        │   ├── validate.js
-        │   └── deploy.py
-        ├── resources/               # Optional: Supporting files
-        │   ├── templates/
-        │   │   ├── api-template.js
-        │   │   └── component.tsx
-        │   ├── examples/
-        │   │   └── sample-output.json
-        │   └── schemas/
-        │       └── config-schema.json
-        └── docs/                    # Optional: Additional documentation
-            ├── ADVANCED.md
-            ├── TROUBLESHOOTING.md
-            └── API_REFERENCE.md
+└── my-skill/ # Top-level skill directory
+ ├── SKILL.md # REQUIRED: Main skill file
+ ├── README.md # Optional: Human-readable docs
+ ├── scripts/ # Optional: Executable scripts
+ │ ├── setup.sh
+ │ ├── validate.js
+ │ └── deploy.py
+ ├── resources/ # Optional: Supporting files
+ │ ├── templates/
+ │ │ ├── api-template.js
+ │ │ └── component.tsx
+ │ ├── examples/
+ │ │ └── sample-output.json
+ │ └── schemas/
+ │ └── config-schema.json
+ └── docs/ # Optional: Additional documentation
+ ├── ADVANCED.md
+ ├── TROUBLESHOOTING.md
+ └── API_REFERENCE.md
 ```
 
 #### Skills Locations
@@ -181,7 +181,7 @@ Claude Code does NOT support nested subdirectories or namespaces!
 
 ---
 
-### 🎯 Progressive Disclosure Architecture
+### Progressive Disclosure Architecture
 
 Claude Code uses a **3-level progressive disclosure system** to scale to 100+ skills without context penalty:
 
@@ -193,8 +193,8 @@ Claude Code uses a **3-level progressive disclosure system** to scale to 100+ sk
 
 ```yaml
 ---
-name: "API Builder"                   # 11 chars
-description: "Creates REST APIs..."   # ~50 chars
+name: "API Builder" # 11 chars
+description: "Creates REST APIs..." # ~50 chars
 ---
 # Total: ~61 chars per skill
 # 100 skills = ~6KB context (minimal!)
@@ -238,7 +238,7 @@ Use template: `resources/templates/api-template.js`
 
 ---
 
-### 📝 SKILL.md Content Structure
+### SKILL.md Content Structure
 
 #### Recommended 4-Level Structure
 
@@ -345,34 +345,34 @@ See [examples/](resources/examples/)
 
 ---
 
-### 🎨 Content Best Practices
+### Content Best Practices
 
 #### Writing Effective Descriptions
 
 **Front-Load Keywords**:
 ```yaml
-# ✅ GOOD: Keywords first
+# GOOD: Keywords first
 description: "Generate TypeScript interfaces from JSON schema. Use when converting schemas, creating types, or building API clients."
 
-# ❌ BAD: Keywords buried
+# BAD: Keywords buried
 description: "This skill helps developers who need to work with JSON schemas by providing a way to generate TypeScript interfaces."
 ```
 
 **Include Trigger Conditions**:
 ```yaml
-# ✅ GOOD: Clear "when" clause
+# GOOD: Clear "when" clause
 description: "Debug React performance issues using Chrome DevTools. Use when components re-render unnecessarily, investigating slow updates, or optimizing bundle size."
 
-# ❌ BAD: No trigger conditions
+# BAD: No trigger conditions
 description: "Helps with React performance debugging."
 ```
 
 **Be Specific**:
 ```yaml
-# ✅ GOOD: Specific technologies
+# GOOD: Specific technologies
 description: "Create Express.js REST endpoints with Joi validation, Swagger docs, and Jest tests. Use when building new APIs or adding endpoints."
 
-# ❌ BAD: Too generic
+# BAD: Too generic
 description: "Build API endpoints with proper validation and testing."
 ```
 
@@ -412,7 +412,7 @@ For complex scenarios like HOCs, render props, or custom hooks, see [ADVANCED.md
 
 ---
 
-### 🛠️ Adding Scripts and Resources
+### ️ Adding Scripts and Resources
 
 #### Scripts Directory
 
@@ -424,10 +424,10 @@ Example:
 ```bash
 # In skill directory
 scripts/
-├── setup.sh          # Initialization script
-├── validate.js       # Validation logic
-├── generate.py       # Code generation
-└── deploy.sh         # Deployment script
+├── setup.sh # Initialization script
+├── validate.js # Validation logic
+├── generate.py # Code generation
+└── deploy.sh # Deployment script
 ```
 
 Reference from SKILL.md:
@@ -455,16 +455,16 @@ Example:
 ```bash
 resources/
 ├── templates/
-│   ├── component.tsx.template
-│   ├── test.spec.ts.template
-│   └── story.stories.tsx.template
+│ ├── component.tsx.template
+│ ├── test.spec.ts.template
+│ └── story.stories.tsx.template
 ├── examples/
-│   ├── basic-example/
-│   ├── advanced-example/
-│   └── integration-example/
+│ ├── basic-example/
+│ ├── advanced-example/
+│ └── integration-example/
 └── schemas/
-    ├── config.schema.json
-    └── output.schema.json
+ ├── config.schema.json
+ └── output.schema.json
 ```
 
 Reference from SKILL.md:
@@ -483,7 +483,7 @@ See working examples in `resources/examples/`:
 
 ---
 
-### 🔗 File References and Navigation
+### File References and Navigation
 
 Claude can navigate to referenced files automatically. Use these patterns:
 
@@ -505,7 +505,7 @@ See examples in `resources/examples/basic-usage/`
 See `resources/examples/config.json`:
 ```json
 {
-  "option": "value"
+ "option": "value"
 }
 ```
 ```
@@ -514,7 +514,7 @@ See `resources/examples/config.json`:
 
 ---
 
-### ✅ Validation Checklist
+### Validation Checklist
 
 Before publishing a skill, verify:
 
@@ -588,7 +588,7 @@ description: "One sentence what. One sentence when to use."
 
 ## Troubleshooting
 - **Issue**: Problem description
-  - **Solution**: Fix description
+ - **Solution**: Fix description
 ```
 
 ### Template 2: Intermediate Skill (With Scripts)
@@ -620,8 +620,8 @@ description: "Detailed what with key features. When to use with specific trigger
 Edit `config.json`:
 ```json
 {
-  "option1": "value1",
-  "option2": "value2"
+ "option1": "value1",
+ "option2": "value2"
 }
 ```
 
@@ -685,8 +685,8 @@ description: "Comprehensive what with all features and integrations. Use when [t
 
 Expected output:
 ```
-✓ Setup complete
-✓ Configuration validated
+ Setup complete
+ Configuration validated
 → Ready to use
 ```
 
@@ -698,8 +698,8 @@ Expected output:
 Edit `config.json`:
 ```json
 {
-  "mode": "production",
-  "features": ["feature1", "feature2"]
+ "mode": "production",
+ "features": ["feature1", "feature2"]
 }
 ```
 

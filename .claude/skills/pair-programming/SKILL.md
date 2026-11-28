@@ -42,9 +42,9 @@ claude-flow pair --start
 ```bash
 # Test-driven development
 claude-flow pair --start \
-  --mode tdd \
-  --test-first \
-  --coverage 90
+ --mode tdd \
+ --test-first \
+ --coverage 90
 ```
 
 ---
@@ -60,22 +60,22 @@ claude-flow pair --start
 
 # Expert refactoring session
 claude-flow pair --start \
-  --agent senior-dev \
-  --focus refactor \
-  --verify \
-  --threshold 0.98
+ --agent senior-dev \
+ --focus refactor \
+ --verify \
+ --threshold 0.98
 
 # Debugging session
 claude-flow pair --start \
-  --agent debugger-expert \
-  --focus debug \
-  --review
+ --agent debugger-expert \
+ --focus debug \
+ --review
 
 # Learning session
 claude-flow pair --start \
-  --mode mentor \
-  --pace slow \
-  --examples
+ --mode mentor \
+ --pace slow \
+ --examples
 ```
 
 #### Session Management
@@ -126,11 +126,11 @@ claude-flow pair --start --mode driver
 
 **Commands:**
 ```
-/suggest     - Get implementation suggestions
-/review      - Request code review
-/explain     - Ask for explanations
-/optimize    - Request optimization ideas
-/patterns    - Get pattern recommendations
+/suggest - Get implementation suggestions
+/review - Request code review
+/explain - Ask for explanations
+/optimize - Request optimization ideas
+/patterns - Get pattern recommendations
 ```
 
 #### Navigator Mode
@@ -161,11 +161,11 @@ claude-flow pair --start --mode navigator
 
 **Commands:**
 ```
-/implement   - Direct implementation
-/refactor    - Request refactoring
-/test        - Generate tests
-/document    - Add documentation
-/alternate   - See alternative approaches
+/implement - Direct implementation
+/refactor - Request refactoring
+/test - Generate tests
+/document - Add documentation
+/alternate - See alternative approaches
 ```
 
 #### Switch Mode
@@ -200,36 +200,36 @@ claude-flow pair --start --mode switch --interval 15m
 **TDD Mode** - Test-Driven Development:
 ```bash
 claude-flow pair --start \
-  --mode tdd \
-  --test-first \
-  --coverage 100
+ --mode tdd \
+ --test-first \
+ --coverage 100
 ```
 Workflow: Write failing test → Implement → Refactor → Repeat
 
 **Review Mode** - Continuous code review:
 ```bash
 claude-flow pair --start \
-  --mode review \
-  --strict \
-  --security
+ --mode review \
+ --strict \
+ --security
 ```
 Features: Real-time feedback, security scanning, performance analysis
 
 **Mentor Mode** - Learning-focused:
 ```bash
 claude-flow pair --start \
-  --mode mentor \
-  --explain-all \
-  --pace slow
+ --mode mentor \
+ --explain-all \
+ --pace slow
 ```
 Features: Detailed explanations, step-by-step guidance, pattern teaching
 
 **Debug Mode** - Problem-solving:
 ```bash
 claude-flow pair --start \
-  --mode debug \
-  --verbose \
-  --trace
+ --mode debug \
+ --verbose \
+ --trace
 ```
 Features: Issue identification, root cause analysis, fix suggestions
 
@@ -238,160 +238,160 @@ Features: Issue identification, root cause analysis, fix suggestions
 #### Code Commands
 ```
 /explain [--level basic|detailed|expert]
-  Explain the current code or selection
+ Explain the current code or selection
 
 /suggest [--type refactor|optimize|security|style]
-  Get improvement suggestions
+ Get improvement suggestions
 
 /implement <description>
-  Request implementation (navigator mode)
+ Request implementation (navigator mode)
 
 /refactor [--pattern <pattern>] [--scope function|file|module]
-  Refactor selected code
+ Refactor selected code
 
 /optimize [--target speed|memory|both]
-  Optimize code for performance
+ Optimize code for performance
 
 /document [--format jsdoc|markdown|inline]
-  Add documentation to code
+ Add documentation to code
 
 /comment [--verbose]
-  Add inline comments
+ Add inline comments
 
 /pattern <pattern-name> [--example]
-  Apply a design pattern
+ Apply a design pattern
 ```
 
 #### Testing Commands
 ```
 /test [--watch] [--coverage] [--only <pattern>]
-  Run test suite
+ Run test suite
 
 /test-gen [--type unit|integration|e2e]
-  Generate tests for current code
+ Generate tests for current code
 
 /coverage [--report html|json|terminal]
-  Check test coverage
+ Check test coverage
 
 /mock <target> [--realistic]
-  Generate mock data or functions
+ Generate mock data or functions
 
 /test-watch [--on-save]
-  Enable test watching
+ Enable test watching
 
 /snapshot [--update]
-  Create test snapshots
+ Create test snapshots
 ```
 
 #### Review Commands
 ```
 /review [--scope current|file|changes] [--strict]
-  Perform code review
+ Perform code review
 
 /security [--deep] [--fix]
-  Security analysis
+ Security analysis
 
 /perf [--profile] [--suggestions]
-  Performance analysis
+ Performance analysis
 
 /quality [--detailed]
-  Check code quality metrics
+ Check code quality metrics
 
 /lint [--fix] [--config <config>]
-  Run linters
+ Run linters
 
 /complexity [--threshold <value>]
-  Analyze code complexity
+ Analyze code complexity
 ```
 
 #### Navigation Commands
 ```
 /goto <file>[:line[:column]]
-  Navigate to file or location
+ Navigate to file or location
 
 /find <pattern> [--regex] [--case-sensitive]
-  Search in project
+ Search in project
 
 /recent [--limit <n>]
-  Show recent files
+ Show recent files
 
 /bookmark [add|list|goto|remove] [<name>]
-  Manage bookmarks
+ Manage bookmarks
 
 /history [--limit <n>] [--filter <pattern>]
-  Show command history
+ Show command history
 
 /tree [--depth <n>] [--filter <pattern>]
-  Show project structure
+ Show project structure
 ```
 
 #### Git Commands
 ```
 /diff [--staged] [--file <file>]
-  Show git diff
+ Show git diff
 
 /commit [--message <msg>] [--amend]
-  Commit with verification
+ Commit with verification
 
 /branch [create|switch|delete|list] [<name>]
-  Branch operations
+ Branch operations
 
 /stash [save|pop|list|apply] [<message>]
-  Stash operations
+ Stash operations
 
 /log [--oneline] [--limit <n>]
-  View git log
+ View git log
 
 /blame [<file>]
-  Show git blame
+ Show git blame
 ```
 
 #### AI Partner Commands
 ```
 /agent [switch|info|config] [<agent-name>]
-  Manage AI agent
+ Manage AI agent
 
 /teach <preference>
-  Teach the AI your preferences
+ Teach the AI your preferences
 
 /feedback [positive|negative] <message>
-  Provide feedback to AI
+ Provide feedback to AI
 
 /personality [professional|friendly|concise|verbose]
-  Adjust AI personality
+ Adjust AI personality
 
 /expertise [add|remove|list] [<domain>]
-  Set AI expertise focus
+ Set AI expertise focus
 ```
 
 #### Metrics Commands
 ```
 /metrics [--period today|session|week|all]
-  Show session metrics
+ Show session metrics
 
 /score [--breakdown]
-  Show quality scores
+ Show quality scores
 
 /productivity [--chart]
-  Show productivity metrics
+ Show productivity metrics
 
 /leaderboard [--personal|team]
-  Show improvement leaderboard
+ Show improvement leaderboard
 ```
 
 #### Role & Mode Commands
 ```
 /switch [--immediate]
-  Switch driver/navigator roles
+ Switch driver/navigator roles
 
 /mode <type>
-  Change mode (driver|navigator|switch|tdd|review|mentor|debug)
+ Change mode (driver|navigator|switch|tdd|review|mentor|debug)
 
 /role
-  Show current role
+ Show current role
 
 /handoff
-  Prepare role handoff
+ Prepare role handoff
 ```
 
 ### Command Shortcuts
@@ -416,13 +416,13 @@ Create `.claude-flow/pair-config.json`:
 
 ```json
 {
-  "pair": {
-    "enabled": true,
-    "defaultMode": "switch",
-    "defaultAgent": "auto",
-    "autoStart": false,
-    "theme": "professional"
-  }
+ "pair": {
+ "enabled": true,
+ "defaultMode": "switch",
+ "defaultAgent": "auto",
+ "autoStart": false,
+ "theme": "professional"
+ }
 }
 ```
 
@@ -430,100 +430,100 @@ Create `.claude-flow/pair-config.json`:
 
 ```json
 {
-  "pair": {
-    "general": {
-      "enabled": true,
-      "defaultMode": "switch",
-      "defaultAgent": "senior-dev",
-      "language": "javascript",
-      "timezone": "UTC"
-    },
+ "pair": {
+ "general": {
+ "enabled": true,
+ "defaultMode": "switch",
+ "defaultAgent": "senior-dev",
+ "language": "javascript",
+ "timezone": "UTC"
+ },
 
-    "modes": {
-      "driver": {
-        "enabled": true,
-        "suggestions": true,
-        "realTimeReview": true,
-        "autoComplete": false
-      },
-      "navigator": {
-        "enabled": true,
-        "codeGeneration": true,
-        "explanations": true,
-        "alternatives": true
-      },
-      "switch": {
-        "enabled": true,
-        "interval": "10m",
-        "warning": "30s",
-        "autoSwitch": true,
-        "pauseOnIdle": true
-      }
-    },
+ "modes": {
+ "driver": {
+ "enabled": true,
+ "suggestions": true,
+ "realTimeReview": true,
+ "autoComplete": false
+ },
+ "navigator": {
+ "enabled": true,
+ "codeGeneration": true,
+ "explanations": true,
+ "alternatives": true
+ },
+ "switch": {
+ "enabled": true,
+ "interval": "10m",
+ "warning": "30s",
+ "autoSwitch": true,
+ "pauseOnIdle": true
+ }
+ },
 
-    "verification": {
-      "enabled": true,
-      "threshold": 0.95,
-      "autoRollback": true,
-      "preCommitCheck": true,
-      "continuousMonitoring": true,
-      "blockOnFailure": true
-    },
+ "verification": {
+ "enabled": true,
+ "threshold": 0.95,
+ "autoRollback": true,
+ "preCommitCheck": true,
+ "continuousMonitoring": true,
+ "blockOnFailure": true
+ },
 
-    "testing": {
-      "enabled": true,
-      "autoRun": true,
-      "framework": "jest",
-      "onSave": true,
-      "coverage": {
-        "enabled": true,
-        "minimum": 80,
-        "enforce": true,
-        "reportFormat": "html"
-      }
-    },
+ "testing": {
+ "enabled": true,
+ "autoRun": true,
+ "framework": "jest",
+ "onSave": true,
+ "coverage": {
+ "enabled": true,
+ "minimum": 80,
+ "enforce": true,
+ "reportFormat": "html"
+ }
+ },
 
-    "review": {
-      "enabled": true,
-      "continuous": true,
-      "preCommit": true,
-      "security": true,
-      "performance": true,
-      "style": true,
-      "complexity": {
-        "maxComplexity": 10,
-        "maxDepth": 4,
-        "maxLines": 100
-      }
-    },
+ "review": {
+ "enabled": true,
+ "continuous": true,
+ "preCommit": true,
+ "security": true,
+ "performance": true,
+ "style": true,
+ "complexity": {
+ "maxComplexity": 10,
+ "maxDepth": 4,
+ "maxLines": 100
+ }
+ },
 
-    "git": {
-      "enabled": true,
-      "autoCommit": false,
-      "commitTemplate": "feat: {message}",
-      "signCommits": false,
-      "pushOnEnd": false,
-      "branchProtection": true
-    },
+ "git": {
+ "enabled": true,
+ "autoCommit": false,
+ "commitTemplate": "feat: {message}",
+ "signCommits": false,
+ "pushOnEnd": false,
+ "branchProtection": true
+ },
 
-    "session": {
-      "autoSave": true,
-      "saveInterval": "5m",
-      "maxDuration": "4h",
-      "idleTimeout": "15m",
-      "breakReminder": "45m",
-      "metricsInterval": "1m"
-    },
+ "session": {
+ "autoSave": true,
+ "saveInterval": "5m",
+ "maxDuration": "4h",
+ "idleTimeout": "15m",
+ "breakReminder": "45m",
+ "metricsInterval": "1m"
+ },
 
-    "ai": {
-      "model": "advanced",
-      "temperature": 0.7,
-      "maxTokens": 4000,
-      "personality": "professional",
-      "expertise": ["backend", "testing", "security"],
-      "learningEnabled": true
-    }
-  }
+ "ai": {
+ "model": "advanced",
+ "temperature": 0.7,
+ "maxTokens": 4000,
+ "personality": "professional",
+ "expertise": ["backend", "testing", "security"],
+ "learningEnabled": true
+ }
+ }
 }
 ```
 
@@ -531,28 +531,28 @@ Create `.claude-flow/pair-config.json`:
 
 ```json
 {
-  "agents": {
-    "senior-dev": {
-      "expertise": ["architecture", "patterns", "optimization"],
-      "style": "thorough",
-      "reviewLevel": "strict"
-    },
-    "tdd-specialist": {
-      "expertise": ["testing", "mocks", "coverage"],
-      "style": "test-first",
-      "reviewLevel": "comprehensive"
-    },
-    "debugger-expert": {
-      "expertise": ["debugging", "profiling", "tracing"],
-      "style": "analytical",
-      "reviewLevel": "focused"
-    },
-    "junior-dev": {
-      "expertise": ["learning", "basics", "documentation"],
-      "style": "questioning",
-      "reviewLevel": "educational"
-    }
-  }
+ "agents": {
+ "senior-dev": {
+ "expertise": ["architecture", "patterns", "optimization"],
+ "style": "thorough",
+ "reviewLevel": "strict"
+ },
+ "tdd-specialist": {
+ "expertise": ["testing", "mocks", "coverage"],
+ "style": "test-first",
+ "reviewLevel": "comprehensive"
+ },
+ "debugger-expert": {
+ "expertise": ["debugging", "profiling", "tracing"],
+ "style": "analytical",
+ "reviewLevel": "focused"
+ },
+ "junior-dev": {
+ "expertise": ["learning", "basics", "documentation"],
+ "style": "questioning",
+ "reviewLevel": "educational"
+ }
+ }
 }
 ```
 
@@ -581,10 +581,10 @@ Create reusable profiles:
 ```bash
 # Create profile
 claude-flow pair profile create refactoring \
-  --mode driver \
-  --verify true \
-  --threshold 0.98 \
-  --focus refactor
+ --mode driver \
+ --verify true \
+ --threshold 0.98 \
+ --focus refactor
 
 # Use profile
 claude-flow pair --start --profile refactoring
@@ -596,28 +596,28 @@ claude-flow pair profile list
 Profile configuration:
 ```json
 {
-  "profiles": {
-    "refactoring": {
-      "mode": "driver",
-      "verification": {
-        "enabled": true,
-        "threshold": 0.98
-      },
-      "focus": "refactor"
-    },
-    "debugging": {
-      "mode": "navigator",
-      "agent": "debugger-expert",
-      "trace": true,
-      "verbose": true
-    },
-    "learning": {
-      "mode": "mentor",
-      "pace": "slow",
-      "explanations": "detailed",
-      "examples": true
-    }
-  }
+ "profiles": {
+ "refactoring": {
+ "mode": "driver",
+ "verification": {
+ "enabled": true,
+ "threshold": 0.98
+ },
+ "focus": "refactor"
+ },
+ "debugging": {
+ "mode": "navigator",
+ "agent": "debugger-expert",
+ "trace": true,
+ "verbose": true
+ },
+ "learning": {
+ "mode": "mentor",
+ "pace": "slow",
+ "explanations": "detailed",
+ "examples": true
+ }
+ }
 }
 ```
 
@@ -630,16 +630,16 @@ Implementing user authentication with JWT tokens:
 ```bash
 # Session setup
 claude-flow pair --start \
-  --mode switch \
-  --agent senior-dev \
-  --focus implement \
-  --verify \
-  --test
+ --mode switch \
+ --agent senior-dev \
+ --focus implement \
+ --verify \
+ --test
 ```
 
 **Session Flow:**
 ```
-👥 Starting pair programming for authentication feature...
+ Starting pair programming for authentication feature...
 
 [DRIVER: You - 10 minutes]
 /explain JWT authentication flow
@@ -667,7 +667,7 @@ claude-flow pair --start \
 > AI performs security review, suggests improvements
 
 /commit --message "feat: JWT authentication with refresh tokens"
-✅ Truth Score: 0.98 - Committed successfully
+ Truth Score: 0.98 - Committed successfully
 ```
 
 #### Example 2: Bug Fixing
@@ -677,15 +677,15 @@ Debugging a memory leak in Node.js:
 ```bash
 # Session setup
 claude-flow pair --start \
-  --mode navigator \
-  --agent debugger-expert \
-  --focus debug \
-  --trace
+ --mode navigator \
+ --agent debugger-expert \
+ --focus debug \
+ --trace
 ```
 
 **Session Flow:**
 ```
-👥 Starting debugging session...
+ Starting debugging session...
 
 /status
 > Analyzing application for memory issues...
@@ -706,7 +706,7 @@ claude-flow pair --start \
 > AI generates proper cleanup code
 
 /test
-> Memory stable at 150MB ✅
+> Memory stable at 150MB 
 
 /commit --message "fix: memory leak in event emitters"
 ```
@@ -718,35 +718,35 @@ Building shopping cart with test-driven development:
 ```bash
 # Session setup
 claude-flow pair --start \
-  --mode tdd \
-  --agent tdd-specialist \
-  --test-first
+ --mode tdd \
+ --agent tdd-specialist \
+ --test-first
 ```
 
 **Session Flow:**
 ```
-👥 TDD Session: Shopping Cart Feature
+ TDD Session: Shopping Cart Feature
 
 [RED PHASE]
 /test-gen "add item to cart"
 > AI writes failing test:
-  ✗ should add item to cart
-  ✗ should update quantity for existing item
-  ✗ should calculate total price
+ should add item to cart
+ should update quantity for existing item
+ should calculate total price
 
 [GREEN PHASE]
 /implement minimal cart functionality
 > You write just enough code to pass tests
 
 /test
-> Tests passing: 3/3 ✅
+> Tests passing: 3/3 
 
 [REFACTOR PHASE]
 /refactor --pattern repository
 > AI refactors to repository pattern
 
 /test
-> Tests still passing: 3/3 ✅
+> Tests still passing: 3/3 
 
 [NEXT CYCLE]
 /test-gen "remove item from cart"
@@ -760,29 +760,29 @@ Modernizing legacy code:
 ```bash
 # Session setup
 claude-flow pair --start \
-  --mode driver \
-  --focus refactor \
-  --verify \
-  --threshold 0.98
+ --mode driver \
+ --focus refactor \
+ --verify \
+ --threshold 0.98
 ```
 
 **Session Flow:**
 ```
-👥 Refactoring Session: Modernizing UserService
+ Refactoring Session: Modernizing UserService
 
 /analyze UserService.js
 > AI identifies:
-  - Callback hell (5 levels deep)
-  - No error handling
-  - Tight coupling
-  - No tests
+ - Callback hell (5 levels deep)
+ - No error handling
+ - Tight coupling
+ - No tests
 
 /suggest refactoring plan
 > AI suggests:
-  1. Convert callbacks to async/await
-  2. Add error boundaries
-  3. Extract dependencies
-  4. Add unit tests
+ 1. Convert callbacks to async/await
+ 2. Add error boundaries
+ 3. Extract dependencies
+ 4. Add unit tests
 
 /test-gen --before-refactor
 > AI generates tests for current behavior
@@ -791,12 +791,12 @@ claude-flow pair --start \
 # You refactor with AI guidance
 
 /test
-> All tests passing ✅
+> All tests passing 
 
 /review --compare
 > AI shows before/after comparison
 > Code complexity: 35 → 12
-> Truth score: 0.99 ✅
+> Truth score: 0.99 
 
 /commit --message "refactor: modernize UserService with async/await"
 ```
@@ -808,40 +808,40 @@ Optimizing slow React application:
 ```bash
 # Session setup
 claude-flow pair --start \
-  --mode switch \
-  --agent performance-expert \
-  --focus optimize \
-  --profile
+ --mode switch \
+ --agent performance-expert \
+ --focus optimize \
+ --profile
 ```
 
 **Session Flow:**
 ```
-👥 Performance Optimization Session
+ Performance Optimization Session
 
 /perf --profile
 > React DevTools Profiler Results:
-  - ProductList: 450ms render
-  - CartSummary: 200ms render
-  - Unnecessary re-renders: 15
+ - ProductList: 450ms render
+ - CartSummary: 200ms render
+ - Unnecessary re-renders: 15
 
 /suggest optimizations for ProductList
 > AI suggests:
-  1. Add React.memo
-  2. Use useMemo for expensive calculations
-  3. Implement virtualization for long lists
+ 1. Add React.memo
+ 2. Use useMemo for expensive calculations
+ 3. Implement virtualization for long lists
 
 /implement React.memo and useMemo
 # You implement with AI guidance
 
 /perf --profile
-> ProductList: 45ms render (90% improvement!) ✅
+> ProductList: 45ms render (90% improvement!) 
 
 /implement virtualization with react-window
 > AI implements virtual scrolling
 
 /perf --profile
-> ProductList: 12ms render (97% improvement!) ✅
-> FPS: 60 stable ✅
+> ProductList: 12ms render (97% improvement!) 
+> FPS: 60 stable 
 
 /commit --message "perf: optimize ProductList with memoization and virtualization"
 ```
@@ -853,23 +853,23 @@ Building RESTful API with Express:
 ```bash
 # Session setup
 claude-flow pair --start \
-  --mode navigator \
-  --agent backend-expert \
-  --focus implement \
-  --test
+ --mode navigator \
+ --agent backend-expert \
+ --focus implement \
+ --test
 ```
 
 **Session Flow:**
 ```
-👥 API Development Session
+ API Development Session
 
 /design REST API for blog platform
 > AI designs endpoints:
-  POST   /api/posts
-  GET    /api/posts
-  GET    /api/posts/:id
-  PUT    /api/posts/:id
-  DELETE /api/posts/:id
+ POST /api/posts
+ GET /api/posts
+ GET /api/posts/:id
+ PUT /api/posts/:id
+ DELETE /api/posts/:id
 
 /implement CRUD endpoints with validation
 > AI implements with Express + Joi validation
@@ -879,16 +879,16 @@ claude-flow pair --start \
 
 /security --api
 > AI adds:
-  - Rate limiting
-  - Input sanitization
-  - JWT authentication
-  - CORS configuration
+ - Rate limiting
+ - Input sanitization
+ - JWT authentication
+ - CORS configuration
 
 /document --openapi
 > AI generates OpenAPI documentation
 
 /test --integration
-> All endpoints tested: 15/15 ✅
+> All endpoints tested: 15/15 
 ```
 
 ### Session Templates
@@ -935,7 +935,7 @@ claude-flow pair --status
 
 **Output:**
 ```
-👥 Pair Programming Session
+ Pair Programming Session
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Session ID: pair_1755021234567
@@ -947,16 +947,16 @@ Current Role: DRIVER (you)
 Mode: Switch (10m intervals)
 Next Switch: in 3 minutes
 
-📊 Metrics:
-├── Truth Score: 0.982 ✅
+ Metrics:
+├── Truth Score: 0.982 
 ├── Lines Changed: 234
 ├── Files Modified: 5
 ├── Tests Added: 12
 ├── Coverage: 87% ↑3%
 └── Commits: 3
 
-🎯 Focus: Implementation
-📝 Current File: src/auth/login.js
+ Focus: Implementation
+ Current File: src/auth/login.js
 ```
 
 #### Session History
@@ -967,26 +967,26 @@ claude-flow pair --history
 
 **Output:**
 ```
-📚 Session History
+ Session History
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 1. 2024-01-15 14:30 - 16:45 (2h 15m)
-   Partner: expert-coder
-   Focus: Refactoring
-   Truth Score: 0.975
-   Changes: +340 -125 lines
+ Partner: expert-coder
+ Focus: Refactoring
+ Truth Score: 0.975
+ Changes: +340 -125 lines
 
 2. 2024-01-14 10:00 - 11:30 (1h 30m)
-   Partner: tdd-specialist
-   Focus: Testing
-   Truth Score: 0.991
-   Tests Added: 24
+ Partner: tdd-specialist
+ Focus: Testing
+ Truth Score: 0.991
+ Tests Added: 24
 
 3. 2024-01-13 15:00 - 17:00 (2h)
-   Partner: debugger-expert
-   Focus: Bug Fixing
-   Truth Score: 0.968
-   Issues Fixed: 5
+ Partner: debugger-expert
+ Focus: Bug Fixing
+ Truth Score: 0.968
+ Issues Fixed: 5
 ```
 
 #### Session Persistence
@@ -1029,11 +1029,11 @@ Define in configuration:
 
 ```json
 {
-  "customCommands": {
-    "tdd": "/test-gen && /test --watch",
-    "full-review": "/lint --fix && /test && /review --strict",
-    "quick-fix": "/suggest --type fix && /implement && /test"
-  }
+ "customCommands": {
+ "tdd": "/test-gen && /test --watch",
+ "full-review": "/lint --fix && /test && /review --strict",
+ "quick-fix": "/suggest --type fix && /implement && /test"
+ }
 }
 ```
 
@@ -1137,26 +1137,26 @@ claude-flow pair --start --ide vscode
 
 #### Truth Score Thresholds
 ```
-Error:   < 0.90 ❌
-Warning: 0.90 - 0.95 ⚠️
-Good:    0.95 - 0.98 ✅
-Excellent: > 0.98 🌟
+Error: < 0.90 
+Warning: 0.90 - 0.95 ️
+Good: 0.95 - 0.98 
+Excellent: > 0.98 
 ```
 
 #### Coverage Thresholds
 ```
-Error:   < 70% ❌
-Warning: 70% - 80% ⚠️
-Good:    80% - 90% ✅
-Excellent: > 90% 🌟
+Error: < 70% 
+Warning: 70% - 80% ️
+Good: 80% - 90% 
+Excellent: > 90% 
 ```
 
 #### Complexity Thresholds
 ```
-Error:   > 15 ❌
-Warning: 10 - 15 ⚠️
-Good:    5 - 10 ✅
-Excellent: < 5 🌟
+Error: > 15 
+Warning: 10 - 15 ️
+Good: 5 - 10 
+Excellent: < 5 
 ```
 
 ### Environment Variables
@@ -1184,12 +1184,12 @@ Navigate history:
 Default shortcuts:
 ```json
 {
-  "shortcuts": {
-    "switch": "ctrl+shift+s",
-    "suggest": "ctrl+space",
-    "review": "ctrl+r",
-    "test": "ctrl+t"
-  }
+ "shortcuts": {
+ "switch": "ctrl+shift+s",
+ "suggest": "ctrl+space",
+ "review": "ctrl+r",
+ "test": "ctrl+t"
+ }
 }
 ```
 

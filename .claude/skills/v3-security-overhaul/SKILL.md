@@ -28,17 +28,17 @@ npm audit --audit-level high
 
 ### CVE-2: Weak Password Hashing
 ```typescript
-// ❌ Old: SHA-256 with hardcoded salt
+// Old: SHA-256 with hardcoded salt
 const hash = crypto.createHash('sha256').update(password + salt).digest('hex');
 
-// ✅ New: bcrypt with 12 rounds
+// New: bcrypt with 12 rounds
 import bcrypt from 'bcrypt';
 const hash = await bcrypt.hash(password, 12);
 ```
 
 ### CVE-3: Hardcoded Credentials
 ```typescript
-// ✅ Generate secure random credentials
+// Generate secure random credentials
 const apiKey = crypto.randomBytes(32).toString('hex');
 ```
 
@@ -49,20 +49,20 @@ const apiKey = crypto.randomBytes(32).toString('hex');
 import { z } from 'zod';
 
 const TaskSchema = z.object({
-  taskId: z.string().uuid(),
-  content: z.string().max(10000),
-  agentType: z.enum(['security', 'core', 'integration'])
+ taskId: z.string().uuid(),
+ content: z.string().max(10000),
+ agentType: z.enum(['security', 'core', 'integration'])
 });
 ```
 
 ### Path Sanitization
 ```typescript
 function securePath(userPath: string, allowedPrefix: string): string {
-  const resolved = path.resolve(allowedPrefix, userPath);
-  if (!resolved.startsWith(path.resolve(allowedPrefix))) {
-    throw new SecurityError('Path traversal detected');
-  }
-  return resolved;
+ const resolved = path.resolve(allowedPrefix, userPath);
+ if (!resolved.startsWith(path.resolve(allowedPrefix))) {
+ throw new SecurityError('Path traversal detected');
+ }
+ return resolved;
 }
 ```
 
@@ -70,7 +70,7 @@ function securePath(userPath: string, allowedPrefix: string): string {
 ```typescript
 import { execFile } from 'child_process';
 
-// ✅ Safe: No shell interpretation
+// Safe: No shell interpretation
 const { stdout } = await execFile('git', [userInput], { shell: false });
 ```
 

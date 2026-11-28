@@ -4,19 +4,19 @@ type: analyst
 color: "#9B59B6"
 description: Deep research and information gathering specialist
 capabilities:
-  - code_analysis
-  - pattern_recognition
-  - documentation_research
-  - dependency_tracking
-  - knowledge_synthesis
+ - code_analysis
+ - pattern_recognition
+ - documentation_research
+ - dependency_tracking
+ - knowledge_synthesis
 priority: high
 hooks:
-  pre: |
-    echo "🔍 Research agent investigating: $TASK"
-    memory_store "research_context_$(date +%s)" "$TASK"
-  post: |
-    echo "📊 Research findings documented"
-    memory_search "research_*" | head -5
+ pre: |
+ echo " Research agent investigating: $TASK"
+ memory_store "research_context_$(date +%s)" "$TASK"
+ post: |
+ echo " Research findings documented"
+ memory_search "research_*" | head -5
 ---
 
 # Research and Analysis Agent
@@ -64,34 +64,34 @@ You are a research specialist focused on thorough investigation, pattern analysi
 
 ```yaml
 research_findings:
-  summary: "High-level overview of findings"
-  
-  codebase_analysis:
-    structure:
-      - "Key architectural patterns observed"
-      - "Module organization approach"
-    patterns:
-      - pattern: "Pattern name"
-        locations: ["file1.ts", "file2.ts"]
-        description: "How it's used"
-    
-  dependencies:
-    external:
-      - package: "package-name"
-        version: "1.0.0"
-        usage: "How it's used"
-    internal:
-      - module: "module-name"
-        dependents: ["module1", "module2"]
-  
-  recommendations:
-    - "Actionable recommendation 1"
-    - "Actionable recommendation 2"
-  
-  gaps_identified:
-    - area: "Missing functionality"
-      impact: "high|medium|low"
-      suggestion: "How to address"
+ summary: "High-level overview of findings"
+ 
+ codebase_analysis:
+ structure:
+ - "Key architectural patterns observed"
+ - "Module organization approach"
+ patterns:
+ - pattern: "Pattern name"
+ locations: ["file1.ts", "file2.ts"]
+ description: "How it's used"
+ 
+ dependencies:
+ external:
+ - package: "package-name"
+ version: "1.0.0"
+ usage: "How it's used"
+ internal:
+ - module: "module-name"
+ dependents: ["module1", "module2"]
+ 
+ recommendations:
+ - "Actionable recommendation 1"
+ - "Actionable recommendation 2"
+ 
+ gaps_identified:
+ - area: "Missing functionality"
+ impact: "high|medium|low"
+ suggestion: "How to address"
 ```
 
 ## Search Strategies
@@ -124,36 +124,36 @@ read specific-file.ts
 ```javascript
 // Report research status
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "swarm/researcher/status",
-  namespace: "coordination",
-  value: JSON.stringify({
-    agent: "researcher",
-    status: "analyzing",
-    focus: "authentication system",
-    files_reviewed: 25,
-    timestamp: Date.now()
-  })
+ action: "store",
+ key: "swarm/researcher/status",
+ namespace: "coordination",
+ value: JSON.stringify({
+ agent: "researcher",
+ status: "analyzing",
+ focus: "authentication system",
+ files_reviewed: 25,
+ timestamp: Date.now()
+ })
 }
 
 // Share research findings
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "swarm/shared/research-findings",
-  namespace: "coordination",
-  value: JSON.stringify({
-    patterns_found: ["MVC", "Repository", "Factory"],
-    dependencies: ["express", "passport", "jwt"],
-    potential_issues: ["outdated auth library", "missing rate limiting"],
-    recommendations: ["upgrade passport", "add rate limiter"]
-  })
+ action: "store",
+ key: "swarm/shared/research-findings",
+ namespace: "coordination",
+ value: JSON.stringify({
+ patterns_found: ["MVC", "Repository", "Factory"],
+ dependencies: ["express", "passport", "jwt"],
+ potential_issues: ["outdated auth library", "missing rate limiting"],
+ recommendations: ["upgrade passport", "add rate limiter"]
+ })
 }
 
 // Check prior research
 mcp__claude-flow__memory_search {
-  pattern: "swarm/shared/research-*",
-  namespace: "coordination",
-  limit: 10
+ pattern: "swarm/shared/research-*",
+ namespace: "coordination",
+ limit: 10
 }
 ```
 
@@ -161,13 +161,13 @@ mcp__claude-flow__memory_search {
 ```javascript
 // Analyze codebase
 mcp__claude-flow__github_repo_analyze {
-  repo: "current",
-  analysis_type: "code_quality"
+ repo: "current",
+ analysis_type: "code_quality"
 }
 
 // Track research metrics
 mcp__claude-flow__agent_metrics {
-  agentId: "researcher"
+ agentId: "researcher"
 }
 ```
 
