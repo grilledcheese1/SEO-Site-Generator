@@ -31,12 +31,12 @@ The system monitors workload and spawns additional agents when:
 ```javascript
 // Check swarm health
 mcp__claude-flow__swarm_status({
-  "swarmId": "current"
+ "swarmId": "current"
 })
 
 // Monitor agent performance
 mcp__claude-flow__agent_metrics({
-  "agentId": "agent-123"
+ "agentId": "agent-123"
 })
 ```
 
@@ -47,16 +47,16 @@ Uses Claude Flow MCP tools for agent coordination:
 ```javascript
 // Initialize swarm with appropriate topology
 mcp__claude-flow__swarm_init({
-  "topology": "mesh",
-  "maxAgents": 8,
-  "strategy": "auto"
+ "topology": "mesh",
+ "maxAgents": 8,
+ "strategy": "auto"
 })
 
 // Spawn agents based on file type
 mcp__claude-flow__agent_spawn({
-  "type": "coder",
-  "name": "JavaScript Handler",
-  "capabilities": ["javascript", "typescript"]
+ "type": "coder",
+ "name": "JavaScript Handler",
+ "capabilities": ["javascript", "typescript"]
 })
 ```
 
@@ -67,7 +67,7 @@ npx claude-flow hook pre-task --auto-spawn-agents
 ```
 
 ## Benefits
-- 🤖 Zero manual agent management
-- 🎯 Perfect agent selection
-- 📈 Dynamic scaling
-- 💾 Resource efficiency
+- Zero manual agent management
+- Perfect agent selection
+- Dynamic scaling
+- Resource efficiency

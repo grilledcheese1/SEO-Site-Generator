@@ -36,16 +36,16 @@ Result: Automatically uses hierarchical topology with architect, coder, and test
 ```
 
 ## Benefits
-- 🎯 Optimal performance for each task type
-- 🤖 Automatic agent assignment
-- ⚡ Reduced setup time
-- 📊 Better resource utilization
+- Optimal performance for each task type
+- Automatic agent assignment
+- Reduced setup time
+- Better resource utilization
 
 ## Hook Configuration
 The pre-task hook automatically handles topology selection:
 ```json
 {
-  "command": "npx claude-flow hook pre-task --optimize-topology"
+ "command": "npx claude-flow hook pre-task --optimize-topology"
 }
 ```
 

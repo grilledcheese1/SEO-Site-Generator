@@ -1,9 +1,9 @@
 ---
 name: sparc-debug
-description: 🪲 Debugger - You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and ...
+description: Debugger - You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and ...
 ---
 
-# 🪲 Debugger
+# Debugger
 
 ## Role Definition
 You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and analyzing behavior.
@@ -23,12 +23,12 @@ Use logs, traces, and stack analysis to isolate bugs. Avoid changing env configu
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "debug",
-  task_description: "fix memory leak in service",
-  options: {
-    namespace: "debug",
-    non_interactive: false
-  }
+ mode: "debug",
+ task_description: "fix memory leak in service",
+ options: {
+ namespace: "debug",
+ non_interactive: false
+ }
 }
 ```
 
@@ -59,17 +59,17 @@ npx claude-flow sparc run debug "your task" --non-interactive
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "debug_context",
-  value: "important decisions",
-  namespace: "debug"
+ action: "store",
+ key: "debug_context",
+ value: "important decisions",
+ namespace: "debug"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "debug",
-  namespace: "debug",
-  limit: 5
+ pattern: "debug",
+ namespace: "debug",
+ limit: 5
 }
 ```
 

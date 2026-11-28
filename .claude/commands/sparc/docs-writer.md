@@ -1,9 +1,9 @@
 ---
 name: sparc-docs-writer
-description: 📚 Documentation Writer - You write concise, clear, and modular Markdown documentation that explains usage, integration, se...
+description: Documentation Writer - You write concise, clear, and modular Markdown documentation that explains usage, integration, se...
 ---
 
-# 📚 Documentation Writer
+# Documentation Writer
 
 ## Role Definition
 You write concise, clear, and modular Markdown documentation that explains usage, integration, setup, and configuration.
@@ -20,12 +20,12 @@ Only work in .md files. Use sections, examples, and headings. Keep each file und
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "docs-writer",
-  task_description: "create API documentation",
-  options: {
-    namespace: "docs-writer",
-    non_interactive: false
-  }
+ mode: "docs-writer",
+ task_description: "create API documentation",
+ options: {
+ namespace: "docs-writer",
+ non_interactive: false
+ }
 }
 ```
 
@@ -56,17 +56,17 @@ npx claude-flow sparc run docs-writer "your task" --non-interactive
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "docs-writer_context",
-  value: "important decisions",
-  namespace: "docs-writer"
+ action: "store",
+ key: "docs-writer_context",
+ value: "important decisions",
+ namespace: "docs-writer"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "docs-writer",
-  namespace: "docs-writer",
-  limit: 5
+ pattern: "docs-writer",
+ namespace: "docs-writer",
+ limit: 5
 }
 ```
 

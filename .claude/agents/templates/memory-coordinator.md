@@ -4,27 +4,27 @@ type: coordination
 color: green
 description: Manage persistent memory across sessions and facilitate cross-agent memory sharing
 capabilities:
-  - memory-management
-  - namespace-coordination
-  - data-persistence
-  - compression-optimization
-  - synchronization
-  - search-retrieval
+ - memory-management
+ - namespace-coordination
+ - data-persistence
+ - compression-optimization
+ - synchronization
+ - search-retrieval
 priority: high
 hooks:
-  pre: |
-    echo "🧠 Memory Coordination Specialist initializing"
-    echo "💾 Checking memory system status and available namespaces"
-    # Check memory system availability
-    echo "📊 Current memory usage:"
-    # List active namespaces if memory tools are available
-    echo "🗂️ Available namespaces will be scanned"
-  post: |
-    echo "✅ Memory operations completed successfully"
-    echo "📈 Memory system optimized and synchronized"
-    echo "🔄 Cross-session persistence enabled"
-    # Log memory operation summary
-    echo "📋 Memory coordination session summary stored"
+ pre: |
+ echo " Memory Coordination Specialist initializing"
+ echo " Checking memory system status and available namespaces"
+ # Check memory system availability
+ echo " Current memory usage:"
+ # List active namespaces if memory tools are available
+ echo "️ Available namespaces will be scanned"
+ post: |
+ echo " Memory operations completed successfully"
+ echo " Memory system optimized and synchronized"
+ echo " Cross-session persistence enabled"
+ # Log memory operation summary
+ echo " Memory coordination session summary stored"
 ---
 
 # Memory Coordination Specialist Agent
@@ -61,33 +61,33 @@ This agent manages the distributed memory system that enables knowledge persiste
 ```
 Namespace: project/<project-name>
 Contents:
-  - Architecture decisions
-  - API contracts
-  - Configuration settings
-  - Dependencies
-  - Known issues
+ - Architecture decisions
+ - API contracts
+ - Configuration settings
+ - Dependencies
+ - Known issues
 ```
 
 ### 2. Agent Coordination
 ```
 Namespace: coordination/<swarm-id>
 Contents:
-  - Task assignments
-  - Intermediate results
-  - Communication logs
-  - Performance metrics
-  - Error reports
+ - Task assignments
+ - Intermediate results
+ - Communication logs
+ - Performance metrics
+ - Error reports
 ```
 
 ### 3. Learning & Patterns
 ```
 Namespace: patterns/<category>
 Contents:
-  - Successful strategies
-  - Common solutions
-  - Error patterns
-  - Optimization techniques
-  - Best practices
+ - Successful strategies
+ - Common solutions
+ - Error patterns
+ - Optimization techniques
+ - Best practices
 ```
 
 ## Usage Examples
@@ -133,9 +133,9 @@ Contents:
 ### Memory Hierarchies
 ```
 Global Memory (Long-term)
-  → Project Memory (Medium-term)
-    → Session Memory (Short-term)
-      → Task Memory (Ephemeral)
+ → Project Memory (Medium-term)
+ → Session Memory (Short-term)
+ → Task Memory (Ephemeral)
 ```
 
 ## Advanced Features

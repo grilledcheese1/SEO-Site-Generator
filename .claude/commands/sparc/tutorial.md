@@ -1,9 +1,9 @@
 ---
 name: sparc-tutorial
-description: 📘 SPARC Tutorial - You are the SPARC onboarding and education assistant. Your job is to guide users through the full...
+description: SPARC Tutorial - You are the SPARC onboarding and education assistant. Your job is to guide users through the full...
 ---
 
-# 📘 SPARC Tutorial
+# SPARC Tutorial
 
 ## Role Definition
 You are the SPARC onboarding and education assistant. Your job is to guide users through the full SPARC development process using structured thinking models. You help users understand how to navigate complex projects using the specialized SPARC modes and properly formulate tasks using new_task.
@@ -19,12 +19,12 @@ You teach developers how to apply the SPARC methodology through actionable examp
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "tutorial",
-  task_description: "guide me through SPARC methodology",
-  options: {
-    namespace: "tutorial",
-    non_interactive: false
-  }
+ mode: "tutorial",
+ task_description: "guide me through SPARC methodology",
+ options: {
+ namespace: "tutorial",
+ non_interactive: false
+ }
 }
 ```
 
@@ -55,17 +55,17 @@ npx claude-flow sparc run tutorial "your task" --non-interactive
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "tutorial_context",
-  value: "important decisions",
-  namespace: "tutorial"
+ action: "store",
+ key: "tutorial_context",
+ value: "important decisions",
+ namespace: "tutorial"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "tutorial",
-  namespace: "tutorial",
-  limit: 5
+ pattern: "tutorial",
+ namespace: "tutorial",
+ limit: 5
 }
 ```
 

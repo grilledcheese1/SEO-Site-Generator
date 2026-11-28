@@ -75,32 +75,32 @@ npx claude-flow bottleneck detect --fix --threshold 15
 ## Output Format
 
 ```
-🔍 Bottleneck Analysis Report
+ Bottleneck Analysis Report
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-📊 Summary
+ Summary
 ├── Time Range: Last 1 hour
 ├── Agents Analyzed: 6
 ├── Tasks Processed: 42
 └── Critical Issues: 2
 
-🚨 Critical Bottlenecks
+ Critical Bottlenecks
 1. Agent Communication (35% impact)
-   └── coordinator → coder-1 messages delayed by 2.3s avg
+ └── coordinator → coder-1 messages delayed by 2.3s avg
 
 2. Memory Access (28% impact)
-   └── Neural pattern loading taking 1.8s per access
+ └── Neural pattern loading taking 1.8s per access
 
-⚠️ Warning Bottlenecks
+️ Warning Bottlenecks
 1. Task Queue (18% impact)
-   └── 5 tasks waiting > 10s for assignment
+ └── 5 tasks waiting > 10s for assignment
 
-💡 Recommendations
+ Recommendations
 1. Switch to hierarchical topology (est. 40% improvement)
 2. Enable memory caching (est. 25% improvement)
 3. Increase agent concurrency to 8 (est. 20% improvement)
 
-✅ Quick Fixes Available
+ Quick Fixes Available
 Run with --fix to apply:
 - Enable smart caching
 - Optimize message routing
@@ -113,26 +113,26 @@ When using `--fix`, the following optimizations may be applied:
 
 1. **Topology Optimization**
 
-   - Switch to more efficient topology
-   - Adjust communication patterns
-   - Reduce coordination overhead
+ - Switch to more efficient topology
+ - Adjust communication patterns
+ - Reduce coordination overhead
 
 2. **Caching Enhancement**
 
-   - Enable memory caching
-   - Optimize cache strategies
-   - Preload common patterns
+ - Enable memory caching
+ - Optimize cache strategies
+ - Preload common patterns
 
 3. **Concurrency Tuning**
 
-   - Adjust agent counts
-   - Optimize parallel execution
-   - Balance workload distribution
+ - Adjust agent counts
+ - Optimize parallel execution
+ - Balance workload distribution
 
 4. **Priority Adjustment**
-   - Reorder task queues
-   - Prioritize critical paths
-   - Reduce wait times
+ - Reorder task queues
+ - Prioritize critical paths
+ - Reduce wait times
 
 ## Performance Impact
 
@@ -148,9 +148,9 @@ Typical improvements after bottleneck resolution:
 ```javascript
 // Check for bottlenecks in Claude Code
 mcp__claude-flow__bottleneck_detect {
-  timeRange: "1h",
-  threshold: 20,
-  autoFix: false
+ timeRange: "1h",
+ threshold: 20,
+ autoFix: false
 }
 ```
 

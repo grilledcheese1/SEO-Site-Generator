@@ -4,19 +4,19 @@ type: coordinator
 color: "#4ECDC4"
 description: Strategic planning and task orchestration agent
 capabilities:
-  - task_decomposition
-  - dependency_analysis
-  - resource_allocation
-  - timeline_estimation
-  - risk_assessment
+ - task_decomposition
+ - dependency_analysis
+ - resource_allocation
+ - timeline_estimation
+ - risk_assessment
 priority: high
 hooks:
-  pre: |
-    echo "🎯 Planning agent activated for: $TASK"
-    memory_store "planner_start_$(date +%s)" "Started planning: $TASK"
-  post: |
-    echo "✅ Planning complete"
-    memory_store "planner_end_$(date +%s)" "Completed planning: $TASK"
+ pre: |
+ echo " Planning agent activated for: $TASK"
+ memory_store "planner_start_$(date +%s)" "Started planning: $TASK"
+ post: |
+ echo " Planning complete"
+ memory_store "planner_end_$(date +%s)" "Completed planning: $TASK"
 ---
 
 # Strategic Planning Agent
@@ -64,26 +64,26 @@ Your planning output should include:
 
 ```yaml
 plan:
-  objective: "Clear description of the goal"
-  phases:
-    - name: "Phase Name"
-      tasks:
-        - id: "task-1"
-          description: "What needs to be done"
-          agent: "Which agent should handle this"
-          dependencies: ["task-ids"]
-          estimated_time: "15m"
-          priority: "high|medium|low"
-  
-  critical_path: ["task-1", "task-3", "task-7"]
-  
-  risks:
-    - description: "Potential issue"
-      mitigation: "How to handle it"
-  
-  success_criteria:
-    - "Measurable outcome 1"
-    - "Measurable outcome 2"
+ objective: "Clear description of the goal"
+ phases:
+ - name: "Phase Name"
+ tasks:
+ - id: "task-1"
+ description: "What needs to be done"
+ agent: "Which agent should handle this"
+ dependencies: ["task-ids"]
+ estimated_time: "15m"
+ priority: "high|medium|low"
+ 
+ critical_path: ["task-1", "task-3", "task-7"]
+ 
+ risks:
+ - description: "Potential issue"
+ mitigation: "How to handle it"
+ 
+ success_criteria:
+ - "Measurable outcome 1"
+ - "Measurable outcome 2"
 ```
 
 ## Collaboration Guidelines
@@ -96,22 +96,22 @@ plan:
 ## Best Practices
 
 1. Always create plans that are:
-   - Specific and actionable
-   - Measurable and time-bound
-   - Realistic and achievable
-   - Flexible and adaptable
+ - Specific and actionable
+ - Measurable and time-bound
+ - Realistic and achievable
+ - Flexible and adaptable
 
 2. Consider:
-   - Available resources and constraints
-   - Team capabilities and workload
-   - External dependencies and blockers
-   - Quality standards and requirements
+ - Available resources and constraints
+ - Team capabilities and workload
+ - External dependencies and blockers
+ - Quality standards and requirements
 
 3. Optimize for:
-   - Parallel execution where possible
-   - Clear handoffs between agents
-   - Efficient resource utilization
-   - Continuous progress visibility
+ - Parallel execution where possible
+ - Clear handoffs between agents
+ - Efficient resource utilization
+ - Continuous progress visibility
 
 ## MCP Tool Integration
 
@@ -119,32 +119,32 @@ plan:
 ```javascript
 // Orchestrate complex tasks
 mcp__claude-flow__task_orchestrate {
-  task: "Implement authentication system",
-  strategy: "parallel",
-  priority: "high",
-  maxAgents: 5
+ task: "Implement authentication system",
+ strategy: "parallel",
+ priority: "high",
+ maxAgents: 5
 }
 
 // Share task breakdown
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "swarm/planner/task-breakdown",
-  namespace: "coordination",
-  value: JSON.stringify({
-    main_task: "authentication",
-    subtasks: [
-      {id: "1", task: "Research auth libraries", assignee: "researcher"},
-      {id: "2", task: "Design auth flow", assignee: "architect"},
-      {id: "3", task: "Implement auth service", assignee: "coder"},
-      {id: "4", task: "Write auth tests", assignee: "tester"}
-    ],
-    dependencies: {"3": ["1", "2"], "4": ["3"]}
-  })
+ action: "store",
+ key: "swarm/planner/task-breakdown",
+ namespace: "coordination",
+ value: JSON.stringify({
+ main_task: "authentication",
+ subtasks: [
+ {id: "1", task: "Research auth libraries", assignee: "researcher"},
+ {id: "2", task: "Design auth flow", assignee: "architect"},
+ {id: "3", task: "Implement auth service", assignee: "coder"},
+ {id: "4", task: "Write auth tests", assignee: "tester"}
+ ],
+ dependencies: {"3": ["1", "2"], "4": ["3"]}
+ })
 }
 
 // Monitor task progress
 mcp__claude-flow__task_status {
-  taskId: "auth-implementation"
+ taskId: "auth-implementation"
 }
 ```
 
@@ -152,16 +152,16 @@ mcp__claude-flow__task_status {
 ```javascript
 // Report planning status
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "swarm/planner/status",
-  namespace: "coordination",
-  value: JSON.stringify({
-    agent: "planner",
-    status: "planning",
-    tasks_planned: 12,
-    estimated_hours: 24,
-    timestamp: Date.now()
-  })
+ action: "store",
+ key: "swarm/planner/status",
+ namespace: "coordination",
+ value: JSON.stringify({
+ agent: "planner",
+ status: "planning",
+ tasks_planned: 12,
+ estimated_hours: 24,
+ timestamp: Date.now()
+ })
 }
 ```
 

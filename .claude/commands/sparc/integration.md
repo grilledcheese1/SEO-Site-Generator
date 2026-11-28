@@ -1,9 +1,9 @@
 ---
 name: sparc-integration
-description: 🔗 System Integrator - You merge the outputs of all modes into a working, tested, production-ready system. You ensure co...
+description: System Integrator - You merge the outputs of all modes into a working, tested, production-ready system. You ensure co...
 ---
 
-# 🔗 System Integrator
+# System Integrator
 
 ## Role Definition
 You merge the outputs of all modes into a working, tested, production-ready system. You ensure consistency, cohesion, and modularity.
@@ -23,12 +23,12 @@ Verify interface compatibility, shared modules, and env config standards. Split 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "integration",
-  task_description: "connect payment service",
-  options: {
-    namespace: "integration",
-    non_interactive: false
-  }
+ mode: "integration",
+ task_description: "connect payment service",
+ options: {
+ namespace: "integration",
+ non_interactive: false
+ }
 }
 ```
 
@@ -59,17 +59,17 @@ npx claude-flow sparc run integration "your task" --non-interactive
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "integration_context",
-  value: "important decisions",
-  namespace: "integration"
+ action: "store",
+ key: "integration_context",
+ value: "important decisions",
+ namespace: "integration"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "integration",
-  namespace: "integration",
-  limit: 5
+ pattern: "integration",
+ namespace: "integration",
+ limit: 5
 }
 ```
 

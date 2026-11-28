@@ -27,21 +27,21 @@ Task("Memory migration", "Migrate SQLite/Markdown to AgentDB", "v3-memory-specia
 ### Legacy Systems → AgentDB
 ```
 ┌─────────────────────────────────────────┐
-│  • MemoryManager (basic operations)     │
-│  • DistributedMemorySystem (clustering) │
-│  • SwarmMemory (agent-specific)         │
-│  • AdvancedMemoryManager (features)     │
-│  • SQLiteBackend (structured)           │
-│  • MarkdownBackend (file-based)         │
-│  • HybridBackend (combination)          │
+│ • MemoryManager (basic operations) │
+│ • DistributedMemorySystem (clustering) │
+│ • SwarmMemory (agent-specific) │
+│ • AdvancedMemoryManager (features) │
+│ • SQLiteBackend (structured) │
+│ • MarkdownBackend (file-based) │
+│ • HybridBackend (combination) │
 └─────────────────────────────────────────┘
-                    ↓
+ ↓
 ┌─────────────────────────────────────────┐
-│       🚀 AgentDB with HNSW             │
-│  • 150x-12,500x faster search          │
-│  • Unified query interface             │
-│  • Cross-agent memory sharing          │
-│  • SONA learning integration           │
+│ AgentDB with HNSW │
+│ • 150x-12,500x faster search │
+│ • Unified query interface │
+│ • Cross-agent memory sharing │
+│ • SONA learning integration │
 └─────────────────────────────────────────┘
 ```
 
@@ -50,43 +50,43 @@ Task("Memory migration", "Migrate SQLite/Markdown to AgentDB", "v3-memory-specia
 ### Unified Memory Service
 ```typescript
 class UnifiedMemoryService implements IMemoryBackend {
-  constructor(
-    private agentdb: AgentDBAdapter,
-    private indexer: HNSWIndexer,
-    private migrator: DataMigrator
-  ) {}
+ constructor(
+ private agentdb: AgentDBAdapter,
+ private indexer: HNSWIndexer,
+ private migrator: DataMigrator
+ ) {}
 
-  async store(entry: MemoryEntry): Promise<void> {
-    await this.agentdb.store(entry);
-    await this.indexer.index(entry);
-  }
+ async store(entry: MemoryEntry): Promise<void> {
+ await this.agentdb.store(entry);
+ await this.indexer.index(entry);
+ }
 
-  async query(query: MemoryQuery): Promise<MemoryEntry[]> {
-    if (query.semantic) {
-      return this.indexer.search(query); // 150x-12,500x faster
-    }
-    return this.agentdb.query(query);
-  }
+ async query(query: MemoryQuery): Promise<MemoryEntry[]> {
+ if (query.semantic) {
+ return this.indexer.search(query); // 150x-12,500x faster
+ }
+ return this.agentdb.query(query);
+ }
 }
 ```
 
 ### HNSW Vector Search
 ```typescript
 class HNSWIndexer {
-  constructor(dimensions: number = 1536) {
-    this.index = new HNSWIndex({
-      dimensions,
-      efConstruction: 200,
-      M: 16,
-      speedupTarget: '150x-12500x'
-    });
-  }
+ constructor(dimensions: number = 1536) {
+ this.index = new HNSWIndex({
+ dimensions,
+ efConstruction: 200,
+ M: 16,
+ speedupTarget: '150x-12500x'
+ });
+ }
 
-  async search(query: MemoryQuery): Promise<MemoryEntry[]> {
-    const embedding = await this.embedContent(query.content);
-    const results = this.index.search(embedding, query.limit || 10);
-    return this.retrieveEntries(results);
-  }
+ async search(query: MemoryQuery): Promise<MemoryEntry[]> {
+ const embedding = await this.embedContent(query.content);
+ const results = this.index.search(embedding, query.limit || 10);
+ return this.retrieveEntries(results);
+ }
 }
 ```
 
@@ -96,9 +96,9 @@ class HNSWIndexer {
 ```typescript
 // AgentDB adapter setup
 const agentdb = new AgentDBAdapter({
-  dimensions: 1536,
-  indexType: 'HNSW',
-  speedupTarget: '150x-12500x'
+ dimensions: 1536,
+ indexType: 'HNSW',
+ speedupTarget: '150x-12500x'
 });
 ```
 
@@ -106,25 +106,25 @@ const agentdb = new AgentDBAdapter({
 ```typescript
 // SQLite → AgentDB
 const migrateFromSQLite = async () => {
-  const entries = await sqlite.getAll();
-  for (const entry of entries) {
-    const embedding = await generateEmbedding(entry.content);
-    await agentdb.store({ ...entry, embedding });
-  }
+ const entries = await sqlite.getAll();
+ for (const entry of entries) {
+ const embedding = await generateEmbedding(entry.content);
+ await agentdb.store({ ...entry, embedding });
+ }
 };
 
 // Markdown → AgentDB
 const migrateFromMarkdown = async () => {
-  const files = await glob('**/*.md');
-  for (const file of files) {
-    const content = await fs.readFile(file, 'utf-8');
-    await agentdb.store({
-      id: generateId(),
-      content,
-      embedding: await generateEmbedding(content),
-      metadata: { originalFile: file }
-    });
-  }
+ const files = await glob('**/*.md');
+ for (const file of files) {
+ const content = await fs.readFile(file, 'utf-8');
+ await agentdb.store({
+ id: generateId(),
+ content,
+ embedding: await generateEmbedding(content),
+ metadata: { originalFile: file }
+ });
+ }
 };
 ```
 
@@ -133,26 +133,26 @@ const migrateFromMarkdown = async () => {
 ### Learning Pattern Storage
 ```typescript
 class SONAMemoryIntegration {
-  async storePattern(pattern: LearningPattern): Promise<void> {
-    await this.memory.store({
-      id: pattern.id,
-      content: pattern.data,
-      metadata: {
-        sonaMode: pattern.mode,
-        reward: pattern.reward,
-        adaptationTime: pattern.adaptationTime
-      },
-      embedding: await this.generateEmbedding(pattern.data)
-    });
-  }
+ async storePattern(pattern: LearningPattern): Promise<void> {
+ await this.memory.store({
+ id: pattern.id,
+ content: pattern.data,
+ metadata: {
+ sonaMode: pattern.mode,
+ reward: pattern.reward,
+ adaptationTime: pattern.adaptationTime
+ },
+ embedding: await this.generateEmbedding(pattern.data)
+ });
+ }
 
-  async retrieveSimilarPatterns(query: string): Promise<LearningPattern[]> {
-    return this.memory.query({
-      type: 'semantic',
-      content: query,
-      filters: { type: 'learning_pattern' }
-    });
-  }
+ async retrieveSimilarPatterns(query: string): Promise<LearningPattern[]> {
+ return this.memory.query({
+ type: 'semantic',
+ content: query,
+ filters: { type: 'learning_pattern' }
+ });
+ }
 }
 ```
 

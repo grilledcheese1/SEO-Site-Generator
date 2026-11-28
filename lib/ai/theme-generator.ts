@@ -39,7 +39,7 @@ export async function generateTheme(
 
   // 3. Call Claude Sonnet
   const response = await callClaude({
-    model: "claude-3-5-sonnet-20241022",
+    model: "claude-sonnet-4-6",
     system,
     messages: [{ role: "user", content: userText }],
     temperature: 0.6,
@@ -49,7 +49,9 @@ export async function generateTheme(
   const textOutput = (response.content[0] as { text: string }).text;
 
   try {
-    const parsedGeneration = JSON.parse(textOutput) as ThemeResponse;
+    const jsonMatch = textOutput.match(/\[[\s\S]*\]|\{[\s\S]*\}/);
+    const cleanJson = jsonMatch ? jsonMatch[0] : textOutput;
+    const parsedGeneration = JSON.parse(cleanJson) as ThemeResponse;
 
     // 4. Set Cache
     await setCached(cacheKey, parsedGeneration, CACHE_TTL.GENERATED_THEMES);

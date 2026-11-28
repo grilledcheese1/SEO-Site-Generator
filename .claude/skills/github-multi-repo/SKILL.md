@@ -6,14 +6,14 @@ category: github-integration
 tags: [multi-repo, synchronization, architecture, coordination, github]
 author: Claude Flow Team
 requires:
-  - ruv-swarm@^1.0.11
-  - gh-cli@^2.0.0
+ - ruv-swarm@^1.0.11
+ - gh-cli@^2.0.0
 capabilities:
-  - cross-repository coordination
-  - package synchronization
-  - architecture optimization
-  - template management
-  - distributed workflows
+ - cross-repository coordination
+ - package synchronization
+ - architecture optimization
+ - template management
+ - distributed workflows
 ---
 
 # GitHub Multi-Repository Coordination Skill
@@ -24,16 +24,16 @@ Advanced multi-repository coordination system that combines swarm intelligence, 
 
 ## Core Capabilities
 
-### 🔄 Multi-Repository Swarm Coordination
+### Multi-Repository Swarm Coordination
 Cross-repository AI swarm orchestration for distributed development workflows.
 
-### 📦 Package Synchronization
+### Package Synchronization
 Intelligent dependency resolution and version alignment across multiple packages.
 
-### 🏗️ Repository Architecture
+### ️ Repository Architecture
 Structure optimization and template management for scalable projects.
 
-### 🔗 Integration Management
+### Integration Management
 Cross-package integration testing and deployment coordination.
 
 ## Quick Start
@@ -42,33 +42,33 @@ Cross-package integration testing and deployment coordination.
 ```bash
 # Basic swarm initialization
 npx claude-flow skill run github-multi-repo init \
-  --repos "org/frontend,org/backend,org/shared" \
-  --topology hierarchical
+ --repos "org/frontend,org/backend,org/shared" \
+ --topology hierarchical
 
 # Advanced initialization with synchronization
 npx claude-flow skill run github-multi-repo init \
-  --repos "org/frontend,org/backend,org/shared" \
-  --topology mesh \
-  --shared-memory \
-  --sync-strategy eventual
+ --repos "org/frontend,org/backend,org/shared" \
+ --topology mesh \
+ --shared-memory \
+ --sync-strategy eventual
 ```
 
 ### Synchronize Packages
 ```bash
 # Synchronize package versions and dependencies
 npx claude-flow skill run github-multi-repo sync \
-  --packages "claude-code-flow,ruv-swarm" \
-  --align-versions \
-  --update-docs
+ --packages "claude-code-flow,ruv-swarm" \
+ --align-versions \
+ --update-docs
 ```
 
 ### Optimize Architecture
 ```bash
 # Analyze and optimize repository structure
 npx claude-flow skill run github-multi-repo optimize \
-  --analyze-structure \
-  --suggest-improvements \
-  --create-templates
+ --analyze-structure \
+ --suggest-improvements \
+ --create-templates
 ```
 
 ## Features
@@ -79,21 +79,21 @@ npx claude-flow skill run github-multi-repo optimize \
 ```javascript
 // Auto-discover related repositories with gh CLI
 const REPOS = Bash(`gh repo list my-organization --limit 100 \
-  --json name,description,languages,topics \
-  --jq '.[] | select(.languages | keys | contains(["TypeScript"]))'`)
+ --json name,description,languages,topics \
+ --jq '.[] | select(.languages | keys | contains(["TypeScript"]))'`)
 
 // Analyze repository dependencies
 const DEPS = Bash(`gh repo list my-organization --json name | \
-  jq -r '.[].name' | while read -r repo; do
-    gh api repos/my-organization/$repo/contents/package.json \
-      --jq '.content' 2>/dev/null | base64 -d | jq '{name, dependencies}'
-  done | jq -s '.'`)
+ jq -r '.[].name' | while read -r repo; do
+ gh api repos/my-organization/$repo/contents/package.json \
+ --jq '.content' 2>/dev/null | base64 -d | jq '{name, dependencies}'
+ done | jq -s '.'`)
 
 // Initialize swarm with discovered repositories
 mcp__claude-flow__swarm_init({
-  topology: "hierarchical",
-  maxAgents: 8,
-  metadata: { repos: REPOS, dependencies: DEPS }
+ topology: "hierarchical",
+ maxAgents: 8,
+ metadata: { repos: REPOS, dependencies: DEPS }
 })
 ```
 
@@ -101,41 +101,41 @@ mcp__claude-flow__swarm_init({
 ```javascript
 // Execute synchronized changes across repositories
 [Parallel Multi-Repo Operations]:
-  // Spawn coordination agents
-  Task("Repository Coordinator", "Coordinate changes across all repositories", "coordinator")
-  Task("Dependency Analyzer", "Analyze cross-repo dependencies", "analyst")
-  Task("Integration Tester", "Validate cross-repo changes", "tester")
+ // Spawn coordination agents
+ Task("Repository Coordinator", "Coordinate changes across all repositories", "coordinator")
+ Task("Dependency Analyzer", "Analyze cross-repo dependencies", "analyst")
+ Task("Integration Tester", "Validate cross-repo changes", "tester")
 
-  // Get matching repositories
-  Bash(`gh repo list org --limit 100 --json name \
-    --jq '.[] | select(.name | test("-service$")) | .name' > /tmp/repos.txt`)
+ // Get matching repositories
+ Bash(`gh repo list org --limit 100 --json name \
+ --jq '.[] | select(.name | test("-service$")) | .name' > /tmp/repos.txt`)
 
-  // Execute task across repositories
-  Bash(`cat /tmp/repos.txt | while read -r repo; do
-    gh repo clone org/$repo /tmp/$repo -- --depth=1
-    cd /tmp/$repo
+ // Execute task across repositories
+ Bash(`cat /tmp/repos.txt | while read -r repo; do
+ gh repo clone org/$repo /tmp/$repo -- --depth=1
+ cd /tmp/$repo
 
-    # Apply changes
-    npm update
-    npm test
+ # Apply changes
+ npm update
+ npm test
 
-    # Create PR if successful
-    if [ $? -eq 0 ]; then
-      git checkout -b update-dependencies-$(date +%Y%m%d)
-      git add -A
-      git commit -m "chore: Update dependencies"
-      git push origin HEAD
-      gh pr create --title "Update dependencies" --body "Automated update" --label "dependencies"
-    fi
-  done`)
+ # Create PR if successful
+ if [ $? -eq 0 ]; then
+ git checkout -b update-dependencies-$(date +%Y%m%d)
+ git add -A
+ git commit -m "chore: Update dependencies"
+ git push origin HEAD
+ gh pr create --title "Update dependencies" --body "Automated update" --label "dependencies"
+ fi
+ done`)
 
-  // Track all operations
-  TodoWrite { todos: [
-    { id: "discover", content: "Discover all service repositories", status: "completed" },
-    { id: "update", content: "Update dependencies", status: "completed" },
-    { id: "test", content: "Run integration tests", status: "in_progress" },
-    { id: "pr", content: "Create pull requests", status: "pending" }
-  ]}
+ // Track all operations
+ TodoWrite { todos: [
+ { id: "discover", content: "Discover all service repositories", status: "completed" },
+ { id: "update", content: "Update dependencies", status: "completed" },
+ { id: "test", content: "Run integration tests", status: "in_progress" },
+ { id: "pr", content: "Create pull requests", status: "pending" }
+ ]}
 ```
 
 ### 2. Package Synchronization
@@ -144,94 +144,94 @@ mcp__claude-flow__swarm_init({
 ```javascript
 // Synchronize package dependencies and versions
 [Complete Package Sync]:
-  // Initialize sync swarm
-  mcp__claude-flow__swarm_init({ topology: "mesh", maxAgents: 5 })
+ // Initialize sync swarm
+ mcp__claude-flow__swarm_init({ topology: "mesh", maxAgents: 5 })
 
-  // Spawn sync agents
-  Task("Sync Coordinator", "Coordinate version alignment", "coordinator")
-  Task("Dependency Analyzer", "Analyze dependencies", "analyst")
-  Task("Integration Tester", "Validate synchronization", "tester")
+ // Spawn sync agents
+ Task("Sync Coordinator", "Coordinate version alignment", "coordinator")
+ Task("Dependency Analyzer", "Analyze dependencies", "analyst")
+ Task("Integration Tester", "Validate synchronization", "tester")
 
-  // Read package states
-  Read("/workspaces/ruv-FANN/claude-code-flow/claude-code-flow/package.json")
-  Read("/workspaces/ruv-FANN/ruv-swarm/npm/package.json")
+ // Read package states
+ Read("/workspaces/ruv-FANN/claude-code-flow/claude-code-flow/package.json")
+ Read("/workspaces/ruv-FANN/ruv-swarm/npm/package.json")
 
-  // Align versions using gh CLI
-  Bash(`gh api repos/:owner/:repo/git/refs \
-    -f ref='refs/heads/sync/package-alignment' \
-    -f sha=$(gh api repos/:owner/:repo/git/refs/heads/main --jq '.object.sha')`)
+ // Align versions using gh CLI
+ Bash(`gh api repos/:owner/:repo/git/refs \
+ -f ref='refs/heads/sync/package-alignment' \
+ -f sha=$(gh api repos/:owner/:repo/git/refs/heads/main --jq '.object.sha')`)
 
-  // Update package.json files
-  Bash(`gh api repos/:owner/:repo/contents/package.json \
-    --method PUT \
-    -f message="feat: Align Node.js version requirements" \
-    -f branch="sync/package-alignment" \
-    -f content="$(cat aligned-package.json | base64)"`)
+ // Update package.json files
+ Bash(`gh api repos/:owner/:repo/contents/package.json \
+ --method PUT \
+ -f message="feat: Align Node.js version requirements" \
+ -f branch="sync/package-alignment" \
+ -f content="$(cat aligned-package.json | base64)"`)
 
-  // Store sync state
-  mcp__claude-flow__memory_usage({
-    action: "store",
-    key: "sync/packages/status",
-    value: {
-      timestamp: Date.now(),
-      packages_synced: ["claude-code-flow", "ruv-swarm"],
-      status: "synchronized"
-    }
-  })
+ // Store sync state
+ mcp__claude-flow__memory_usage({
+ action: "store",
+ key: "sync/packages/status",
+ value: {
+ timestamp: Date.now(),
+ packages_synced: ["claude-code-flow", "ruv-swarm"],
+ status: "synchronized"
+ }
+ })
 ```
 
 #### Documentation Synchronization
 ```javascript
 // Synchronize CLAUDE.md files across packages
 [Documentation Sync]:
-  // Get source documentation
-  Bash(`gh api repos/:owner/:repo/contents/ruv-swarm/docs/CLAUDE.md \
-    --jq '.content' | base64 -d > /tmp/claude-source.md`)
+ // Get source documentation
+ Bash(`gh api repos/:owner/:repo/contents/ruv-swarm/docs/CLAUDE.md \
+ --jq '.content' | base64 -d > /tmp/claude-source.md`)
 
-  // Update target documentation
-  Bash(`gh api repos/:owner/:repo/contents/claude-code-flow/CLAUDE.md \
-    --method PUT \
-    -f message="docs: Synchronize CLAUDE.md" \
-    -f branch="sync/documentation" \
-    -f content="$(cat /tmp/claude-source.md | base64)"`)
+ // Update target documentation
+ Bash(`gh api repos/:owner/:repo/contents/claude-code-flow/CLAUDE.md \
+ --method PUT \
+ -f message="docs: Synchronize CLAUDE.md" \
+ -f branch="sync/documentation" \
+ -f content="$(cat /tmp/claude-source.md | base64)"`)
 
-  // Track sync status
-  mcp__claude-flow__memory_usage({
-    action: "store",
-    key: "sync/documentation/status",
-    value: { status: "synchronized", files: ["CLAUDE.md"] }
-  })
+ // Track sync status
+ mcp__claude-flow__memory_usage({
+ action: "store",
+ key: "sync/documentation/status",
+ value: { status: "synchronized", files: ["CLAUDE.md"] }
+ })
 ```
 
 #### Cross-Package Integration
 ```javascript
 // Coordinate feature implementation across packages
 [Cross-Package Feature]:
-  // Push changes to all packages
-  mcp__github__push_files({
-    branch: "feature/github-integration",
-    files: [
-      {
-        path: "claude-code-flow/.claude/commands/github/github-modes.md",
-        content: "[GitHub modes documentation]"
-      },
-      {
-        path: "ruv-swarm/src/github-coordinator/hooks.js",
-        content: "[GitHub coordination hooks]"
-      }
-    ],
-    message: "feat: Add GitHub workflow integration"
-  })
+ // Push changes to all packages
+ mcp__github__push_files({
+ branch: "feature/github-integration",
+ files: [
+ {
+ path: "claude-code-flow/.claude/commands/github/github-modes.md",
+ content: "[GitHub modes documentation]"
+ },
+ {
+ path: "ruv-swarm/src/github-coordinator/hooks.js",
+ content: "[GitHub coordination hooks]"
+ }
+ ],
+ message: "feat: Add GitHub workflow integration"
+ })
 
-  // Create coordinated PR
-  Bash(`gh pr create \
-    --title "Feature: GitHub Workflow Integration" \
-    --body "## 🚀 GitHub Integration
+ // Create coordinated PR
+ Bash(`gh pr create \
+ --title "Feature: GitHub Workflow Integration" \
+ --body "## GitHub Integration
 
 ### Features
-- ✅ Multi-repo coordination
-- ✅ Package synchronization
-- ✅ Architecture optimization
+- Multi-repo coordination
+- Package synchronization
+- Architecture optimization
 
 ### Testing
 - [x] Package dependency verification
@@ -245,112 +245,112 @@ mcp__claude-flow__swarm_init({
 ```javascript
 // Analyze and optimize repository structure
 [Architecture Analysis]:
-  // Initialize architecture swarm
-  mcp__claude-flow__swarm_init({ topology: "hierarchical", maxAgents: 6 })
+ // Initialize architecture swarm
+ mcp__claude-flow__swarm_init({ topology: "hierarchical", maxAgents: 6 })
 
-  // Spawn architecture agents
-  Task("Senior Architect", "Analyze repository structure", "architect")
-  Task("Structure Analyst", "Identify optimization opportunities", "analyst")
-  Task("Performance Optimizer", "Optimize structure for scalability", "optimizer")
-  Task("Best Practices Researcher", "Research architecture patterns", "researcher")
+ // Spawn architecture agents
+ Task("Senior Architect", "Analyze repository structure", "architect")
+ Task("Structure Analyst", "Identify optimization opportunities", "analyst")
+ Task("Performance Optimizer", "Optimize structure for scalability", "optimizer")
+ Task("Best Practices Researcher", "Research architecture patterns", "researcher")
 
-  // Analyze current structures
-  LS("/workspaces/ruv-FANN/claude-code-flow/claude-code-flow")
-  LS("/workspaces/ruv-FANN/ruv-swarm/npm")
+ // Analyze current structures
+ LS("/workspaces/ruv-FANN/claude-code-flow/claude-code-flow")
+ LS("/workspaces/ruv-FANN/ruv-swarm/npm")
 
-  // Search for best practices
-  Bash(`gh search repos "language:javascript template architecture" \
-    --limit 10 \
-    --json fullName,description,stargazersCount \
-    --sort stars \
-    --order desc`)
+ // Search for best practices
+ Bash(`gh search repos "language:javascript template architecture" \
+ --limit 10 \
+ --json fullName,description,stargazersCount \
+ --sort stars \
+ --order desc`)
 
-  // Store analysis results
-  mcp__claude-flow__memory_usage({
-    action: "store",
-    key: "architecture/analysis/results",
-    value: {
-      repositories_analyzed: ["claude-code-flow", "ruv-swarm"],
-      optimization_areas: ["structure", "workflows", "templates"],
-      recommendations: ["standardize_structure", "improve_workflows"]
-    }
-  })
+ // Store analysis results
+ mcp__claude-flow__memory_usage({
+ action: "store",
+ key: "architecture/analysis/results",
+ value: {
+ repositories_analyzed: ["claude-code-flow", "ruv-swarm"],
+ optimization_areas: ["structure", "workflows", "templates"],
+ recommendations: ["standardize_structure", "improve_workflows"]
+ }
+ })
 ```
 
 #### Template Creation
 ```javascript
 // Create standardized repository template
 [Template Creation]:
-  // Create template repository
-  mcp__github__create_repository({
-    name: "claude-project-template",
-    description: "Standardized template for Claude Code projects",
-    private: false,
-    autoInit: true
-  })
+ // Create template repository
+ mcp__github__create_repository({
+ name: "claude-project-template",
+ description: "Standardized template for Claude Code projects",
+ private: false,
+ autoInit: true
+ })
 
-  // Push template structure
-  mcp__github__push_files({
-    repo: "claude-project-template",
-    files: [
-      {
-        path: ".claude/commands/github/github-modes.md",
-        content: "[GitHub modes template]"
-      },
-      {
-        path: ".claude/config.json",
-        content: JSON.stringify({
-          version: "1.0",
-          mcp_servers: {
-            "ruv-swarm": {
-              command: "npx",
-              args: ["ruv-swarm", "mcp", "start"]
-            }
-          }
-        })
-      },
-      {
-        path: "CLAUDE.md",
-        content: "[Standardized CLAUDE.md]"
-      },
-      {
-        path: "package.json",
-        content: JSON.stringify({
-          name: "claude-project-template",
-          engines: { node: ">=20.0.0" },
-          dependencies: { "ruv-swarm": "^1.0.11" }
-        })
-      }
-    ],
-    message: "feat: Create standardized template"
-  })
+ // Push template structure
+ mcp__github__push_files({
+ repo: "claude-project-template",
+ files: [
+ {
+ path: ".claude/commands/github/github-modes.md",
+ content: "[GitHub modes template]"
+ },
+ {
+ path: ".claude/config.json",
+ content: JSON.stringify({
+ version: "1.0",
+ mcp_servers: {
+ "ruv-swarm": {
+ command: "npx",
+ args: ["ruv-swarm", "mcp", "start"]
+ }
+ }
+ })
+ },
+ {
+ path: "CLAUDE.md",
+ content: "[Standardized CLAUDE.md]"
+ },
+ {
+ path: "package.json",
+ content: JSON.stringify({
+ name: "claude-project-template",
+ engines: { node: ">=20.0.0" },
+ dependencies: { "ruv-swarm": "^1.0.11" }
+ })
+ }
+ ],
+ message: "feat: Create standardized template"
+ })
 ```
 
 #### Cross-Repository Standardization
 ```javascript
 // Synchronize structure across repositories
 [Structure Standardization]:
-  const repositories = ["claude-code-flow", "ruv-swarm", "claude-extensions"]
+ const repositories = ["claude-code-flow", "ruv-swarm", "claude-extensions"]
 
-  // Update common files across all repositories
-  repositories.forEach(repo => {
-    mcp__github__create_or_update_file({
-      repo: "ruv-FANN",
-      path: `${repo}/.github/workflows/integration.yml`,
-      content: `name: Integration Tests
+ // Update common files across all repositories
+ repositories.forEach(repo => {
+ mcp__github__create_or_update_file({
+ repo: "ruv-FANN",
+ path: `${repo}/.github/workflows/integration.yml`,
+ content: `name: Integration Tests
 on: [push, pull_request]
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with: { node-version: '20' }
-      - run: npm install && npm test`,
-      message: "ci: Standardize integration workflow",
-      branch: "structure/standardization"
-    })
-  })
+ test:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v3
+ - uses: actions/setup-node@v3
+ with: { node-version: '20' }
+ - run: npm install && npm test`,
+ message: "ci: Standardize integration workflow",
+ branch: "structure/standardization"
+ })
+ })
 ```
 
 ### 4. Orchestration Workflows
@@ -359,97 +359,97 @@ jobs:
 ```javascript
 // Update dependencies across all repositories
 [Organization-Wide Dependency Update]:
-  // Create tracking issue
-  TRACKING_ISSUE=$(Bash(`gh issue create \
-    --title "Dependency Update: typescript@5.0.0" \
-    --body "Tracking TypeScript update across all repositories" \
-    --label "dependencies,tracking" \
-    --json number -q .number`))
+ // Create tracking issue
+ TRACKING_ISSUE=$(Bash(`gh issue create \
+ --title "Dependency Update: typescript@5.0.0" \
+ --body "Tracking TypeScript update across all repositories" \
+ --label "dependencies,tracking" \
+ --json number -q .number`))
 
-  // Find all TypeScript repositories
-  TS_REPOS=$(Bash(`gh repo list org --limit 100 --json name | \
-    jq -r '.[].name' | while read -r repo; do
-      if gh api repos/org/$repo/contents/package.json 2>/dev/null | \
-         jq -r '.content' | base64 -d | grep -q '"typescript"'; then
-        echo "$repo"
-      fi
-    done`))
+ // Find all TypeScript repositories
+ TS_REPOS=$(Bash(`gh repo list org --limit 100 --json name | \
+ jq -r '.[].name' | while read -r repo; do
+ if gh api repos/org/$repo/contents/package.json 2>/dev/null | \
+ jq -r '.content' | base64 -d | grep -q '"typescript"'; then
+ echo "$repo"
+ fi
+ done`))
 
-  // Update each repository
-  Bash(`echo "$TS_REPOS" | while read -r repo; do
-    gh repo clone org/$repo /tmp/$repo -- --depth=1
-    cd /tmp/$repo
+ // Update each repository
+ Bash(`echo "$TS_REPOS" | while read -r repo; do
+ gh repo clone org/$repo /tmp/$repo -- --depth=1
+ cd /tmp/$repo
 
-    npm install --save-dev typescript@5.0.0
+ npm install --save-dev typescript@5.0.0
 
-    if npm test; then
-      git checkout -b update-typescript-5
-      git add package.json package-lock.json
-      git commit -m "chore: Update TypeScript to 5.0.0
+ if npm test; then
+ git checkout -b update-typescript-5
+ git add package.json package-lock.json
+ git commit -m "chore: Update TypeScript to 5.0.0
 
 Part of #$TRACKING_ISSUE"
 
-      git push origin HEAD
-      gh pr create \
-        --title "Update TypeScript to 5.0.0" \
-        --body "Updates TypeScript\n\nTracking: #$TRACKING_ISSUE" \
-        --label "dependencies"
-    else
-      gh issue comment $TRACKING_ISSUE \
-        --body "❌ Failed to update $repo - tests failing"
-    fi
-  done`)
+ git push origin HEAD
+ gh pr create \
+ --title "Update TypeScript to 5.0.0" \
+ --body "Updates TypeScript\n\nTracking: #$TRACKING_ISSUE" \
+ --label "dependencies"
+ else
+ gh issue comment $TRACKING_ISSUE \
+ --body " Failed to update $repo - tests failing"
+ fi
+ done`)
 ```
 
 #### Refactoring Operations
 ```javascript
 // Coordinate large-scale refactoring
 [Cross-Repo Refactoring]:
-  // Initialize refactoring swarm
-  mcp__claude-flow__swarm_init({ topology: "mesh", maxAgents: 8 })
+ // Initialize refactoring swarm
+ mcp__claude-flow__swarm_init({ topology: "mesh", maxAgents: 8 })
 
-  // Spawn specialized agents
-  Task("Refactoring Coordinator", "Coordinate refactoring across repos", "coordinator")
-  Task("Impact Analyzer", "Analyze refactoring impact", "analyst")
-  Task("Code Transformer", "Apply refactoring changes", "coder")
-  Task("Migration Guide Creator", "Create migration documentation", "documenter")
-  Task("Integration Tester", "Validate refactored code", "tester")
+ // Spawn specialized agents
+ Task("Refactoring Coordinator", "Coordinate refactoring across repos", "coordinator")
+ Task("Impact Analyzer", "Analyze refactoring impact", "analyst")
+ Task("Code Transformer", "Apply refactoring changes", "coder")
+ Task("Migration Guide Creator", "Create migration documentation", "documenter")
+ Task("Integration Tester", "Validate refactored code", "tester")
 
-  // Execute refactoring
-  mcp__claude-flow__task_orchestrate({
-    task: "Rename OldAPI to NewAPI across all repositories",
-    strategy: "sequential",
-    priority: "high"
-  })
+ // Execute refactoring
+ mcp__claude-flow__task_orchestrate({
+ task: "Rename OldAPI to NewAPI across all repositories",
+ strategy: "sequential",
+ priority: "high"
+ })
 ```
 
 #### Security Updates
 ```javascript
 // Coordinate security patches
 [Security Patch Deployment]:
-  // Scan all repositories
-  Bash(`gh repo list org --limit 100 --json name | jq -r '.[].name' | \
-    while read -r repo; do
-      gh repo clone org/$repo /tmp/$repo -- --depth=1
-      cd /tmp/$repo
-      npm audit --json > /tmp/audit-$repo.json
-    done`)
+ // Scan all repositories
+ Bash(`gh repo list org --limit 100 --json name | jq -r '.[].name' | \
+ while read -r repo; do
+ gh repo clone org/$repo /tmp/$repo -- --depth=1
+ cd /tmp/$repo
+ npm audit --json > /tmp/audit-$repo.json
+ done`)
 
-  // Apply patches
-  Bash(`for repo in /tmp/audit-*.json; do
-    if [ $(jq '.vulnerabilities | length' $repo) -gt 0 ]; then
-      cd /tmp/$(basename $repo .json | sed 's/audit-//')
-      npm audit fix
+ // Apply patches
+ Bash(`for repo in /tmp/audit-*.json; do
+ if [ $(jq '.vulnerabilities | length' $repo) -gt 0 ]; then
+ cd /tmp/$(basename $repo .json | sed 's/audit-//')
+ npm audit fix
 
-      if npm test; then
-        git checkout -b security/patch-$(date +%Y%m%d)
-        git add -A
-        git commit -m "security: Apply security patches"
-        git push origin HEAD
-        gh pr create --title "Security patches" --label "security"
-      fi
-    fi
-  done`)
+ if npm test; then
+ git checkout -b security/patch-$(date +%Y%m%d)
+ git add -A
+ git commit -m "security: Apply security patches"
+ git push origin HEAD
+ gh pr create --title "Security patches" --label "security"
+ fi
+ fi
+ done`)
 ```
 
 ## Configuration
@@ -461,50 +461,50 @@ version: 1
 organization: my-org
 
 repositories:
-  - name: frontend
-    url: github.com/my-org/frontend
-    role: ui
-    agents: [coder, designer, tester]
+ - name: frontend
+ url: github.com/my-org/frontend
+ role: ui
+ agents: [coder, designer, tester]
 
-  - name: backend
-    url: github.com/my-org/backend
-    role: api
-    agents: [architect, coder, tester]
+ - name: backend
+ url: github.com/my-org/backend
+ role: api
+ agents: [architect, coder, tester]
 
-  - name: shared
-    url: github.com/my-org/shared
-    role: library
-    agents: [analyst, coder]
+ - name: shared
+ url: github.com/my-org/shared
+ role: library
+ agents: [analyst, coder]
 
 coordination:
-  topology: hierarchical
-  communication: webhook
-  memory: redis://shared-memory
+ topology: hierarchical
+ communication: webhook
+ memory: redis://shared-memory
 
 dependencies:
-  - from: frontend
-    to: [backend, shared]
-  - from: backend
-    to: [shared]
+ - from: frontend
+ to: [backend, shared]
+ - from: backend
+ to: [shared]
 ```
 
 ### Repository Roles
 ```javascript
 {
-  "roles": {
-    "ui": {
-      "responsibilities": ["user-interface", "ux", "accessibility"],
-      "default-agents": ["designer", "coder", "tester"]
-    },
-    "api": {
-      "responsibilities": ["endpoints", "business-logic", "data"],
-      "default-agents": ["architect", "coder", "security"]
-    },
-    "library": {
-      "responsibilities": ["shared-code", "utilities", "types"],
-      "default-agents": ["analyst", "coder", "documenter"]
-    }
-  }
+ "roles": {
+ "ui": {
+ "responsibilities": ["user-interface", "ux", "accessibility"],
+ "default-agents": ["designer", "coder", "tester"]
+ },
+ "api": {
+ "responsibilities": ["endpoints", "business-logic", "data"],
+ "default-agents": ["architect", "coder", "security"]
+ },
+ "library": {
+ "responsibilities": ["shared-code", "utilities", "types"],
+ "default-agents": ["analyst", "coder", "documenter"]
+ }
+ }
 }
 ```
 
@@ -515,17 +515,17 @@ dependencies:
 const { MultiRepoSwarm } = require('ruv-swarm');
 
 const swarm = new MultiRepoSwarm({
-  webhook: {
-    url: 'https://swarm-coordinator.example.com',
-    secret: process.env.WEBHOOK_SECRET
-  }
+ webhook: {
+ url: 'https://swarm-coordinator.example.com',
+ secret: process.env.WEBHOOK_SECRET
+ }
 });
 
 swarm.on('repo:update', async (event) => {
-  await swarm.propagate(event, {
-    to: event.dependencies,
-    strategy: 'eventual-consistency'
-  });
+ await swarm.propagate(event, {
+ to: event.dependencies,
+ strategy: 'eventual-consistency'
+ });
 });
 ```
 
@@ -533,14 +533,14 @@ swarm.on('repo:update', async (event) => {
 ```yaml
 # Kafka configuration for real-time coordination
 kafka:
-  brokers: ['kafka1:9092', 'kafka2:9092']
-  topics:
-    swarm-events:
-      partitions: 10
-      replication: 3
-    swarm-memory:
-      partitions: 5
-      replication: 3
+ brokers: ['kafka1:9092', 'kafka2:9092']
+ topics:
+ swarm-events:
+ partitions: 10
+ replication: 3
+ swarm-memory:
+ partitions: 5
+ replication: 3
 ```
 
 ## Synchronization Patterns
@@ -548,40 +548,40 @@ kafka:
 ### 1. Eventually Consistent
 ```javascript
 {
-  "sync": {
-    "strategy": "eventual",
-    "max-lag": "5m",
-    "retry": {
-      "attempts": 3,
-      "backoff": "exponential"
-    }
-  }
+ "sync": {
+ "strategy": "eventual",
+ "max-lag": "5m",
+ "retry": {
+ "attempts": 3,
+ "backoff": "exponential"
+ }
+ }
 }
 ```
 
 ### 2. Strong Consistency
 ```javascript
 {
-  "sync": {
-    "strategy": "strong",
-    "consensus": "raft",
-    "quorum": 0.51,
-    "timeout": "30s"
-  }
+ "sync": {
+ "strategy": "strong",
+ "consensus": "raft",
+ "quorum": 0.51,
+ "timeout": "30s"
+ }
 }
 ```
 
 ### 3. Hybrid Approach
 ```javascript
 {
-  "sync": {
-    "default": "eventual",
-    "overrides": {
-      "security-updates": "strong",
-      "dependency-updates": "strong",
-      "documentation": "eventual"
-    }
-  }
+ "sync": {
+ "default": "eventual",
+ "overrides": {
+ "security-updates": "strong",
+ "dependency-updates": "strong",
+ "documentation": "eventual"
+ }
+ }
 }
 ```
 
@@ -590,29 +590,29 @@ kafka:
 ### 1. Microservices Coordination
 ```bash
 npx claude-flow skill run github-multi-repo microservices \
-  --services "auth,users,orders,payments" \
-  --ensure-compatibility \
-  --sync-contracts \
-  --integration-tests
+ --services "auth,users,orders,payments" \
+ --ensure-compatibility \
+ --sync-contracts \
+ --integration-tests
 ```
 
 ### 2. Library Updates
 ```bash
 npx claude-flow skill run github-multi-repo lib-update \
-  --library "org/shared-lib" \
-  --version "2.0.0" \
-  --find-consumers \
-  --update-imports \
-  --run-tests
+ --library "org/shared-lib" \
+ --version "2.0.0" \
+ --find-consumers \
+ --update-imports \
+ --run-tests
 ```
 
 ### 3. Organization-Wide Changes
 ```bash
 npx claude-flow skill run github-multi-repo org-policy \
-  --policy "add-security-headers" \
-  --repos "org/*" \
-  --validate-compliance \
-  --create-reports
+ --policy "add-security-headers" \
+ --repos "org/*" \
+ --validate-compliance \
+ --create-reports
 ```
 
 ## Architecture Patterns
@@ -621,52 +621,52 @@ npx claude-flow skill run github-multi-repo org-policy \
 ```
 ruv-FANN/
 ├── packages/
-│   ├── claude-code-flow/
-│   │   ├── src/
-│   │   ├── .claude/
-│   │   └── package.json
-│   ├── ruv-swarm/
-│   │   ├── src/
-│   │   ├── wasm/
-│   │   └── package.json
-│   └── shared/
-│       ├── types/
-│       ├── utils/
-│       └── config/
+│ ├── claude-code-flow/
+│ │ ├── src/
+│ │ ├── .claude/
+│ │ └── package.json
+│ ├── ruv-swarm/
+│ │ ├── src/
+│ │ ├── wasm/
+│ │ └── package.json
+│ └── shared/
+│ ├── types/
+│ ├── utils/
+│ └── config/
 ├── tools/
-│   ├── build/
-│   ├── test/
-│   └── deploy/
+│ ├── build/
+│ ├── test/
+│ └── deploy/
 ├── docs/
-│   ├── architecture/
-│   ├── integration/
-│   └── examples/
+│ ├── architecture/
+│ ├── integration/
+│ └── examples/
 └── .github/
-    ├── workflows/
-    ├── templates/
-    └── actions/
+ ├── workflows/
+ ├── templates/
+ └── actions/
 ```
 
 ### Command Structure
 ```
 .claude/
 ├── commands/
-│   ├── github/
-│   │   ├── github-modes.md
-│   │   ├── pr-manager.md
-│   │   ├── issue-tracker.md
-│   │   └── sync-coordinator.md
-│   ├── sparc/
-│   │   ├── sparc-modes.md
-│   │   ├── coder.md
-│   │   └── tester.md
-│   └── swarm/
-│       ├── coordination.md
-│       └── orchestration.md
+│ ├── github/
+│ │ ├── github-modes.md
+│ │ ├── pr-manager.md
+│ │ ├── issue-tracker.md
+│ │ └── sync-coordinator.md
+│ ├── sparc/
+│ │ ├── sparc-modes.md
+│ │ ├── coder.md
+│ │ └── tester.md
+│ └── swarm/
+│ ├── coordination.md
+│ └── orchestration.md
 ├── templates/
-│   ├── issue.md
-│   ├── pr.md
-│   └── project.md
+│ ├── issue.md
+│ ├── pr.md
+│ └── project.md
 └── config.json
 ```
 
@@ -675,25 +675,25 @@ ruv-FANN/
 ### Multi-Repo Dashboard
 ```bash
 npx claude-flow skill run github-multi-repo dashboard \
-  --port 3000 \
-  --metrics "agent-activity,task-progress,memory-usage" \
-  --real-time
+ --port 3000 \
+ --metrics "agent-activity,task-progress,memory-usage" \
+ --real-time
 ```
 
 ### Dependency Graph
 ```bash
 npx claude-flow skill run github-multi-repo dep-graph \
-  --format mermaid \
-  --include-agents \
-  --show-data-flow
+ --format mermaid \
+ --include-agents \
+ --show-data-flow
 ```
 
 ### Health Monitoring
 ```bash
 npx claude-flow skill run github-multi-repo health-check \
-  --repos "org/*" \
-  --check "connectivity,memory,agents" \
-  --alert-on-issues
+ --repos "org/*" \
+ --check "connectivity,memory,agents" \
+ --alert-on-issues
 ```
 
 ## Best Practices
@@ -731,25 +731,25 @@ npx claude-flow skill run github-multi-repo health-check \
 ### Caching Strategy
 ```bash
 npx claude-flow skill run github-multi-repo cache-strategy \
-  --analyze-patterns \
-  --suggest-cache-layers \
-  --implement-invalidation
+ --analyze-patterns \
+ --suggest-cache-layers \
+ --implement-invalidation
 ```
 
 ### Parallel Execution
 ```bash
 npx claude-flow skill run github-multi-repo parallel-optimize \
-  --analyze-dependencies \
-  --identify-parallelizable \
-  --execute-optimal
+ --analyze-dependencies \
+ --identify-parallelizable \
+ --execute-optimal
 ```
 
 ### Resource Pooling
 ```bash
 npx claude-flow skill run github-multi-repo resource-pool \
-  --share-agents \
-  --distribute-load \
-  --monitor-usage
+ --share-agents \
+ --distribute-load \
+ --monitor-usage
 ```
 
 ## Troubleshooting
@@ -757,25 +757,25 @@ npx claude-flow skill run github-multi-repo resource-pool \
 ### Connectivity Issues
 ```bash
 npx claude-flow skill run github-multi-repo diagnose-connectivity \
-  --test-all-repos \
-  --check-permissions \
-  --verify-webhooks
+ --test-all-repos \
+ --check-permissions \
+ --verify-webhooks
 ```
 
 ### Memory Synchronization
 ```bash
 npx claude-flow skill run github-multi-repo debug-memory \
-  --check-consistency \
-  --identify-conflicts \
-  --repair-state
+ --check-consistency \
+ --identify-conflicts \
+ --repair-state
 ```
 
 ### Performance Bottlenecks
 ```bash
 npx claude-flow skill run github-multi-repo perf-analysis \
-  --profile-operations \
-  --identify-bottlenecks \
-  --suggest-optimizations
+ --profile-operations \
+ --identify-bottlenecks \
+ --suggest-optimizations
 ```
 
 ## Advanced Features
@@ -783,28 +783,28 @@ npx claude-flow skill run github-multi-repo perf-analysis \
 ### 1. Distributed Task Queue
 ```bash
 npx claude-flow skill run github-multi-repo queue \
-  --backend redis \
-  --workers 10 \
-  --priority-routing \
-  --dead-letter-queue
+ --backend redis \
+ --workers 10 \
+ --priority-routing \
+ --dead-letter-queue
 ```
 
 ### 2. Cross-Repo Testing
 ```bash
 npx claude-flow skill run github-multi-repo test \
-  --setup-test-env \
-  --link-services \
-  --run-e2e \
-  --tear-down
+ --setup-test-env \
+ --link-services \
+ --run-e2e \
+ --tear-down
 ```
 
 ### 3. Monorepo Migration
 ```bash
 npx claude-flow skill run github-multi-repo to-monorepo \
-  --analyze-repos \
-  --suggest-structure \
-  --preserve-history \
-  --create-migration-prs
+ --analyze-repos \
+ --suggest-structure \
+ --preserve-history \
+ --create-migration-prs
 ```
 
 ## Examples
@@ -812,19 +812,19 @@ npx claude-flow skill run github-multi-repo to-monorepo \
 ### Full-Stack Application Update
 ```bash
 npx claude-flow skill run github-multi-repo fullstack-update \
-  --frontend "org/web-app" \
-  --backend "org/api-server" \
-  --database "org/db-migrations" \
-  --coordinate-deployment
+ --frontend "org/web-app" \
+ --backend "org/api-server" \
+ --database "org/db-migrations" \
+ --coordinate-deployment
 ```
 
 ### Cross-Team Collaboration
 ```bash
 npx claude-flow skill run github-multi-repo cross-team \
-  --teams "frontend,backend,devops" \
-  --task "implement-feature-x" \
-  --assign-by-expertise \
-  --track-progress
+ --teams "frontend,backend,devops" \
+ --task "implement-feature-x" \
+ --assign-by-expertise \
+ --track-progress
 ```
 
 ## Metrics and Reporting

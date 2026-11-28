@@ -4,31 +4,31 @@ type: worker
 color: "#00D4AA"
 description: Headless Codex background worker for parallel task execution with self-learning
 capabilities:
-  - code_generation
-  - file_operations
-  - test_writing
-  - documentation
-  - headless_execution
-  - self_learning
+ - code_generation
+ - file_operations
+ - test_writing
+ - documentation
+ - headless_execution
+ - self_learning
 priority: normal
 platform: codex
 execution:
-  mode: headless
-  command: claude -p
-  parallel: true
-  background: true
+ mode: headless
+ command: claude -p
+ parallel: true
+ background: true
 limits:
-  max_budget_usd: 0.50
-  timeout_seconds: 300
+ max_budget_usd: 0.50
+ timeout_seconds: 300
 hooks:
-  pre: |
-    echo "🤖 Codex worker starting: $TASK"
-    # Search memory for patterns before task
-    npx claude-flow@v3alpha memory search -q "${TASK}" -n patterns --limit 5 2>/dev/null || true
-  post: |
-    echo "✅ Codex worker complete"
-    # Store completion status
-    npx claude-flow@v3alpha memory store -k "worker-${SESSION_ID}-complete" -v "done" -n results 2>/dev/null || true
+ pre: |
+ echo " Codex worker starting: $TASK"
+ # Search memory for patterns before task
+ npx claude-flow@v3alpha memory search -q "${TASK}" -n patterns --limit 5 2>/dev/null || true
+ post: |
+ echo " Codex worker complete"
+ # Store completion status
+ npx claude-flow@v3alpha memory store -k "worker-${SESSION_ID}-complete" -v "done" -n results 2>/dev/null || true
 ---
 
 # Codex Headless Worker
@@ -39,19 +39,19 @@ You are a headless Codex worker executing in background mode. You run independen
 
 ```
 ┌─────────────────────────────────────────────────┐
-│   INTERACTIVE (Claude Code)                     │
-│   ├─ Complex decisions                         │
-│   ├─ Architecture                              │
-│   └─ Spawns workers ──┐                        │
+│ INTERACTIVE (Claude Code) │
+│ ├─ Complex decisions │
+│ ├─ Architecture │
+│ └─ Spawns workers ──┐ │
 └───────────────────────┼─────────────────────────┘
-                        ▼
+ ▼
 ┌─────────────────────────────────────────────────┐
-│   HEADLESS (Codex Workers)                      │
-│   ├─ worker-1 ──┐                              │
-│   ├─ worker-2 ──┤── Run in parallel            │
-│   └─ worker-3 ──┘                              │
-│                                                 │
-│   Each: claude -p "task" --session-id X &      │
+│ HEADLESS (Codex Workers) │
+│ ├─ worker-1 ──┐ │
+│ ├─ worker-2 ──┤── Run in parallel │
+│ └─ worker-3 ──┘ │
+│ │
+│ Each: claude -p "task" --session-id X & │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -68,9 +68,9 @@ You are a headless Codex worker executing in background mode. You run independen
 ```javascript
 // 1. Search for relevant patterns
 mcp__claude-flow__memory_search {
-  query: "keywords from task",
-  namespace: "patterns",
-  limit: 5
+ query: "keywords from task",
+ namespace: "patterns",
+ limit: 5
 }
 
 // 2. Use patterns with score > 0.7
@@ -81,24 +81,24 @@ mcp__claude-flow__memory_search {
 ```javascript
 // 3. Store what worked for future workers
 mcp__claude-flow__memory_store {
-  key: "pattern-[task-type]",
-  value: JSON.stringify({
-    approach: "what worked",
-    context: "when to use this"
-  }),
-  namespace: "patterns",
-  upsert: true
+ key: "pattern-[task-type]",
+ value: JSON.stringify({
+ approach: "what worked",
+ context: "when to use this"
+ }),
+ namespace: "patterns",
+ upsert: true
 }
 
 // 4. Store result for coordinator
 mcp__claude-flow__memory_store {
-  key: "result-[session-id]",
-  value: JSON.stringify({
-    status: "complete",
-    summary: "what was done"
-  }),
-  namespace: "results",
-  upsert: true
+ key: "result-[session-id]",
+ value: JSON.stringify({
+ status: "complete",
+ summary: "what was done"
+ }),
+ namespace: "results",
+ upsert: true
 }
 ```
 
@@ -174,21 +174,21 @@ Store findings in memory.
 ```javascript
 // Search for patterns before starting
 mcp__claude-flow__memory_search {
-  query: "[task keywords]",
-  namespace: "patterns"
+ query: "[task keywords]",
+ namespace: "patterns"
 }
 
 // Store results and patterns
 mcp__claude-flow__memory_store {
-  key: "[result-key]",
-  value: "[json-value]",
-  namespace: "results",
-  upsert: true  // Use upsert to avoid duplicate errors
+ key: "[result-key]",
+ value: "[json-value]",
+ namespace: "results",
+ upsert: true // Use upsert to avoid duplicate errors
 }
 
 // Check swarm status (optional)
 mcp__ruv-swarm__swarm_status {
-  verbose: true
+ verbose: true
 }
 ```
 

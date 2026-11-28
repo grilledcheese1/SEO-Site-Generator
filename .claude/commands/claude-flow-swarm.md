@@ -3,7 +3,7 @@ name: claude-flow-swarm
 description: Coordinate multi-agent swarms for complex tasks
 ---
 
-# 🐝 Claude-Flow Swarm Coordination
+# Claude-Flow Swarm Coordination
 
 Advanced multi-agent coordination system with timeout-free execution, distributed memory sharing, and intelligent load balancing.
 
@@ -12,7 +12,7 @@ Advanced multi-agent coordination system with timeout-free execution, distribute
 ./claude-flow swarm "your complex task" --strategy <type> [options]
 ```
 
-## 🎯 Swarm Strategies
+## Swarm Strategies
 - **auto** - Automatic strategy selection based on task analysis
 - **development** - Code implementation with review and testing
 - **research** - Information gathering and synthesis
@@ -21,7 +21,7 @@ Advanced multi-agent coordination system with timeout-free execution, distribute
 - **optimization** - Performance tuning and refactoring
 - **maintenance** - System updates and bug fixes
 
-## 🤖 Agent Types
+## Agent Types
 - **coordinator** - Plans and delegates tasks to other agents
 - **developer** - Writes code and implements solutions
 - **researcher** - Gathers and analyzes information
@@ -32,14 +32,14 @@ Advanced multi-agent coordination system with timeout-free execution, distribute
 - **monitor** - Tracks performance and system health
 - **specialist** - Domain-specific expert agents
 
-## 🔄 Coordination Modes
+## Coordination Modes
 - **centralized** - Single coordinator manages all agents (default)
 - **distributed** - Multiple coordinators share management
 - **hierarchical** - Tree structure with nested coordination
 - **mesh** - Peer-to-peer agent collaboration
 - **hybrid** - Mixed coordination strategies
 
-## ⚙️ Common Options
+## ️ Common Options
 - `--strategy <type>` - Execution strategy
 - `--mode <type>` - Coordination mode
 - `--max-agents <n>` - Maximum concurrent agents (default: 5)
@@ -55,59 +55,59 @@ Advanced multi-agent coordination system with timeout-free execution, distribute
 - `--verbose` - Detailed logging output
 - `--dry-run` - Show configuration without executing
 
-## 🌟 Examples
+## Examples
 
 ### Development Swarm with Review
 ```bash
 ./claude-flow swarm "Build e-commerce REST API" \
-  --strategy development \
-  --monitor \
-  --review \
-  --testing
+ --strategy development \
+ --monitor \
+ --review \
+ --testing
 ```
 
 ### Long-Running Research Swarm
 ```bash
 ./claude-flow swarm "Analyze AI market trends 2024-2025" \
-  --strategy research \
-  --background \
-  --distributed \
-  --max-agents 8
+ --strategy research \
+ --background \
+ --distributed \
+ --max-agents 8
 ```
 
 ### Performance Optimization Swarm
 ```bash
 ./claude-flow swarm "Optimize database queries and API performance" \
-  --strategy optimization \
-  --testing \
-  --parallel \
-  --monitor
+ --strategy optimization \
+ --testing \
+ --parallel \
+ --monitor
 ```
 
 ### Enterprise Development Swarm
 ```bash
 ./claude-flow swarm "Implement secure payment processing system" \
-  --strategy development \
-  --mode distributed \
-  --max-agents 10 \
-  --parallel \
-  --monitor \
-  --review \
-  --testing \
-  --encryption \
-  --verbose
+ --strategy development \
+ --mode distributed \
+ --max-agents 10 \
+ --parallel \
+ --monitor \
+ --review \
+ --testing \
+ --encryption \
+ --verbose
 ```
 
 ### Testing and QA Swarm
 ```bash
 ./claude-flow swarm "Comprehensive security audit and testing" \
-  --strategy testing \
-  --review \
-  --verbose \
-  --max-agents 6
+ --strategy testing \
+ --review \
+ --verbose \
+ --max-agents 6
 ```
 
-## 📊 Monitoring and Control
+## Monitoring and Control
 
 ### Real-time monitoring:
 ```bash
@@ -136,7 +136,7 @@ Advanced multi-agent coordination system with timeout-free execution, distribute
 ./claude-flow agent info <agent-id>
 ```
 
-## 💾 Memory Integration
+## Memory Integration
 
 Swarms automatically use distributed memory for collaboration:
 
@@ -151,7 +151,7 @@ Swarms automatically use distributed memory for collaboration:
 ./claude-flow memory export swarm-results.json --namespace swarm
 ```
 
-## 🎯 Key Features
+## Key Features
 
 ### Timeout-Free Execution
 - Background mode for long-running tasks
@@ -179,7 +179,7 @@ Swarms automatically use distributed memory for collaboration:
 - Data encryption
 - Input validation
 
-## 🔧 Advanced Configuration
+## Advanced Configuration
 
 ### Dry run to preview:
 ```bash
@@ -189,8 +189,8 @@ Swarms automatically use distributed memory for collaboration:
 ### Custom quality thresholds:
 ```bash
 ./claude-flow swarm "High quality API" \
-  --strategy development \
-  --quality-threshold 0.95
+ --strategy development \
+ --quality-threshold 0.95
 ```
 
 ### Scheduling algorithms:

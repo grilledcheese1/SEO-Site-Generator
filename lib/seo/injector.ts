@@ -8,7 +8,7 @@ export function injectSEO(htmlHead: string, metadata: OptimizedSEO): string {
     let head = htmlHead;
 
     // Forcibly strip and replace <title>
-    head = head.replace(/<title>.*?<\/title >/i, "");
+    head = head.replace(/<title>.*?<\/title>/i, "");
     head = `<title>${metadata.title}</title>\n` + head;
 
   // Replace description if it exists, or inject it

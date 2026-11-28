@@ -69,39 +69,39 @@ import { createAgentDBAdapter } from 'agentic-flow/reasoningbank';
 
 // Initialize with default configuration
 const adapter = await createAgentDBAdapter({
-  dbPath: '.agentdb/reasoningbank.db',
-  enableLearning: true,      // Enable learning plugins
-  enableReasoning: true,      // Enable reasoning agents
-  quantizationType: 'scalar', // binary | scalar | product | none
-  cacheSize: 1000,            // In-memory cache
+ dbPath: '.agentdb/reasoningbank.db',
+ enableLearning: true, // Enable learning plugins
+ enableReasoning: true, // Enable reasoning agents
+ quantizationType: 'scalar', // binary | scalar | product | none
+ cacheSize: 1000, // In-memory cache
 });
 
 // Store interaction memory
 const patternId = await adapter.insertPattern({
-  id: '',
-  type: 'pattern',
-  domain: 'conversation',
-  pattern_data: JSON.stringify({
-    embedding: await computeEmbedding('What is the capital of France?'),
-    pattern: {
-      user: 'What is the capital of France?',
-      assistant: 'The capital of France is Paris.',
-      timestamp: Date.now()
-    }
-  }),
-  confidence: 0.95,
-  usage_count: 1,
-  success_count: 1,
-  created_at: Date.now(),
-  last_used: Date.now(),
+ id: '',
+ type: 'pattern',
+ domain: 'conversation',
+ pattern_data: JSON.stringify({
+ embedding: await computeEmbedding('What is the capital of France?'),
+ pattern: {
+ user: 'What is the capital of France?',
+ assistant: 'The capital of France is Paris.',
+ timestamp: Date.now()
+ }
+ }),
+ confidence: 0.95,
+ usage_count: 1,
+ success_count: 1,
+ created_at: Date.now(),
+ last_used: Date.now(),
 });
 
 // Retrieve context with reasoning
 const context = await adapter.retrieveWithReasoning(queryEmbedding, {
-  domain: 'conversation',
-  k: 10,
-  useMMR: true,              // Maximal Marginal Relevance
-  synthesizeContext: true,    // Generate rich context
+ domain: 'conversation',
+ k: 10,
+ useMMR: true, // Maximal Marginal Relevance
+ synthesizeContext: true, // Generate rich context
 });
 ```
 
@@ -110,22 +110,22 @@ const context = await adapter.retrieveWithReasoning(queryEmbedding, {
 ### 1. Session Memory
 ```typescript
 class SessionMemory {
-  async storeMessage(role: string, content: string) {
-    return await db.storeMemory({
-      sessionId: this.sessionId,
-      role,
-      content,
-      timestamp: Date.now()
-    });
-  }
+ async storeMessage(role: string, content: string) {
+ return await db.storeMemory({
+ sessionId: this.sessionId,
+ role,
+ content,
+ timestamp: Date.now()
+ });
+ }
 
-  async getSessionHistory(limit = 20) {
-    return await db.query({
-      filters: { sessionId: this.sessionId },
-      orderBy: 'timestamp',
-      limit
-    });
-  }
+ async getSessionHistory(limit = 20) {
+ return await db.query({
+ filters: { sessionId: this.sessionId },
+ orderBy: 'timestamp',
+ limit
+ });
+ }
 }
 ```
 
@@ -133,16 +133,16 @@ class SessionMemory {
 ```typescript
 // Store important facts
 await db.storeFact({
-  category: 'user_preference',
-  key: 'language',
-  value: 'English',
-  confidence: 1.0,
-  source: 'explicit'
+ category: 'user_preference',
+ key: 'language',
+ value: 'English',
+ confidence: 1.0,
+ source: 'explicit'
 });
 
 // Retrieve facts
 const prefs = await db.getFacts({
-  category: 'user_preference'
+ category: 'user_preference'
 });
 ```
 
@@ -150,10 +150,10 @@ const prefs = await db.getFacts({
 ```typescript
 // Learn from successful interactions
 await db.storePattern({
-  trigger: 'user_asks_time',
-  response: 'provide_formatted_time',
-  success: true,
-  context: { timezone: 'UTC' }
+ trigger: 'user_asks_time',
+ response: 'provide_formatted_time',
+ success: true,
+ context: { timezone: 'UTC' }
 });
 
 // Apply learned patterns
@@ -166,10 +166,10 @@ const pattern = await db.matchPattern(currentContext);
 ```typescript
 // Organize memory in hierarchy
 await memory.organize({
-  immediate: recentMessages,    // Last 10 messages
-  shortTerm: sessionContext,    // Current session
-  longTerm: importantFacts,     // Persistent facts
-  semantic: embeddedKnowledge   // Vector search
+ immediate: recentMessages, // Last 10 messages
+ shortTerm: sessionContext, // Current session
+ longTerm: importantFacts, // Persistent facts
+ semantic: embeddedKnowledge // Vector search
 });
 ```
 
@@ -177,9 +177,9 @@ await memory.organize({
 ```typescript
 // Periodically consolidate memories
 await memory.consolidate({
-  strategy: 'importance',       // Keep important memories
-  maxSize: 10000,              // Size limit
-  minScore: 0.5                // Relevance threshold
+ strategy: 'importance', // Keep important memories
+ maxSize: 10000, // Size limit
+ minScore: 0.5 // Relevance threshold
 });
 ```
 
@@ -233,27 +233,27 @@ import { createAgentDBAdapter, migrateToAgentDB } from 'agentic-flow/reasoningba
 
 // Migrate from legacy ReasoningBank
 const result = await migrateToAgentDB(
-  '.swarm/memory.db',           // Source (legacy)
-  '.agentdb/reasoningbank.db'   // Destination (AgentDB)
+ '.swarm/memory.db', // Source (legacy)
+ '.agentdb/reasoningbank.db' // Destination (AgentDB)
 );
 
-console.log(`✅ Migrated ${result.patternsMigrated} patterns`);
+console.log(` Migrated ${result.patternsMigrated} patterns`);
 
 // Train learning model
 const adapter = await createAgentDBAdapter({
-  enableLearning: true,
+ enableLearning: true,
 });
 
 await adapter.train({
-  epochs: 50,
-  batchSize: 32,
+ epochs: 50,
+ batchSize: 32,
 });
 
 // Get optimal strategy with reasoning
 const result = await adapter.retrieveWithReasoning(queryEmbedding, {
-  domain: 'task-planning',
-  synthesizeContext: true,
-  optimizeMemory: true,
+ domain: 'task-planning',
+ synthesizeContext: true,
+ optimizeMemory: true,
 });
 ```
 

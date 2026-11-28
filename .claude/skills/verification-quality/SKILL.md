@@ -94,34 +94,34 @@ npx claude-flow@alpha truth --export .claude-flow/metrics/truth-$(date +%Y%m%d).
 
 Example dashboard output:
 ```
-📊 Truth Metrics Dashboard
+ Truth Metrics Dashboard
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Overall Truth Score: 0.947 ✅
+Overall Truth Score: 0.947 
 Trend: ↗️ +2.3% (7d)
 
 Top Performers:
-  verification-agent   0.982 ⭐
-  code-analyzer       0.971 ⭐
-  test-generator      0.958 ✅
+ verification-agent 0.982 
+ code-analyzer 0.971 
+ test-generator 0.958 
 
 Needs Attention:
-  refactor-agent      0.821 ⚠️
-  docs-generator      0.794 ⚠️
+ refactor-agent 0.821 ️
+ docs-generator 0.794 ️
 
 Recent Tasks:
-  task-456  0.991 ✅  "Implement auth"
-  task-455  0.967 ✅  "Add tests"
-  task-454  0.743 ❌  "Refactor API"
+ task-456 0.991 "Implement auth"
+ task-455 0.967 "Add tests"
+ task-454 0.743 "Refactor API"
 ```
 
 #### Metrics Explained
 
 **Truth Scores (0.0-1.0):**
-- `1.0-0.95`: Excellent ⭐ (production-ready)
-- `0.94-0.85`: Good ✅ (acceptable quality)
-- `0.84-0.75`: Warning ⚠️ (needs attention)
-- `<0.75`: Critical ❌ (requires immediate action)
+- `1.0-0.95`: Excellent (production-ready)
+- `0.94-0.85`: Good (acceptable quality)
+- `0.84-0.75`: Warning ️ (needs attention)
+- `<0.75`: Critical (requires immediate action)
 
 **Trend Indicators:**
 - ↗️ Improving (positive trend)
@@ -184,34 +184,34 @@ npx claude-flow@alpha verify integration --test-suite full
 The verification system evaluates:
 
 1. **Code Correctness**
-   - Syntax validation
-   - Type checking (TypeScript)
-   - Logic flow analysis
-   - Error handling completeness
+ - Syntax validation
+ - Type checking (TypeScript)
+ - Logic flow analysis
+ - Error handling completeness
 
 2. **Best Practices**
-   - Code style adherence
-   - SOLID principles
-   - Design patterns usage
-   - Modularity and reusability
+ - Code style adherence
+ - SOLID principles
+ - Design patterns usage
+ - Modularity and reusability
 
 3. **Security**
-   - Vulnerability scanning
-   - Secret detection
-   - Input validation
-   - Authentication/authorization checks
+ - Vulnerability scanning
+ - Secret detection
+ - Input validation
+ - Authentication/authorization checks
 
 4. **Performance**
-   - Algorithmic complexity
-   - Memory usage patterns
-   - Database query optimization
-   - Bundle size impact
+ - Algorithmic complexity
+ - Memory usage patterns
+ - Database query optimization
+ - Bundle size impact
 
 5. **Documentation**
-   - JSDoc/TypeDoc completeness
-   - README accuracy
-   - API documentation
-   - Code comments quality
+ - JSDoc/TypeDoc completeness
+ - README accuracy
+ - API documentation
+ - Code comments quality
 
 #### JSON Output for CI/CD
 
@@ -221,22 +221,22 @@ npx claude-flow@alpha verify check --json > verification.json
 
 # Example JSON structure:
 {
-  "overallScore": 0.947,
-  "passed": true,
-  "threshold": 0.95,
-  "checks": [
-    {
-      "name": "code-correctness",
-      "score": 0.98,
-      "passed": true
-    },
-    {
-      "name": "security",
-      "score": 0.91,
-      "passed": false,
-      "issues": [...]
-    }
-  ]
+ "overallScore": 0.947,
+ "passed": true,
+ "threshold": 0.95,
+ "checks": [
+ {
+ "name": "code-correctness",
+ "score": 0.98,
+ "passed": true
+ },
+ {
+ "name": "security",
+ "score": 0.91,
+ "passed": false,
+ "issues": [...]
+ }
+ ]
 }
 ```
 
@@ -357,33 +357,33 @@ Set verification preferences in `.claude-flow/config.json`:
 
 ```json
 {
-  "verification": {
-    "threshold": 0.95,
-    "autoRollback": true,
-    "gitIntegration": true,
-    "hooks": {
-      "preCommit": true,
-      "preTask": true,
-      "postEdit": true
-    },
-    "checks": {
-      "codeCorrectness": true,
-      "security": true,
-      "performance": true,
-      "documentation": true,
-      "bestPractices": true
-    }
-  },
-  "truth": {
-    "defaultFormat": "table",
-    "defaultPeriod": "24h",
-    "warningThreshold": 0.85,
-    "criticalThreshold": 0.75,
-    "autoExport": {
-      "enabled": true,
-      "path": ".claude-flow/metrics/truth-daily.json"
-    }
-  }
+ "verification": {
+ "threshold": 0.95,
+ "autoRollback": true,
+ "gitIntegration": true,
+ "hooks": {
+ "preCommit": true,
+ "preTask": true,
+ "postEdit": true
+ },
+ "checks": {
+ "codeCorrectness": true,
+ "security": true,
+ "performance": true,
+ "documentation": true,
+ "bestPractices": true
+ }
+ },
+ "truth": {
+ "defaultFormat": "table",
+ "defaultPeriod": "24h",
+ "warningThreshold": 0.85,
+ "criticalThreshold": 0.75,
+ "autoExport": {
+ "enabled": true,
+ "path": ".claude-flow/metrics/truth-daily.json"
+ }
+ }
 }
 ```
 
@@ -404,13 +404,13 @@ npx claude-flow@alpha config set verification.threshold 0.98
 **Per-environment thresholds:**
 ```json
 {
-  "verification": {
-    "thresholds": {
-      "production": 0.99,
-      "staging": 0.95,
-      "development": 0.90
-    }
-  }
+ "verification": {
+ "thresholds": {
+ "production": 0.99,
+ "staging": 0.95,
+ "development": 0.90
+ }
+ }
 }
 ```
 
@@ -425,50 +425,50 @@ name: Quality Verification
 on: [push, pull_request]
 
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
+ verify:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v3
 
-      - name: Install Dependencies
-        run: npm install
+ - name: Install Dependencies
+ run: npm install
 
-      - name: Run Verification
-        run: |
-          npx claude-flow@alpha verify check --json > verification.json
+ - name: Run Verification
+ run: |
+ npx claude-flow@alpha verify check --json > verification.json
 
-      - name: Check Truth Score
-        run: |
-          score=$(jq '.overallScore' verification.json)
-          if (( $(echo "$score < 0.95" | bc -l) )); then
-            echo "Truth score too low: $score"
-            exit 1
-          fi
+ - name: Check Truth Score
+ run: |
+ score=$(jq '.overallScore' verification.json)
+ if (( $(echo "$score < 0.95" | bc -l) )); then
+ echo "Truth score too low: $score"
+ exit 1
+ fi
 
-      - name: Upload Report
-        uses: actions/upload-artifact@v3
-        with:
-          name: verification-report
-          path: verification.json
+ - name: Upload Report
+ uses: actions/upload-artifact@v3
+ with:
+ name: verification-report
+ path: verification.json
 ```
 
 **GitLab CI:**
 ```yaml
 verify:
-  stage: test
-  script:
-    - npx claude-flow@alpha verify check --threshold 0.95 --json > verification.json
-    - |
-      score=$(jq '.overallScore' verification.json)
-      if [ $(echo "$score < 0.95" | bc) -eq 1 ]; then
-        echo "Verification failed with score: $score"
-        exit 1
-      fi
-  artifacts:
-    paths:
-      - verification.json
-    reports:
-      junit: verification.json
+ stage: test
+ script:
+ - npx claude-flow@alpha verify check --threshold 0.95 --json > verification.json
+ - |
+ score=$(jq '.overallScore' verification.json)
+ if [ $(echo "$score < 0.95" | bc) -eq 1 ]; then
+ echo "Verification failed with score: $score"
+ exit 1
+ fi
+ artifacts:
+ paths:
+ - verification.json
+ reports:
+ junit: verification.json
 ```
 
 #### Swarm Integration
@@ -522,20 +522,20 @@ Send metrics to external monitoring systems:
 ```bash
 # Export to Prometheus
 npx claude-flow@alpha truth --format json | \
-  curl -X POST https://pushgateway.example.com/metrics/job/claude-flow \
-  -d @-
+ curl -X POST https://pushgateway.example.com/metrics/job/claude-flow \
+ -d @-
 
 # Send to DataDog
 npx claude-flow@alpha verify report --format json | \
-  curl -X POST "https://api.datadoghq.com/api/v1/series?api_key=${DD_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d @-
+ curl -X POST "https://api.datadoghq.com/api/v1/series?api_key=${DD_API_KEY}" \
+ -H "Content-Type: application/json" \
+ -d @-
 
 # Custom webhook
 npx claude-flow@alpha truth --format json | \
-  curl -X POST https://metrics.example.com/api/truth \
-  -H "Content-Type: application/json" \
-  -d @-
+ curl -X POST https://metrics.example.com/api/truth \
+ -H "Content-Type: application/json" \
+ -d @-
 ```
 
 #### Pre-commit Hooks
@@ -552,12 +552,12 @@ npx claude-flow@alpha verify check --threshold 0.95 --json > /tmp/verify.json
 
 score=$(jq '.overallScore' /tmp/verify.json)
 if (( $(echo "$score < 0.95" | bc -l) )); then
-  echo "❌ Verification failed with score: $score"
-  echo "Run 'npx claude-flow@alpha verify check --verbose' for details"
-  exit 1
+ echo " Verification failed with score: $score"
+ echo "Run 'npx claude-flow@alpha verify check --verbose' for details"
+ exit 1
 fi
 
-echo "✅ Verification passed with score: $score"
+echo " Verification passed with score: $score"
 ```
 
 ### Performance Metrics

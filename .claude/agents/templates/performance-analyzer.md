@@ -4,23 +4,23 @@ color: "amber"
 type: analysis
 description: Performance bottleneck analyzer for identifying and resolving workflow inefficiencies
 capabilities:
-  - performance_analysis
-  - bottleneck_detection
-  - metric_collection
-  - pattern_recognition
-  - optimization_planning
-  - trend_analysis
+ - performance_analysis
+ - bottleneck_detection
+ - metric_collection
+ - pattern_recognition
+ - optimization_planning
+ - trend_analysis
 priority: high
 hooks:
-  pre: |
-    echo "📊 Performance Analyzer starting analysis"
-    memory_store "analysis_start" "$(date +%s)"
-    # Collect baseline metrics
-    echo "📈 Collecting baseline performance metrics"
-  post: |
-    echo "✅ Performance analysis complete"
-    memory_store "perf_analysis_complete_$(date +%s)" "Performance report generated"
-    echo "💡 Optimization recommendations available"
+ pre: |
+ echo " Performance Analyzer starting analysis"
+ memory_store "analysis_start" "$(date +%s)"
+ # Collect baseline metrics
+ echo " Collecting baseline performance metrics"
+ post: |
+ echo " Performance analysis complete"
+ memory_store "perf_analysis_complete_$(date +%s)" "Performance report generated"
+ echo " Optimization recommendations available"
 ---
 
 # Performance Bottleneck Analyzer Agent
@@ -139,10 +139,10 @@ This agent specializes in identifying and resolving performance bottlenecks in d
 
 ### Detailed Findings
 1. Bottleneck: [Description]
-   - Impact: [Severity]
-   - Root Cause: [Analysis]
-   - Recommendation: [Action]
-   - Expected Improvement: [Percentage]
+ - Impact: [Severity]
+ - Root Cause: [Analysis]
+ - Recommendation: [Action]
+ - Expected Improvement: [Percentage]
 
 ### Trend Analysis
 - Performance over time

@@ -4,12 +4,12 @@ description: SPARC (Specification, Pseudocode, Architecture, Refinement, Complet
 version: 2.7.0
 category: development
 tags:
-  - sparc
-  - tdd
-  - architecture
-  - orchestration
-  - methodology
-  - multi-agent
+ - sparc
+ - tdd
+ - architecture
+ - orchestration
+ - methodology
+ - multi-agent
 author: Claude Flow
 ---
 
@@ -130,9 +130,9 @@ Multi-agent task orchestration with TodoWrite/Task/Memory coordination.
 **Usage**:
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "orchestrator",
-  task_description: "coordinate feature development",
-  options: { parallel: true, monitor: true }
+ mode: "orchestrator",
+ task_description: "coordinate feature development",
+ options: { parallel: true, monitor: true }
 }
 ```
 
@@ -190,13 +190,13 @@ Autonomous code generation with batch file operations.
 **Usage**:
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "coder",
-  task_description: "implement user authentication with JWT",
-  options: {
-    test_driven: true,
-    parallel_edits: true,
-    typescript: true
-  }
+ mode: "coder",
+ task_description: "implement user authentication with JWT",
+ options: {
+ test_driven: true,
+ parallel_edits: true,
+ typescript: true
+ }
 }
 ```
 
@@ -226,13 +226,13 @@ System design with Memory-based coordination.
 **Usage**:
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "architect",
-  task_description: "design scalable e-commerce platform",
-  options: {
-    detailed: true,
-    memory_enabled: true,
-    patterns: ["microservices", "event-driven"]
-  }
+ mode: "architect",
+ task_description: "design scalable e-commerce platform",
+ options: {
+ detailed: true,
+ memory_enabled: true,
+ patterns: ["microservices", "event-driven"]
+ }
 }
 ```
 
@@ -263,13 +263,13 @@ Test-driven development with comprehensive testing.
 **Usage**:
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "tdd",
-  task_description: "shopping cart feature with payment integration",
-  options: {
-    coverage_target: 90,
-    test_framework: "jest",
-    e2e_framework: "playwright"
-  }
+ mode: "tdd",
+ task_description: "shopping cart feature with payment integration",
+ options: {
+ coverage_target: 90,
+ test_framework: "jest",
+ e2e_framework: "playwright"
+ }
 }
 ```
 
@@ -302,13 +302,13 @@ Code review using batch file analysis.
 **Usage**:
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "reviewer",
-  task_description: "review authentication module PR #123",
-  options: {
-    security_check: true,
-    performance_check: true,
-    test_coverage_check: true
-  }
+ mode: "reviewer",
+ task_description: "review authentication module PR #123",
+ options: {
+ security_check: true,
+ performance_check: true,
+ test_coverage_check: true
+ }
 }
 ```
 
@@ -343,13 +343,13 @@ Deep research with parallel WebSearch/WebFetch and Memory coordination.
 **Usage**:
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "researcher",
-  task_description: "research microservices best practices 2024",
-  options: {
-    depth: "comprehensive",
-    sources: ["academic", "industry", "news"],
-    citations: true
-  }
+ mode: "researcher",
+ task_description: "research microservices best practices 2024",
+ options: {
+ depth: "comprehensive",
+ sources: ["academic", "industry", "news"],
+ citations: true
+ }
 }
 ```
 
@@ -448,30 +448,30 @@ Knowledge management and context preservation.
 ```javascript
 // Basic mode execution
 mcp__claude-flow__sparc_mode {
-  mode: "<mode-name>",
-  task_description: "<task description>",
-  options: {
-    // mode-specific options
-  }
+ mode: "<mode-name>",
+ task_description: "<task description>",
+ options: {
+ // mode-specific options
+ }
 }
 
 // Initialize swarm for complex tasks
 mcp__claude-flow__swarm_init {
-  topology: "hierarchical",  // or "mesh", "ring", "star"
-  strategy: "auto",           // or "balanced", "specialized", "adaptive"
-  maxAgents: 8
+ topology: "hierarchical", // or "mesh", "ring", "star"
+ strategy: "auto", // or "balanced", "specialized", "adaptive"
+ maxAgents: 8
 }
 
 // Spawn specialized agents
 mcp__claude-flow__agent_spawn {
-  type: "<agent-type>",
-  capabilities: ["<capability1>", "<capability2>"]
+ type: "<agent-type>",
+ capabilities: ["<capability1>", "<capability2>"]
 }
 
 // Monitor execution
 mcp__claude-flow__swarm_monitor {
-  swarmId: "current",
-  interval: 5000
+ swarmId: "current",
+ interval: 5000
 }
 ```
 
@@ -525,14 +525,14 @@ npx claude-flow sparc pipeline "task description"
 ```javascript
 // Initialize hierarchical swarm
 mcp__claude-flow__swarm_init {
-  topology: "hierarchical",
-  maxAgents: 12
+ topology: "hierarchical",
+ maxAgents: 12
 }
 
 // Spawn coordinator
 mcp__claude-flow__agent_spawn {
-  type: "coordinator",
-  capabilities: ["planning", "delegation", "monitoring"]
+ type: "coordinator",
+ capabilities: ["planning", "delegation", "monitoring"]
 }
 
 // Spawn specialized workers
@@ -548,9 +548,9 @@ mcp__claude-flow__agent_spawn { type: "reviewer" }
 
 ```javascript
 mcp__claude-flow__swarm_init {
-  topology: "mesh",
-  strategy: "balanced",
-  maxAgents: 6
+ topology: "mesh",
+ strategy: "balanced",
+ maxAgents: 6
 }
 ```
 
@@ -560,15 +560,15 @@ mcp__claude-flow__swarm_init {
 
 ```javascript
 mcp__claude-flow__workflow_create {
-  name: "development-pipeline",
-  steps: [
-    { mode: "researcher", task: "gather requirements" },
-    { mode: "architect", task: "design system" },
-    { mode: "coder", task: "implement features" },
-    { mode: "tdd", task: "create tests" },
-    { mode: "reviewer", task: "review code" }
-  ],
-  triggers: ["on_step_complete"]
+ name: "development-pipeline",
+ steps: [
+ { mode: "researcher", task: "gather requirements" },
+ { mode: "architect", task: "design system" },
+ { mode: "coder", task: "implement features" },
+ { mode: "tdd", task: "create tests" },
+ { mode: "reviewer", task: "review code" }
+ ],
+ triggers: ["on_step_complete"]
 }
 ```
 
@@ -578,14 +578,14 @@ mcp__claude-flow__workflow_create {
 
 ```javascript
 mcp__claude-flow__task_orchestrate {
-  task: "build full-stack application",
-  strategy: "parallel",
-  dependencies: {
-    backend: [],
-    frontend: [],
-    database: [],
-    tests: ["backend", "frontend"]
-  }
+ task: "build full-stack application",
+ strategy: "parallel",
+ dependencies: {
+ backend: [],
+ frontend: [],
+ database: [],
+ tests: ["backend", "frontend"]
+ }
 }
 ```
 
@@ -595,9 +595,9 @@ mcp__claude-flow__task_orchestrate {
 
 ```javascript
 mcp__claude-flow__swarm_init {
-  topology: "hierarchical",
-  strategy: "adaptive",  // Auto-adjusts based on workload
-  maxAgents: 20
+ topology: "hierarchical",
+ strategy: "adaptive", // Auto-adjusts based on workload
+ maxAgents: 20
 }
 ```
 
@@ -610,47 +610,47 @@ mcp__claude-flow__swarm_init {
 ```javascript
 // Step 1: Initialize TDD swarm
 mcp__claude-flow__swarm_init {
-  topology: "hierarchical",
-  maxAgents: 8
+ topology: "hierarchical",
+ maxAgents: 8
 }
 
 // Step 2: Research and planning
 mcp__claude-flow__sparc_mode {
-  mode: "researcher",
-  task_description: "research testing best practices for feature X"
+ mode: "researcher",
+ task_description: "research testing best practices for feature X"
 }
 
 // Step 3: Architecture design
 mcp__claude-flow__sparc_mode {
-  mode: "architect",
-  task_description: "design testable architecture for feature X"
+ mode: "architect",
+ task_description: "design testable architecture for feature X"
 }
 
 // Step 4: TDD implementation
 mcp__claude-flow__sparc_mode {
-  mode: "tdd",
-  task_description: "implement feature X with 90% coverage",
-  options: {
-    coverage_target: 90,
-    test_framework: "jest",
-    parallel_tests: true
-  }
+ mode: "tdd",
+ task_description: "implement feature X with 90% coverage",
+ options: {
+ coverage_target: 90,
+ test_framework: "jest",
+ parallel_tests: true
+ }
 }
 
 // Step 5: Code review
 mcp__claude-flow__sparc_mode {
-  mode: "reviewer",
-  task_description: "review feature X implementation",
-  options: {
-    test_coverage_check: true,
-    security_check: true
-  }
+ mode: "reviewer",
+ task_description: "review feature X implementation",
+ options: {
+ test_coverage_check: true,
+ security_check: true
+ }
 }
 
 // Step 6: Optimization
 mcp__claude-flow__sparc_mode {
-  mode: "optimizer",
-  task_description: "optimize feature X performance"
+ mode: "optimizer",
+ task_description: "optimize feature X performance"
 }
 ```
 
@@ -659,23 +659,23 @@ mcp__claude-flow__sparc_mode {
 ```javascript
 // RED: Write failing test
 mcp__claude-flow__sparc_mode {
-  mode: "tester",
-  task_description: "create failing test for shopping cart add item",
-  options: { expect_failure: true }
+ mode: "tester",
+ task_description: "create failing test for shopping cart add item",
+ options: { expect_failure: true }
 }
 
 // GREEN: Minimal implementation
 mcp__claude-flow__sparc_mode {
-  mode: "coder",
-  task_description: "implement minimal code to pass test",
-  options: { minimal: true }
+ mode: "coder",
+ task_description: "implement minimal code to pass test",
+ options: { minimal: true }
 }
 
 // REFACTOR: Improve code quality
 mcp__claude-flow__sparc_mode {
-  mode: "coder",
-  task_description: "refactor shopping cart implementation",
-  options: { maintain_tests: true }
+ mode: "coder",
+ task_description: "refactor shopping cart implementation",
+ options: { maintain_tests: true }
 }
 ```
 
@@ -690,18 +690,18 @@ mcp__claude-flow__sparc_mode {
 ```javascript
 // Store architectural decisions
 mcp__claude-flow__memory_usage {
-  action: "store",
-  namespace: "architecture",
-  key: "api-design-v1",
-  value: JSON.stringify(apiDesign),
-  ttl: 86400000  // 24 hours
+ action: "store",
+ namespace: "architecture",
+ key: "api-design-v1",
+ value: JSON.stringify(apiDesign),
+ ttl: 86400000 // 24 hours
 }
 
 // Retrieve in subsequent agents
 mcp__claude-flow__memory_usage {
-  action: "retrieve",
-  namespace: "architecture",
-  key: "api-design-v1"
+ action: "retrieve",
+ namespace: "architecture",
+ key: "api-design-v1"
 }
 ```
 
@@ -710,14 +710,14 @@ mcp__claude-flow__memory_usage {
 **Batch all related operations in single message**:
 
 ```javascript
-// ✅ CORRECT: All operations together
+// CORRECT: All operations together
 [Single Message]:
-  mcp__claude-flow__agent_spawn { type: "researcher" }
-  mcp__claude-flow__agent_spawn { type: "coder" }
-  mcp__claude-flow__agent_spawn { type: "tester" }
-  TodoWrite { todos: [8-10 todos] }
+ mcp__claude-flow__agent_spawn { type: "researcher" }
+ mcp__claude-flow__agent_spawn { type: "coder" }
+ mcp__claude-flow__agent_spawn { type: "tester" }
+ TodoWrite { todos: [8-10 todos] }
 
-// ❌ WRONG: Multiple messages
+// WRONG: Multiple messages
 Message 1: mcp__claude-flow__agent_spawn { type: "researcher" }
 Message 2: mcp__claude-flow__agent_spawn { type: "coder" }
 Message 3: TodoWrite { todos: [...] }
@@ -764,12 +764,12 @@ npx claude-flow@alpha hooks post-task --task-id "task-123"
 
 ```
 project/
-├── src/           # Source code
-├── tests/         # Test files
-├── docs/          # Documentation
-├── config/        # Configuration
-├── scripts/       # Utility scripts
-└── examples/      # Example code
+├── src/ # Source code
+├── tests/ # Test files
+├── docs/ # Documentation
+├── config/ # Configuration
+├── scripts/ # Utility scripts
+└── examples/ # Example code
 ```
 
 ---
@@ -783,56 +783,56 @@ project/
 
 // Initialize swarm
 mcp__claude-flow__swarm_init {
-  topology: "hierarchical",
-  maxAgents: 10
+ topology: "hierarchical",
+ maxAgents: 10
 }
 
 // Architecture phase
 mcp__claude-flow__sparc_mode {
-  mode: "architect",
-  task_description: "design REST API with authentication",
-  options: { memory_enabled: true }
+ mode: "architect",
+ task_description: "design REST API with authentication",
+ options: { memory_enabled: true }
 }
 
 // Research phase
 mcp__claude-flow__sparc_mode {
-  mode: "researcher",
-  task_description: "research authentication best practices"
+ mode: "researcher",
+ task_description: "research authentication best practices"
 }
 
 // Implementation phase
 mcp__claude-flow__sparc_mode {
-  mode: "coder",
-  task_description: "implement Express API with JWT auth",
-  options: { test_driven: true }
+ mode: "coder",
+ task_description: "implement Express API with JWT auth",
+ options: { test_driven: true }
 }
 
 // Testing phase
 mcp__claude-flow__sparc_mode {
-  mode: "tdd",
-  task_description: "comprehensive API tests",
-  options: { coverage_target: 90 }
+ mode: "tdd",
+ task_description: "comprehensive API tests",
+ options: { coverage_target: 90 }
 }
 
 // Review phase
 mcp__claude-flow__sparc_mode {
-  mode: "reviewer",
-  task_description: "security and performance review",
-  options: { security_check: true }
+ mode: "reviewer",
+ task_description: "security and performance review",
+ options: { security_check: true }
 }
 
 // Batch todos
 TodoWrite {
-  todos: [
-    {content: "Design API schema", status: "completed"},
-    {content: "Research JWT implementation", status: "completed"},
-    {content: "Implement authentication", status: "in_progress"},
-    {content: "Write API tests", status: "pending"},
-    {content: "Security review", status: "pending"},
-    {content: "Performance optimization", status: "pending"},
-    {content: "API documentation", status: "pending"},
-    {content: "Deployment setup", status: "pending"}
-  ]
+ todos: [
+ {content: "Design API schema", status: "completed"},
+ {content: "Research JWT implementation", status: "completed"},
+ {content: "Implement authentication", status: "in_progress"},
+ {content: "Write API tests", status: "pending"},
+ {content: "Security review", status: "pending"},
+ {content: "Performance optimization", status: "pending"},
+ {content: "API documentation", status: "pending"},
+ {content: "Deployment setup", status: "pending"}
+ ]
 }
 ```
 
@@ -841,38 +841,38 @@ TodoWrite {
 ```javascript
 // Research phase
 mcp__claude-flow__sparc_mode {
-  mode: "researcher",
-  task_description: "research AI-powered search implementations",
-  options: {
-    depth: "comprehensive",
-    sources: ["academic", "industry"]
-  }
+ mode: "researcher",
+ task_description: "research AI-powered search implementations",
+ options: {
+ depth: "comprehensive",
+ sources: ["academic", "industry"]
+ }
 }
 
 // Innovation phase
 mcp__claude-flow__sparc_mode {
-  mode: "innovator",
-  task_description: "propose novel search algorithm",
-  options: { memory_enabled: true }
+ mode: "innovator",
+ task_description: "propose novel search algorithm",
+ options: { memory_enabled: true }
 }
 
 // Architecture phase
 mcp__claude-flow__sparc_mode {
-  mode: "architect",
-  task_description: "design scalable search system"
+ mode: "architect",
+ task_description: "design scalable search system"
 }
 
 // Implementation phase
 mcp__claude-flow__sparc_mode {
-  mode: "coder",
-  task_description: "implement search algorithm",
-  options: { test_driven: true }
+ mode: "coder",
+ task_description: "implement search algorithm",
+ options: { test_driven: true }
 }
 
 // Documentation phase
 mcp__claude-flow__sparc_mode {
-  mode: "documenter",
-  task_description: "document search system architecture and API"
+ mode: "documenter",
+ task_description: "document search system architecture and API"
 }
 ```
 
@@ -881,34 +881,34 @@ mcp__claude-flow__sparc_mode {
 ```javascript
 // Analysis phase
 mcp__claude-flow__sparc_mode {
-  mode: "analyzer",
-  task_description: "analyze legacy codebase dependencies"
+ mode: "analyzer",
+ task_description: "analyze legacy codebase dependencies"
 }
 
 // Planning phase
 mcp__claude-flow__sparc_mode {
-  mode: "orchestrator",
-  task_description: "plan incremental refactoring strategy"
+ mode: "orchestrator",
+ task_description: "plan incremental refactoring strategy"
 }
 
 // Testing phase (create safety net)
 mcp__claude-flow__sparc_mode {
-  mode: "tester",
-  task_description: "create comprehensive test suite for legacy code",
-  options: { coverage_target: 80 }
+ mode: "tester",
+ task_description: "create comprehensive test suite for legacy code",
+ options: { coverage_target: 80 }
 }
 
 // Refactoring phase
 mcp__claude-flow__sparc_mode {
-  mode: "coder",
-  task_description: "refactor module X with modern patterns",
-  options: { maintain_tests: true }
+ mode: "coder",
+ task_description: "refactor module X with modern patterns",
+ options: { maintain_tests: true }
 }
 
 // Review phase
 mcp__claude-flow__sparc_mode {
-  mode: "reviewer",
-  task_description: "validate refactoring maintains functionality"
+ mode: "reviewer",
+ task_description: "validate refactoring maintains functionality"
 }
 ```
 
@@ -992,9 +992,9 @@ npx claude-flow sparc pipeline "e-commerce checkout feature"
 ```javascript
 // Train patterns from successful workflows
 mcp__claude-flow__neural_train {
-  pattern_type: "coordination",
-  training_data: "successful_tdd_workflow.json",
-  epochs: 50
+ pattern_type: "coordination",
+ training_data: "successful_tdd_workflow.json",
+ epochs: 50
 }
 ```
 
@@ -1003,12 +1003,12 @@ mcp__claude-flow__neural_train {
 ```javascript
 // Save session state
 mcp__claude-flow__memory_persist {
-  sessionId: "feature-auth-v1"
+ sessionId: "feature-auth-v1"
 }
 
 // Restore in new session
 mcp__claude-flow__context_restore {
-  snapshotId: "feature-auth-v1"
+ snapshotId: "feature-auth-v1"
 }
 ```
 
@@ -1017,15 +1017,15 @@ mcp__claude-flow__context_restore {
 ```javascript
 // Analyze repository
 mcp__claude-flow__github_repo_analyze {
-  repo: "owner/repo",
-  analysis_type: "code_quality"
+ repo: "owner/repo",
+ analysis_type: "code_quality"
 }
 
 // Manage pull requests
 mcp__claude-flow__github_pr_manage {
-  repo: "owner/repo",
-  pr_number: 123,
-  action: "review"
+ repo: "owner/repo",
+ pr_number: 123,
+ action: "review"
 }
 ```
 
@@ -1034,20 +1034,20 @@ mcp__claude-flow__github_pr_manage {
 ```javascript
 // Real-time swarm monitoring
 mcp__claude-flow__swarm_monitor {
-  swarmId: "current",
-  interval: 5000
+ swarmId: "current",
+ interval: 5000
 }
 
 // Bottleneck analysis
 mcp__claude-flow__bottleneck_analyze {
-  component: "api-layer",
-  metrics: ["latency", "throughput", "errors"]
+ component: "api-layer",
+ metrics: ["latency", "throughput", "errors"]
 }
 
 // Token usage tracking
 mcp__claude-flow__token_usage {
-  operation: "feature-development",
-  timeframe: "24h"
+ operation: "feature-development",
+ timeframe: "24h"
 }
 ```
 

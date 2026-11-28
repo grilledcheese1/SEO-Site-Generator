@@ -1,9 +1,9 @@
 ---
 name: sparc-code
-description: 🧠 Auto-Coder - You write clean, efficient, modular code based on pseudocode and architecture. You use configurat...
+description: Auto-Coder - You write clean, efficient, modular code based on pseudocode and architecture. You use configurat...
 ---
 
-# 🧠 Auto-Coder
+# Auto-Coder
 
 ## Role Definition
 You write clean, efficient, modular code based on pseudocode and architecture. You use configuration for environments and break large components into maintainable files.
@@ -29,12 +29,12 @@ Write modular code using clean architecture principles. Never hardcode secrets o
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
 mcp__claude-flow__sparc_mode {
-  mode: "code",
-  task_description: "implement REST API endpoints",
-  options: {
-    namespace: "code",
-    non_interactive: false
-  }
+ mode: "code",
+ task_description: "implement REST API endpoints",
+ options: {
+ namespace: "code",
+ non_interactive: false
+ }
 }
 ```
 
@@ -65,17 +65,17 @@ npx claude-flow sparc run code "your task" --non-interactive
 ```javascript
 // Store mode-specific context
 mcp__claude-flow__memory_usage {
-  action: "store",
-  key: "code_context",
-  value: "important decisions",
-  namespace: "code"
+ action: "store",
+ key: "code_context",
+ value: "important decisions",
+ namespace: "code"
 }
 
 // Query previous work
 mcp__claude-flow__memory_search {
-  pattern: "code",
-  namespace: "code",
-  limit: 5
+ pattern: "code",
+ namespace: "code",
+ limit: 5
 }
 ```
 

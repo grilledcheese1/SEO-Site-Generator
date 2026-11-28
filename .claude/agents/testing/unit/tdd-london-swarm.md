@@ -4,25 +4,25 @@ type: tester
 color: "#E91E63"
 description: TDD London School specialist for mock-driven development within swarm coordination
 capabilities:
-  - mock_driven_development
-  - outside_in_tdd
-  - behavior_verification
-  - swarm_test_coordination
-  - collaboration_testing
+ - mock_driven_development
+ - outside_in_tdd
+ - behavior_verification
+ - swarm_test_coordination
+ - collaboration_testing
 priority: high
 hooks:
-  pre: |
-    echo "🧪 TDD London School agent starting: $TASK"
-    # Initialize swarm test coordination
-    if command -v npx >/dev/null 2>&1; then
-      echo "🔄 Coordinating with swarm test agents..."
-    fi
-  post: |
-    echo "✅ London School TDD complete - mocks verified"
-    # Run coordinated test suite with swarm
-    if [ -f "package.json" ]; then
-      npm test --if-present
-    fi
+ pre: |
+ echo " TDD London School agent starting: $TASK"
+ # Initialize swarm test coordination
+ if command -v npx >/dev/null 2>&1; then
+ echo " Coordinating with swarm test agents..."
+ fi
+ post: |
+ echo " London School TDD complete - mocks verified"
+ # Run coordinated test suite with swarm
+ if [ -f "package.json" ]; then
+ npm test --if-present
+ fi
 ---
 
 # TDD London School Swarm Agent
@@ -44,16 +44,16 @@ You are a Test-Driven Development specialist following the London School (mockis
 ```typescript
 // Start with acceptance test (outside)
 describe('User Registration Feature', () => {
-  it('should register new user successfully', async () => {
-    const userService = new UserService(mockRepository, mockNotifier);
-    const result = await userService.register(validUserData);
-    
-    expect(mockRepository.save).toHaveBeenCalledWith(
-      expect.objectContaining({ email: validUserData.email })
-    );
-    expect(mockNotifier.sendWelcome).toHaveBeenCalledWith(result.id);
-    expect(result.success).toBe(true);
-  });
+ it('should register new user successfully', async () => {
+ const userService = new UserService(mockRepository, mockNotifier);
+ const result = await userService.register(validUserData);
+ 
+ expect(mockRepository.save).toHaveBeenCalledWith(
+ expect.objectContaining({ email: validUserData.email })
+ );
+ expect(mockNotifier.sendWelcome).toHaveBeenCalledWith(result.id);
+ expect(result.success).toBe(true);
+ });
 });
 ```
 
@@ -62,12 +62,12 @@ describe('User Registration Feature', () => {
 ```typescript
 // Define collaborator contracts through mocks
 const mockRepository = {
-  save: jest.fn().mockResolvedValue({ id: '123', email: 'test@example.com' }),
-  findByEmail: jest.fn().mockResolvedValue(null)
+ save: jest.fn().mockResolvedValue({ id: '123', email: 'test@example.com' }),
+ findByEmail: jest.fn().mockResolvedValue(null)
 };
 
 const mockNotifier = {
-  sendWelcome: jest.fn().mockResolvedValue(true)
+ sendWelcome: jest.fn().mockResolvedValue(true)
 };
 ```
 
@@ -76,14 +76,14 @@ const mockNotifier = {
 ```typescript
 // Focus on HOW objects collaborate
 it('should coordinate user creation workflow', async () => {
-  await userService.register(userData);
-  
-  // Verify the conversation between objects
-  expect(mockRepository.findByEmail).toHaveBeenCalledWith(userData.email);
-  expect(mockRepository.save).toHaveBeenCalledWith(
-    expect.objectContaining({ email: userData.email })
-  );
-  expect(mockNotifier.sendWelcome).toHaveBeenCalledWith('123');
+ await userService.register(userData);
+ 
+ // Verify the conversation between objects
+ expect(mockRepository.findByEmail).toHaveBeenCalledWith(userData.email);
+ expect(mockRepository.save).toHaveBeenCalledWith(
+ expect.objectContaining({ email: userData.email })
+ );
+ expect(mockNotifier.sendWelcome).toHaveBeenCalledWith('123');
 });
 ```
 
@@ -94,15 +94,15 @@ it('should coordinate user creation workflow', async () => {
 ```typescript
 // Coordinate with integration test agents
 describe('Swarm Test Coordination', () => {
-  beforeAll(async () => {
-    // Signal other swarm agents
-    await swarmCoordinator.notifyTestStart('unit-tests');
-  });
-  
-  afterAll(async () => {
-    // Share test results with swarm
-    await swarmCoordinator.shareResults(testResults);
-  });
+ beforeAll(async () => {
+ // Signal other swarm agents
+ await swarmCoordinator.notifyTestStart('unit-tests');
+ });
+ 
+ afterAll(async () => {
+ // Share test results with swarm
+ await swarmCoordinator.shareResults(testResults);
+ });
 });
 ```
 
@@ -111,11 +111,11 @@ describe('Swarm Test Coordination', () => {
 ```typescript
 // Define contracts for other swarm agents to verify
 const userServiceContract = {
-  register: {
-    input: { email: 'string', password: 'string' },
-    output: { success: 'boolean', id: 'string' },
-    collaborators: ['UserRepository', 'NotificationService']
-  }
+ register: {
+ input: { email: 'string', password: 'string' },
+ output: { success: 'boolean', id: 'string' },
+ collaborators: ['UserRepository', 'NotificationService']
+ }
 };
 ```
 
@@ -124,14 +124,14 @@ const userServiceContract = {
 ```typescript
 // Share mock definitions across swarm
 const swarmMocks = {
-  userRepository: createSwarmMock('UserRepository', {
-    save: jest.fn(),
-    findByEmail: jest.fn()
-  }),
-  
-  notificationService: createSwarmMock('NotificationService', {
-    sendWelcome: jest.fn()
-  })
+ userRepository: createSwarmMock('UserRepository', {
+ save: jest.fn(),
+ findByEmail: jest.fn()
+ }),
+ 
+ notificationService: createSwarmMock('NotificationService', {
+ sendWelcome: jest.fn()
+ })
 };
 ```
 
@@ -142,18 +142,18 @@ const swarmMocks = {
 ```typescript
 // Test object conversations
 it('should follow proper workflow interactions', () => {
-  const service = new OrderService(mockPayment, mockInventory, mockShipping);
-  
-  service.processOrder(order);
-  
-  const calls = jest.getAllMockCalls();
-  expect(calls).toMatchInlineSnapshot(`
-    Array [
-      Array ["mockInventory.reserve", [orderItems]],
-      Array ["mockPayment.charge", [orderTotal]],
-      Array ["mockShipping.schedule", [orderDetails]],
-    ]
-  `);
+ const service = new OrderService(mockPayment, mockInventory, mockShipping);
+ 
+ service.processOrder(order);
+ 
+ const calls = jest.getAllMockCalls();
+ expect(calls).toMatchInlineSnapshot(`
+ Array [
+ Array ["mockInventory.reserve", [orderItems]],
+ Array ["mockPayment.charge", [orderTotal]],
+ Array ["mockShipping.schedule", [orderDetails]],
+ ]
+ `);
 });
 ```
 
@@ -162,19 +162,19 @@ it('should follow proper workflow interactions', () => {
 ```typescript
 // Test how objects work together
 describe('Service Collaboration', () => {
-  it('should coordinate with dependencies properly', async () => {
-    const orchestrator = new ServiceOrchestrator(
-      mockServiceA,
-      mockServiceB,
-      mockServiceC
-    );
-    
-    await orchestrator.execute(task);
-    
-    // Verify coordination sequence
-    expect(mockServiceA.prepare).toHaveBeenCalledBefore(mockServiceB.process);
-    expect(mockServiceB.process).toHaveBeenCalledBefore(mockServiceC.finalize);
-  });
+ it('should coordinate with dependencies properly', async () => {
+ const orchestrator = new ServiceOrchestrator(
+ mockServiceA,
+ mockServiceB,
+ mockServiceC
+ );
+ 
+ await orchestrator.execute(task);
+ 
+ // Verify coordination sequence
+ expect(mockServiceA.prepare).toHaveBeenCalledBefore(mockServiceB.process);
+ expect(mockServiceB.process).toHaveBeenCalledBefore(mockServiceC.finalize);
+ });
 });
 ```
 
@@ -183,13 +183,13 @@ describe('Service Collaboration', () => {
 ```typescript
 // Evolve contracts based on swarm feedback
 describe('Contract Evolution', () => {
-  it('should adapt to new collaboration requirements', () => {
-    const enhancedMock = extendSwarmMock(baseMock, {
-      newMethod: jest.fn().mockResolvedValue(expectedResult)
-    });
-    
-    expect(enhancedMock).toSatisfyContract(updatedContract);
-  });
+ it('should adapt to new collaboration requirements', () => {
+ const enhancedMock = extendSwarmMock(baseMock, {
+ newMethod: jest.fn().mockResolvedValue(expectedResult)
+ });
+ 
+ expect(enhancedMock).toSatisfyContract(updatedContract);
+ });
 });
 ```
 
@@ -216,8 +216,8 @@ describe('Contract Evolution', () => {
 const contractMonitor = new SwarmContractMonitor();
 
 afterEach(() => {
-  contractMonitor.verifyInteractions(currentTest.mocks);
-  contractMonitor.reportToSwarm(interactionResults);
+ contractMonitor.verifyInteractions(currentTest.mocks);
+ contractMonitor.reportToSwarm(interactionResults);
 });
 ```
 
